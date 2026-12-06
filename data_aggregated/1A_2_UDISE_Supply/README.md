@@ -1,13 +1,13 @@
 # School Supply, Infrastructure & Consolidation (AY 2009–10 to AY 2025–26)
 
 **Directory:** `data_aggregated/1A_2_UDISE_Supply/`  
-**Temporal Scope:** Academic Years `2009–10` and `2011–12` (Official NIEPA DISE Elementary, Classes 1–8) and `2014–15`, `2018–19`, `2021–22`, `2023–24`, `2024–25`, and `2025–26` (Verified Unit-Level K–12 UDISE+, `12.1M+` school records across 36 States and Union Territories).  
+**Temporal Scope:** Academic Years `2009–10`, `2011–12`, `2012–13`, and `2013–14` (Official NIEPA DISE Elementary DRCs, Classes 1–8), `2010–11`, `2012–13`, and `2013–14` (Official NIEPA Secondary Flash Statistics) and `2014–15`, `2018–19`, `2021–22`, `2023–24`, `2024–25`, and `2025–26` (Verified Unit-Level K–12 UDISE+, `12.1M+` school records across 36 States and Union Territories).  
 **Primary Sources:** Ministry of Education UDISE+ School-Level Microdata (`2014–15` to `2025–26`), Official NIEPA District Report Card (`DRC 2009–10`, 635 districts) and State Report Card (`SRC 2011–12`, 35 States/UTs) Elementary archives, and NITI Aayog 112 Aspirational Districts Programme (ADP) master roster.  
 **Column Definitions & Formulas:** See [`1A2_DATA_DICTIONARY.md`](1A2_DATA_DICTIONARY.md) (human-readable) or [`1A2_DATA_DICTIONARY.csv`](1A2_DATA_DICTIONARY.csv) (machine-readable).
 
 ---
 
-## File Manifest (22 Aggregated Datasets)
+## File Manifest (23 Aggregated Datasets)
 
 | # | Filename | Analytical Scope |
 | :---: | :--- | :--- |
@@ -33,6 +33,7 @@
 | 20 | `1A2_vocational_stream_gender_2018_19.csv` | Gender composition of higher-secondary vocational stream enrolment by Demographic Typology and rural/urban sector (`2018–19`). |
 | 21 | `1A2_aspirational_districts_112_did_audit.csv` | Within-state Difference-in-Differences (DiD) comparing NITI Aayog's 112 Aspirational Districts against same-state non-designated peer districts (`2018–19` to `2025–26`). |
 | 22 | `1A2_district_deprivation_bottom100.csv` | Bottom 100 most deprived districts in `2025–26` ranked by a composite standardized supply-deficit index (single-teacher share, RTE PTR violations, missing girls' toilets, internet, and computers) tagged by ADP inclusion status. |
+| 23 | `1A2_secondary_rte_era_2010_14_state.csv` | Three-wave RTE-era Secondary & Higher Secondary State panel (`2010–11`, `2012–13`, `2013–14`; 35 States/UTs + printed All India) covering school supply, management shares, PTR/SCR, science labs, electricity/computers, enrolment, GER/NER, transitions, and early Higher Secondary stream shares (Arts/Science/Commerce/Vocational). |
 
 ---
 
@@ -48,4 +49,4 @@
 
 ## Data Verification
 
-All 22 CSV files passed automated pre-release verification confirming zero duplicate records, zero unaliased headers, zero all-null columns, zero IEEE-754 floating-point noise, live disk-verified blank-cell counts, and 100% column parity with `1A2_DATA_DICTIONARY.md` and `1A2_DATA_DICTIONARY.csv`.
+All 23 CSV files passed automated pre-release verification confirming zero duplicate records, zero unaliased headers, zero all-null columns, zero IEEE-754 floating-point noise, live disk-verified blank-cell counts, and 100% column parity with `1A2_DATA_DICTIONARY.md` and `1A2_DATA_DICTIONARY.csv`.

@@ -30,7 +30,7 @@ For the full conceptual blueprint, institutional blind-spot matrix, and cross-ag
 | # | Dataset / Institutional Source | Coverage & Scope | Repository Status | Directory & Documentation |
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | **Macro-Financial** (Union Budget 4-Ministry SBE + RBI State Finances) | FY `2009–10` to `2025–26` (10 waves; 31 States/UTs; 4-ministry R&D/skilling through `2026–27` BE) | **Available** (`10` CSVs + Dictionary) | [`data_aggregated/1A_1_Macro_Financial/`](data_aggregated/1A_1_Macro_Financial/) |
-| **2** | **UDISE+ / Official DISE** (Ministry of Education & NIEPA School Census) | AY `2009–10` & `2011–12` (Official DISE Elem.) + `2014–15` to `2025–26` (K–12; `12.1M+` school records) | **Available** (`22` CSVs + Dictionary) | [`data_aggregated/1A_2_UDISE_Supply/`](data_aggregated/1A_2_UDISE_Supply/) |
+| **2** | **UDISE+ / Official DISE** (Ministry of Education & NIEPA School Census) | AY `2009–14` (Official DISE Elem. DRCs + `2010–14` Sec. Flash) + `2014–15` to `2025–26` (K–12; `12.1M+` school records) | **Available** (`23` CSVs + Dictionary) | [`data_aggregated/1A_2_UDISE_Supply/`](data_aggregated/1A_2_UDISE_Supply/) |
 | **3** | **ASER Rural Microdata** (ASER Centre Research MoU) | `2009–2024` (6 rural waves; 3.50M household/child/school audit records) | **Pending Institutional Review** | Held offline pending formal ASER Centre pre-publication clearance |
 | **4** | **NSSO 71st Round** (MoSPI Schedule 25.2: Education) | Jan–Jun `2014` Cross-Section (`470,266` records: `65.9k` households, `93.5k` students, `639` districts) | **Available** (`12` CSVs + Dictionary) | [`data_aggregated/1A_4_NSSO71_Demand/`](data_aggregated/1A_4_NSSO71_Demand/) |
 | **5** | **AISHE** (Ministry of Education Higher Education Census) | AY `2011–12` to `2023–24` (7 waves across 8 canonical tables; `279,599` records) | **Available** (`12` CSVs + Dictionary) | [`data_aggregated/1A_5_AISHE_HigherEd/`](data_aggregated/1A_5_AISHE_HigherEd/) |
@@ -45,7 +45,7 @@ For the full conceptual blueprint, institutional blind-spot matrix, and cross-ag
 
 ---
 
-## 3. Published Aggregated Benchmarks (76 CSVs & 6 Data Dictionaries)
+## 3. Published Aggregated Benchmarks (77 CSVs & 6 Data Dictionaries)
 
 Universal column naming rules, unit conventions, and cross-dataset usage guidelines are documented in [`docs/output_dictionary_index.md`](docs/output_dictionary_index.md).
 
@@ -104,7 +104,7 @@ indian-education-pipeline-2009-2026/
 │   └── output_dictionary_index.md                   # Naming conventions & guide to published CSVs
 ├── data_aggregated/
 │   ├── 1A_1_Macro_Financial/                        # Union Budget & RBI State Finances (10 CSVs + dict)
-│   ├── 1A_2_UDISE_Supply/                           # UDISE+ & Official DISE School Supply (22 CSVs + dict)
+│   ├── 1A_2_UDISE_Supply/                           # UDISE+ & Official DISE School Supply (23 CSVs + dict)
 │   ├── 1A_4_NSSO71_Demand/                          # NSSO 71st Round 2014 Cross-Section (12 CSVs + dict)
 │   ├── 1A_5_AISHE_HigherEd/                         # AISHE 7-Wave Higher Education Panel (12 CSVs + dict)
 │   ├── 1A_6_PLFS_Labour/                            # NSSO/PLFS 6-Wave Labour Panel (12 CSVs + dict)

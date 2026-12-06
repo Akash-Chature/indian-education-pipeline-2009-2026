@@ -1,671 +1,931 @@
-# UDISE+ School Supply Data Dictionary (AY 2009–10 to 2025–26) — UDISE+ School Supply Lakehouse (AY 2014–15 to 2025–26)
+# Data Dictionary — UDISE+ & Official NIEPA DISE School Supply (2009–2026)
 
-### Global Methodological & Governance Notes
-- **Verified Wave Scope:** Combines restored Official NIEPA DISE Elementary (`Classes 1–8`, combined Private) baselines for `2009-10` and `2011-12` in `1A2_four_era_policy_scorecard.csv` with full K–12 unit-level UDISE+ waves (`2014-15`, `2018-19`, `2021-22`, `2023-24`, `2024-25`, `2025-26`); all K–12 consolidation deltas remain strictly anchored on `2014-15` to `2025-26`.
-- **Portal Scope & Raw-Data Caveats:** (1) `cyber_safety_2025_pct` (`>0` participant-count rule) is populated exclusively for Govt & Aided schools and coded `0` for all `136,945` Private Unaided schools; (2) `2021-22` school grants are `NULL` (unreported in public wave); (3) `4` legacy `2014-15` Karnataka PUC rows with `rate_c11_12_pct > 100%` are tagged `raw_udise_rep_gt_enr_flag = 1`; (4) `*_trans_*_pct` are same-year apparent cohort ratios and validly exceed `100%` in urban migration hubs; (5) never sum `Core Social` and `Minority (Orthogonal)` axes in `1A2_hsec_streams_student_sociology_2018_19.csv`.
-- **Wide Grade-Grid Note:** All `226` columns of `1A2_cohort_survival_and_transition_funnel.csv` are itemized 1-to-1 in `1A2_DATA_DICTIONARY.csv`; the Markdown view below groups the repetitive `c1..c12` grade-grid series into a clean pattern key for readability.
+**Files Documented:** `23` CSVs | **Total Columns Documented:** `813`
 
-### Acronyms & Key Concepts Quick Reference
-| Term / Abbreviation | Plain-English Meaning |
-| :--- | :--- |
-| **UDISE+ / DISE** | Unified District Information System for Education Plus — India's administrative census of recognized K–12 schools. |
-| **SDMS / PEN** | Student Database Management System / Permanent Education Number — individual student ID deduplication introduced in `2023–24`. |
-| **RTE / PTR** | Right to Education Act (`2009`); Pupil-Teacher Ratio (students per teacher; statutory ceilings `30:1` Primary, `35:1` Upper Primary). |
-| **ADP (`112`) & DiD** | NITI Aayog's `112` Aspirational Districts Programme (`2018` launch); Difference-in-Differences (`(Δ ADP) − (Δ Same-State Non-ADP)`). |
-| **SC / ST / OBC / CWSN** | Scheduled Caste; Scheduled Tribe; Other Backward Classes; Children With Special Needs. |
-| **ICT / ATL / NSQF** | Information & Communication Technology; Atal Tinkering Lab; National Skills Qualifications Framework (vocational education). |
-| **pp / CAGR / Z-Score** | Percentage points (arithmetic difference between two `%` values); Compound Annual Growth Rate; standardized deviation from mean. |
+## `1A2_aspirational_districts_112_did_audit.csv` (28 rows x 29 cols)
 
-## `1A2_aspirational_districts_112_did_audit.csv` (29 columns)
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `state_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `period` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `govt_schools_adp_pct_chg` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_schools_nonadp_pct_chg` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `DiD_govt_schools_pp` | `float64` | 0 | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
+| `pvt_unaided_schools_adp_pct_chg` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pvt_unaided_schools_nonadp_pct_chg` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `DiD_pvt_unaided_schools_pp` | `float64` | 0 | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
+| `single_tch_pct_adp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `single_tch_pct_nonadp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `DiD_single_tch_pct` | `float64` | 0 | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
+| `rte_ptr_viol_pct_adp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `rte_ptr_viol_pct_nonadp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `DiD_rte_ptr_viol_pct` | `float64` | 0 | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
+| `func_gt_pct_adp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `func_gt_pct_nonadp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `DiD_func_gt_pct` | `float64` | 0 | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
+| `internet_pct_adp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `internet_pct_nonadp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `DiD_internet_pct` | `float64` | 0 | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
+| `computers_pct_adp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `computers_pct_nonadp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `DiD_computers_pct` | `float64` | 0 | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
+| `pri_to_sec_ratio_adp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `pri_to_sec_ratio_nonadp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `DiD_pri_to_sec_ratio` | `float64` | 0 | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
+| `c8_to_c9_trans_pct_adp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `c8_to_c9_trans_pct_nonadp_25` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `DiD_c8_to_c9_trans_pct` | `float64` | 0 | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `state_name` | State / Union Territory Name | string | String | Harmonized name of the Indian State or Union Territory (aligned across all six Indian Education System Research datasets). | Canonical state lookup key | No blank cells (100% populated across all rows). |
-| `period` | Period | string | Category | Classification, count, or analytical attribute representing Period. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `govt_schools_adp_pct_chg` | Government Schools Aspirational Districts Programme (ADP) (%) Chg | float | Count | Classification, count, or analytical attribute representing Government Schools Aspirational Districts Programme (ADP) (%) Chg. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_schools_nonadp_pct_chg` | Government Schools Nonadp (%) Chg | float | Count | Classification, count, or analytical attribute representing Government Schools Nonadp (%) Chg. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `DiD_govt_schools_pp` | 112 ADP Difference-in-Differences: Government Schools Pp | float | Percentage Points / Ratio DiD | Post-ADP Difference-in-Differences (2018-19 to 2025-26) comparing 112 ADP districts against same-state Non-ADP peers on Government Schools Pp. | (ADP_2025_26 - ADP_2018_19) - (NonADP_2025_26 - NonADP_2018_19) | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
-| `pvt_unaided_schools_adp_pct_chg` | Private Unaided Schools Aspirational Districts Programme (ADP) (%) Chg | float | Count | Classification, count, or analytical attribute representing Private Unaided Schools Aspirational Districts Programme (ADP) (%) Chg. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pvt_unaided_schools_nonadp_pct_chg` | Private Unaided Schools Nonadp (%) Chg | float | Count | Classification, count, or analytical attribute representing Private Unaided Schools Nonadp (%) Chg. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `DiD_pvt_unaided_schools_pp` | 112 ADP Difference-in-Differences: Private Unaided Schools Pp | float | Percentage Points / Ratio DiD | Post-ADP Difference-in-Differences (2018-19 to 2025-26) comparing 112 ADP districts against same-state Non-ADP peers on Private Unaided Schools Pp. | (ADP_2025_26 - ADP_2018_19) - (NonADP_2025_26 - NonADP_2018_19) | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
-| `single_tch_pct_adp_25` | Single Teacher (%) Aspirational Districts Programme (ADP) 25 | float | String | Classification, count, or analytical attribute representing Single Teacher (%) Aspirational Districts Programme (ADP) 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `single_tch_pct_nonadp_25` | Single Teacher (%) Nonadp 25 | float | String | Classification, count, or analytical attribute representing Single Teacher (%) Nonadp 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `DiD_single_tch_pct` | 112 ADP Difference-in-Differences: Single Teacher Pct | float | Percentage Points / Ratio DiD | Post-ADP Difference-in-Differences (2018-19 to 2025-26) comparing 112 ADP districts against same-state Non-ADP peers on Single Teacher Pct. | (ADP_2025_26 - ADP_2018_19) - (NonADP_2025_26 - NonADP_2018_19) | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
-| `rte_ptr_viol_pct_adp_25` | Right to Education (RTE) Pupil-Teacher Ratio (PTR) Violation (%) Aspirational Districts Programme (ADP) 25 | float | String | Classification, count, or analytical attribute representing Right to Education (RTE) Pupil-Teacher Ratio (PTR) Violation (%) Aspirational Districts Programme (ADP) 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `rte_ptr_viol_pct_nonadp_25` | Right to Education (RTE) Pupil-Teacher Ratio (PTR) Violation (%) Nonadp 25 | float | String | Classification, count, or analytical attribute representing Right to Education (RTE) Pupil-Teacher Ratio (PTR) Violation (%) Nonadp 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `DiD_rte_ptr_viol_pct` | 112 ADP Difference-in-Differences: Rte Ptr Viol Pct | float | Percentage Points / Ratio DiD | Post-ADP Difference-in-Differences (2018-19 to 2025-26) comparing 112 ADP districts against same-state Non-ADP peers on Rte Ptr Viol Pct. | (ADP_2025_26 - ADP_2018_19) - (NonADP_2025_26 - NonADP_2018_19) | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
-| `func_gt_pct_adp_25` | Functional Girls' Toilet (%) Aspirational Districts Programme (ADP) 25 | float | String | Classification, count, or analytical attribute representing Functional Girls' Toilet (%) Aspirational Districts Programme (ADP) 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `func_gt_pct_nonadp_25` | Functional Girls' Toilet (%) Nonadp 25 | float | String | Classification, count, or analytical attribute representing Functional Girls' Toilet (%) Nonadp 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `DiD_func_gt_pct` | 112 ADP Difference-in-Differences: Func Gt Pct | float | Percentage Points / Ratio DiD | Post-ADP Difference-in-Differences (2018-19 to 2025-26) comparing 112 ADP districts against same-state Non-ADP peers on Func Gt Pct. | (ADP_2025_26 - ADP_2018_19) - (NonADP_2025_26 - NonADP_2018_19) | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
-| `internet_pct_adp_25` | Internet (%) Aspirational Districts Programme (ADP) 25 | float | String | Classification, count, or analytical attribute representing Internet (%) Aspirational Districts Programme (ADP) 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `internet_pct_nonadp_25` | Internet (%) Nonadp 25 | float | String | Classification, count, or analytical attribute representing Internet (%) Nonadp 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `DiD_internet_pct` | 112 ADP Difference-in-Differences: Internet Pct | float | Percentage Points / Ratio DiD | Post-ADP Difference-in-Differences (2018-19 to 2025-26) comparing 112 ADP districts against same-state Non-ADP peers on Internet Pct. | (ADP_2025_26 - ADP_2018_19) - (NonADP_2025_26 - NonADP_2018_19) | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
-| `computers_pct_adp_25` | Computers (%) Aspirational Districts Programme (ADP) 25 | float | String | Classification, count, or analytical attribute representing Computers (%) Aspirational Districts Programme (ADP) 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `computers_pct_nonadp_25` | Computers (%) Nonadp 25 | float | String | Classification, count, or analytical attribute representing Computers (%) Nonadp 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `DiD_computers_pct` | 112 ADP Difference-in-Differences: Computers Pct | float | Percentage Points / Ratio DiD | Post-ADP Difference-in-Differences (2018-19 to 2025-26) comparing 112 ADP districts against same-state Non-ADP peers on Computers Pct. | (ADP_2025_26 - ADP_2018_19) - (NonADP_2025_26 - NonADP_2018_19) | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
-| `pri_to_sec_ratio_adp_25` | Primary To Secondary Ratio Aspirational Districts Programme (ADP) 25 | float | String | Classification, count, or analytical attribute representing Primary To Secondary Ratio Aspirational Districts Programme (ADP) 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `pri_to_sec_ratio_nonadp_25` | Primary To Secondary Ratio Nonadp 25 | float | String | Classification, count, or analytical attribute representing Primary To Secondary Ratio Nonadp 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `DiD_pri_to_sec_ratio` | 112 ADP Difference-in-Differences: Primary To Secondary Ratio | float | Percentage Points / Ratio DiD | Post-ADP Difference-in-Differences (2018-19 to 2025-26) comparing 112 ADP districts against same-state Non-ADP peers on Primary To Secondary Ratio. | (ADP_2025_26 - ADP_2018_19) - (NonADP_2025_26 - NonADP_2018_19) | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
-| `c8_to_c9_trans_pct_adp_25` | Class 8 To Class 9 Transition (%) Aspirational Districts Programme (ADP) 25 | float | String | Classification, count, or analytical attribute representing Class 8 To Class 9 Transition (%) Aspirational Districts Programme (ADP) 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `c8_to_c9_trans_pct_nonadp_25` | Class 8 To Class 9 Transition (%) Nonadp 25 | float | String | Classification, count, or analytical attribute representing Class 8 To Class 9 Transition (%) Nonadp 25. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `DiD_c8_to_c9_trans_pct` | 112 ADP Difference-in-Differences: C8 To C9 Trans Pct | float | Percentage Points / Ratio DiD | Post-ADP Difference-in-Differences (2018-19 to 2025-26) comparing 112 ADP districts against same-state Non-ADP peers on C8 To C9 Trans Pct. | (ADP_2025_26 - ADP_2018_19) - (NonADP_2025_26 - NonADP_2018_19) | No blank cells (100% populated). Negative = improvement for deficit metrics (single_tch, rte_ptr_viol, pri_to_sec); Positive = improvement for facility/transition metrics |
+## `1A2_board_medium_and_streams_stratification.csv` (34 rows x 24 cols)
 
-## `1A2_board_medium_and_streams_stratification.csv` (24 columns)
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `section` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `board_tier` | `object` | 0 | No blank cells (100% populated). Applies strictly to schools with highclass >= 9 |
+| `sec_hsec_schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `median_ptr` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `computers_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `internet_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `smart_class_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `science_lab_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (13 of 34 rows [38.2%] are intentionally blank). |
+| `ramp_handrail_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `cctv_2025_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (27 of 34 rows [79.4%] are intentionally blank). |
+| `fire_safety_2025_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (27 of 34 rows [79.4%] are intentionally blank). |
+| `cyber_safety_2025_pct` | `float64` | 0 | PORTAL SCOPE CAVEAT: Populated exclusively for Government & Aided schools (52.1% State Government, 82.4% Central Government, 41.8% Aided); coded 0 for all 136,945 Private Unaided schools. Board tiers therefore reflect Government/Aided share within each board. (27 of 34 rows [79.4%] are intentionally blank). |
+| `total_enr_c1_12` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pct_general` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `pct_obc` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `pct_sc` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `pct_st` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `pct_muslim` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `pct_cwsn` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `pct_female` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `pct_rural_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pct_english_medium_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `section` | Section | string | Category | Classification, count, or analytical attribute representing Section. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `board_tier` | School Examination Board Tier | string | Category | Affiliated examination board for secondary/higher-secondary schools (CBSE, State Board, ICSE, IB/IGCSE, Madarsa, Both, Others). | Uses aff_board_hsec where valid (not in {0, 9}), falling back to aff_board_sec | No blank cells (100% populated). Applies strictly to schools with highclass >= 9 |
-| `sec_hsec_schools` | Secondary Higher Secondary Schools | integer | Count | Classification, count, or analytical attribute representing Secondary Higher Secondary Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `median_ptr` | Median Pupil-Teacher Ratio (PTR) | float | String | Classification, count, or analytical attribute representing Median Pupil-Teacher Ratio (PTR). | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `computers_pct` | Computers (%) | float | % | Percentage share or rate for Computers. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `internet_pct` | Internet (%) | float | % | Percentage share or rate for Internet. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `smart_class_pct` | Smart Class (%) | float | % | Percentage share or rate for Smart Class. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `science_lab_pct` | Science Lab (%) | float | % | Percentage share or rate for Science Lab. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (13 of 34 rows [38.2%] are intentionally blank). |
-| `ramp_handrail_pct` | Ramp Handrail (%) | float | % | Percentage share or rate for Ramp Handrail. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `cctv_2025_pct` | CCTV 2025 (%) | float | % | Percentage share or rate for CCTV 2025. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (27 of 34 rows [79.4%] are intentionally blank). |
-| `fire_safety_2025_pct` | Fire Safety 2025 (%) | float | % | Percentage share or rate for Fire Safety 2025. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (27 of 34 rows [79.4%] are intentionally blank). |
-| `cyber_safety_2025_pct` | Cyber Safety Orientation Coverage (2025-26, %) | float | % (Government/Aided Portal Scope) | Percentage of secondary/higher-secondary schools reporting >0 participants oriented on cyber safety in UDISE+ 2025-26 (parsed from participant count > 0, not binary 1/2 flag). | COUNT(cyber_safety > 0) / sec_hsec_schools * 100 | PORTAL SCOPE CAVEAT: Populated exclusively for Government & Aided schools (52.1% State Government, 82.4% Central Government, 41.8% Aided); coded 0 for all 136,945 Private Unaided schools. Board tiers therefore reflect Government/Aided share within each board. (27 of 34 rows [79.4%] are intentionally blank). |
-| `total_enr_c1_12` | Total Enrolment Class 1 Code 12 | float | Count | Classification, count, or analytical attribute representing Total Enrolment Class 1 Code 12. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pct_general` | (%) General | float | String | Classification, count, or analytical attribute representing (%) General. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `pct_obc` | (%) Other Backward Classes (OBC) | float | String | Classification, count, or analytical attribute representing (%) Other Backward Classes (OBC). | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `pct_sc` | (%) Scheduled Caste (SC) | float | String | Classification, count, or analytical attribute representing (%) Scheduled Caste (SC). | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `pct_st` | (%) Scheduled Tribe (ST) | float | String | Classification, count, or analytical attribute representing (%) Scheduled Tribe (ST). | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `pct_muslim` | (%) Muslim | float | String | Classification, count, or analytical attribute representing (%) Muslim. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `pct_cwsn` | (%) Children With Special Needs (CWSN) | float | Category | Classification, count, or analytical attribute representing (%) Children With Special Needs (CWSN). | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `pct_female` | (%) Female | float | String | Classification, count, or analytical attribute representing (%) Female. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `pct_rural_schools` | (%) Rural Schools | float | Count | Classification, count, or analytical attribute representing (%) Rural Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pct_english_medium_schools` | (%) English Medium Schools | float | Count | Classification, count, or analytical attribute representing (%) English Medium Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+## `1A2_cohort_survival_and_transition_funnel.csv` (49 rows x 226 cols)
 
-## `1A2_cohort_survival_and_transition_funnel.csv` (226 columns)
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `cpp_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cpp_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `sc_cpp_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `sc_cpp_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `st_cpp_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `st_cpp_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `obc_cpp_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `obc_cpp_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_cpp_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_cpp_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_cpp_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_cpp_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `c1_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c1_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c1_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c1_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c1_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c1_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c1_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c1_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c1_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c1_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c1_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c1_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c2_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c2_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c2_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c2_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c2_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c2_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c2_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c2_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c2_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c2_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c2_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c2_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c3_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c3_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c3_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c3_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c3_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c3_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c3_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c3_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c3_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c3_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c3_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c3_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c4_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c4_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c4_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c4_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c4_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c4_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c4_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c4_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c4_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c4_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c4_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c4_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c5_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c5_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c5_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c5_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c5_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c5_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c5_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c5_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c5_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c5_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c5_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c5_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c6_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c6_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c6_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c6_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c6_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c6_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c6_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c6_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c6_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c6_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c6_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c6_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c7_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c7_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c7_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c7_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c7_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c7_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c7_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c7_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c7_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c7_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c7_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c7_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c8_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c8_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c8_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c8_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c8_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c8_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c8_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c8_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c8_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c8_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c8_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c8_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c9_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c9_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c9_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c9_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c9_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c9_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c9_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c9_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c9_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c9_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c9_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c9_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c10_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c10_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c10_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c10_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c10_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c10_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c10_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c10_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c10_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c10_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c10_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c10_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c11_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c11_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c11_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c11_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c11_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c11_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c11_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c11_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c11_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c11_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c11_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c11_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c12_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `c12_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c12_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c12_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c12_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c12_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c12_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c12_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `muslim_c12_b` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c12_g` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `cwsn_c12_b` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c12_g` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `all_c1` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `all_c5` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `all_c6` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `all_c8` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `all_c9` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `all_c10` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `all_c11` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `all_c12` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `all_trans_5_to_6_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `all_trans_8_to_9_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `all_trans_10_to_11_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `sc_c1` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c5` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c6` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c8` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c9` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c10` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c11` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_c12` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `sc_trans_5_to_6_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `sc_trans_8_to_9_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `sc_trans_10_to_11_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `st_c1` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c5` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c6` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c8` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c9` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c10` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c11` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_c12` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `st_trans_5_to_6_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `st_trans_8_to_9_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `st_trans_10_to_11_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `obc_c1` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c5` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c6` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c8` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c9` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c10` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c11` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_c12` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `obc_trans_5_to_6_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `obc_trans_8_to_9_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `obc_trans_10_to_11_pct` | `float64` | 0 | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `muslim_c1` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c5` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c6` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c8` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c9` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c10` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c11` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_c12` | `float64` | 0 | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
+| `muslim_trans_5_to_6_pct` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (9/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `muslim_trans_8_to_9_pct` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (9/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `muslim_trans_10_to_11_pct` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (9/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `cwsn_c1` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c5` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c6` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c8` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c9` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c10` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c11` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_c12` | `float64` | 0 | No blank cells (100% populated). Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 |
+| `cwsn_trans_5_to_6_pct` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (8/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `cwsn_trans_8_to_9_pct` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (9/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
+| `cwsn_trans_10_to_11_pct` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (8/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
 
-*Showing all 34 core and transition columns below, followed by the Grade-Grid Pattern Key for the remaining 192 Class 1–12 enrolment columns (all 226 columns are listed individually in `1A2_DATA_DICTIONARY.csv`).*
+## `1A2_cwsn_full_parity_audit.csv` (2,426 rows x 41 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `cpp_b` | All Students — Pre-Primary (Balvatika/PP) Boys Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of All Students boys in Pre-Primary (Balvatika/PP). | SUM(cpp_b) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `cpp_g` | All Students — Pre-Primary (Balvatika/PP) Girls Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of All Students girls in Pre-Primary (Balvatika/PP). | SUM(cpp_g) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `sc_cpp_b` | Scheduled Caste (SC) — Pre-Primary (Balvatika/PP) Boys Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of Scheduled Caste (SC) boys in Pre-Primary (Balvatika/PP). | SUM(sc_cpp_b) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `sc_cpp_g` | Scheduled Caste (SC) — Pre-Primary (Balvatika/PP) Girls Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of Scheduled Caste (SC) girls in Pre-Primary (Balvatika/PP). | SUM(sc_cpp_g) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `st_cpp_b` | Scheduled Tribe (ST) — Pre-Primary (Balvatika/PP) Boys Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of Scheduled Tribe (ST) boys in Pre-Primary (Balvatika/PP). | SUM(st_cpp_b) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `st_cpp_g` | Scheduled Tribe (ST) — Pre-Primary (Balvatika/PP) Girls Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of Scheduled Tribe (ST) girls in Pre-Primary (Balvatika/PP). | SUM(st_cpp_g) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `obc_cpp_b` | Other Backward Classes (OBC) — Pre-Primary (Balvatika/PP) Boys Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of Other Backward Classes (OBC) boys in Pre-Primary (Balvatika/PP). | SUM(obc_cpp_b) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `obc_cpp_g` | Other Backward Classes (OBC) — Pre-Primary (Balvatika/PP) Girls Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of Other Backward Classes (OBC) girls in Pre-Primary (Balvatika/PP). | SUM(obc_cpp_g) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `muslim_cpp_b` | Muslim Minority — Pre-Primary (Balvatika/PP) Boys Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of Muslim Minority boys in Pre-Primary (Balvatika/PP). | SUM(muslim_cpp_b) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `muslim_cpp_g` | Muslim Minority — Pre-Primary (Balvatika/PP) Girls Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of Muslim Minority girls in Pre-Primary (Balvatika/PP). | SUM(muslim_cpp_g) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `cwsn_cpp_b` | Children With Special Needs (CWSN) — Pre-Primary (Balvatika/PP) Boys Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of Children With Special Needs (CWSN) boys in Pre-Primary (Balvatika/PP). | SUM(cwsn_cpp_b) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `cwsn_cpp_g` | Children With Special Needs (CWSN) — Pre-Primary (Balvatika/PP) Girls Enrolment | float | Count (Students) | Total verified UDISE+ enrolment of Children With Special Needs (CWSN) girls in Pre-Primary (Balvatika/PP). | SUM(cwsn_cpp_g) across verified unit-level schools | Pre-Primary (cpp) availability expands post-2021-22 under NEP 2020 (9 of 49 rows [18.4%] are intentionally blank). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `all_trans_5_to_6_pct` | All Students Apparent Transition Ratio (Class 5 to 6, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 6 enrolment to Class 5 enrolment for All Students students. | Enrolment(Class 6) / Enrolment(Class 5) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `all_trans_8_to_9_pct` | All Students Apparent Transition Ratio (Class 8 to 9, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 9 enrolment to Class 8 enrolment for All Students students. | Enrolment(Class 9) / Enrolment(Class 8) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `all_trans_10_to_11_pct` | All Students Apparent Transition Ratio (Class 10 to 11, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 11 enrolment to Class 10 enrolment for All Students students. | Enrolment(Class 11) / Enrolment(Class 10) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `sc_trans_5_to_6_pct` | Scheduled Caste (SC) Apparent Transition Ratio (Class 5 to 6, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 6 enrolment to Class 5 enrolment for Scheduled Caste (SC) students. | Enrolment(Class 6) / Enrolment(Class 5) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `sc_trans_8_to_9_pct` | Scheduled Caste (SC) Apparent Transition Ratio (Class 8 to 9, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 9 enrolment to Class 8 enrolment for Scheduled Caste (SC) students. | Enrolment(Class 9) / Enrolment(Class 8) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `sc_trans_10_to_11_pct` | Scheduled Caste (SC) Apparent Transition Ratio (Class 10 to 11, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 11 enrolment to Class 10 enrolment for Scheduled Caste (SC) students. | Enrolment(Class 11) / Enrolment(Class 10) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `st_trans_5_to_6_pct` | Scheduled Tribe (ST) Apparent Transition Ratio (Class 5 to 6, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 6 enrolment to Class 5 enrolment for Scheduled Tribe (ST) students. | Enrolment(Class 6) / Enrolment(Class 5) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `st_trans_8_to_9_pct` | Scheduled Tribe (ST) Apparent Transition Ratio (Class 8 to 9, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 9 enrolment to Class 8 enrolment for Scheduled Tribe (ST) students. | Enrolment(Class 9) / Enrolment(Class 8) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `st_trans_10_to_11_pct` | Scheduled Tribe (ST) Apparent Transition Ratio (Class 10 to 11, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 11 enrolment to Class 10 enrolment for Scheduled Tribe (ST) students. | Enrolment(Class 11) / Enrolment(Class 10) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `obc_trans_5_to_6_pct` | Other Backward Classes (OBC) Apparent Transition Ratio (Class 5 to 6, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 6 enrolment to Class 5 enrolment for Other Backward Classes (OBC) students. | Enrolment(Class 6) / Enrolment(Class 5) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `obc_trans_8_to_9_pct` | Other Backward Classes (OBC) Apparent Transition Ratio (Class 8 to 9, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 9 enrolment to Class 8 enrolment for Other Backward Classes (OBC) students. | Enrolment(Class 9) / Enrolment(Class 8) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `obc_trans_10_to_11_pct` | Other Backward Classes (OBC) Apparent Transition Ratio (Class 10 to 11, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 11 enrolment to Class 10 enrolment for Other Backward Classes (OBC) students. | Enrolment(Class 11) / Enrolment(Class 10) * 100 (same wave; NOT longitudinal individual tracking) | No blank cells (100% populated). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `muslim_trans_5_to_6_pct` | Muslim Minority Apparent Transition Ratio (Class 5 to 6, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 6 enrolment to Class 5 enrolment for Muslim Minority students. | Enrolment(Class 6) / Enrolment(Class 5) * 100 (same wave; NOT longitudinal individual tracking) | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (9/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `muslim_trans_8_to_9_pct` | Muslim Minority Apparent Transition Ratio (Class 8 to 9, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 9 enrolment to Class 8 enrolment for Muslim Minority students. | Enrolment(Class 9) / Enrolment(Class 8) * 100 (same wave; NOT longitudinal individual tracking) | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (9/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `muslim_trans_10_to_11_pct` | Muslim Minority Apparent Transition Ratio (Class 10 to 11, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 11 enrolment to Class 10 enrolment for Muslim Minority students. | Enrolment(Class 11) / Enrolment(Class 10) * 100 (same wave; NOT longitudinal individual tracking) | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (9/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `cwsn_trans_5_to_6_pct` | Children With Special Needs (CWSN) Apparent Transition Ratio (Class 5 to 6, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 6 enrolment to Class 5 enrolment for Children With Special Needs (CWSN) students. | Enrolment(Class 6) / Enrolment(Class 5) * 100 (same wave; NOT longitudinal individual tracking) | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (8/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `cwsn_trans_8_to_9_pct` | Children With Special Needs (CWSN) Apparent Transition Ratio (Class 8 to 9, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 9 enrolment to Class 8 enrolment for Children With Special Needs (CWSN) students. | Enrolment(Class 9) / Enrolment(Class 8) * 100 (same wave; NOT longitudinal individual tracking) | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (9/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `cwsn_trans_10_to_11_pct` | Children With Special Needs (CWSN) Apparent Transition Ratio (Class 10 to 11, %) | float | % (Apparent Ratio — Can Exceed 100%) | Same-year apparent cohort ratio comparing Class 11 enrolment to Class 10 enrolment for Children With Special Needs (CWSN) students. | Enrolment(Class 11) / Enrolment(Class 10) * 100 (same wave; NOT longitudinal individual tracking) | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (8/49 rows blank). Validly exceeds 100% in urban areas (rural-to-urban migration into secondary schools) or small UT denominators |
-| `[prefix_]c{1..12}_b` / `_g` *(144 cols)* | Class 1–12 Boys / Girls Enrolment Grid | float | Count (Students) | Verified UDISE+ enrolment for Classes 1–12 split by Boys (`_b`) and Girls (`_g`) across All Students (no prefix), Scheduled Caste (`sc_`), Scheduled Tribe (`st_`), Other Backward Classes (`obc_`), Muslim Minority (`muslim_`), and Children With Special Needs (`cwsn_`). | `SUM(grade_enr)` across verified unit-level schools | No blank cells on verified waves (`2014–15` to `2025–26`). |
-| `[prefix_]c{1,5,6,8,9,10,11,12}` *(48 cols)* | Combined Grade Transition Totals | float | Count (Students) | Combined Boys + Girls enrolment at key school transition grades (Classes 1, 5, 6, 8, 9, 10, 11, 12) across all six social/inclusion groups. | `Boys + Girls` enrolment at grade `k` | Numerator and denominator basis for apparent transition ratios. |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `state_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `zone` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `mgmt_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `cwsn_school_cohort` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `tot_boys` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `tot_girls` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `cwsn_boys` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `cwsn_girls` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `cwsn_pri_b` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `cwsn_pri_g` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `tot_pri` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `cwsn_upr_b` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `cwsn_upr_g` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `tot_upr` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `cwsn_sec_b` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `cwsn_sec_g` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `tot_sec` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `cwsn_hsec_b` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `cwsn_hsec_g` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `tot_hsec` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `sch_with_ramp` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `sch_with_ramp_handrail` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (495/2,426 rows blank). |
+| `sch_with_cwsn_toilet` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (495/2,426 rows blank). |
+| `sch_with_spl_ed_dedicated` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (987/2,426 rows blank). |
+| `sch_with_spl_ed_any` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (987/2,426 rows blank). |
+| `sch_with_cwsn_trained_tch` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (495/2,426 rows blank). |
+| `tot_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `cwsn_tot` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `cwsn_share_of_enr_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (2 of 2,426 rows [0.1%] are intentionally blank). |
+| `cwsn_female_share_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1,230 of 2,426 rows [50.7%] are intentionally blank). |
+| `ramp_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `ramp_handrail_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (495 of 2,426 rows [20.4%] are intentionally blank). |
+| `cwsn_toilet_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (495 of 2,426 rows [20.4%] are intentionally blank). |
+| `spl_ed_dedicated_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (987 of 2,426 rows [40.7%] are intentionally blank). |
+| `spl_ed_any_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (987 of 2,426 rows [40.7%] are intentionally blank). |
+| `cwsn_trained_tch_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (495 of 2,426 rows [20.4%] are intentionally blank). |
 
-## `1A2_cwsn_full_parity_audit.csv` (41 columns)
+## `1A2_district_deprivation_bottom100.csv` (100 rows x 14 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `state_name` | State / Union Territory Name | string | String | Harmonized name of the Indian State or Union Territory (aligned across all six Indian Education System Research datasets). | Canonical state lookup key | No blank cells (100% populated across all rows). |
-| `zone` | Zone | string | Category | Classification, count, or analytical attribute representing Zone. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `mgmt_group` | Mgmt Group | string | Category | Classification, count, or analytical attribute representing Management Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `cwsn_school_cohort` | Children With Special Needs (CWSN) School Cohort | string | Category | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) School Cohort. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `schools` | Schools | integer | Count | Classification, count, or analytical attribute representing Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `tot_boys` | Total Boys | float | Count | Classification, count, or analytical attribute representing Total Boys. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `tot_girls` | Total Girls | float | Count | Classification, count, or analytical attribute representing Total Girls. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `cwsn_boys` | Children With Special Needs (CWSN) Boys | float | Count | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Boys. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `cwsn_girls` | Children With Special Needs (CWSN) Girls | float | Count | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Girls. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `cwsn_pri_b` | Children With Special Needs (CWSN) Primary Boys | float | String | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Primary Boys. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `cwsn_pri_g` | Children With Special Needs (CWSN) Primary Girls | float | String | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Primary Girls. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `tot_pri` | Total Primary | float | String | Classification, count, or analytical attribute representing Total Primary. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `cwsn_upr_b` | Children With Special Needs (CWSN) Upr Boys | float | String | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Upr Boys. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `cwsn_upr_g` | Children With Special Needs (CWSN) Upr Girls | float | String | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Upr Girls. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `tot_upr` | Total Upr | float | String | Classification, count, or analytical attribute representing Total Upr. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `cwsn_sec_b` | Children With Special Needs (CWSN) Secondary Boys | float | String | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Secondary Boys. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `cwsn_sec_g` | Children With Special Needs (CWSN) Secondary Girls | float | String | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Secondary Girls. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `tot_sec` | Total Secondary | float | String | Classification, count, or analytical attribute representing Total Secondary. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `cwsn_hsec_b` | Children With Special Needs (CWSN) Higher Secondary Boys | float | String | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Higher Secondary Boys. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `cwsn_hsec_g` | Children With Special Needs (CWSN) Higher Secondary Girls | float | String | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Higher Secondary Girls. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `tot_hsec` | Total Higher Secondary | float | String | Classification, count, or analytical attribute representing Total Higher Secondary. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `sch_with_ramp` | School With Ramp | float | String | Classification, count, or analytical attribute representing School With Ramp. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `sch_with_ramp_handrail` | School With Ramp Handrail | float | String | Classification, count, or analytical attribute representing School With Ramp Handrail. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (495/2,426 rows blank). |
-| `sch_with_cwsn_toilet` | School With Children With Special Needs (CWSN) Toilet | float | String | Classification, count, or analytical attribute representing School With Children With Special Needs (CWSN) Toilet. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (495/2,426 rows blank). |
-| `sch_with_spl_ed_dedicated` | School With Spl Education Dedicated | float | String | Classification, count, or analytical attribute representing School With Spl Education Dedicated. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (987/2,426 rows blank). |
-| `sch_with_spl_ed_any` | School With Spl Education Any | float | String | Classification, count, or analytical attribute representing School With Spl Education Any. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (987/2,426 rows blank). |
-| `sch_with_cwsn_trained_tch` | School With Children With Special Needs (CWSN) Trained Teacher | float | String | Classification, count, or analytical attribute representing School With Children With Special Needs (CWSN) Trained Teacher. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (495/2,426 rows blank). |
-| `tot_enr` | Total Enrolment | float | Count | Classification, count, or analytical attribute representing Total Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `cwsn_tot` | Children With Special Needs (CWSN) Total | float | String | Classification, count, or analytical attribute representing Children With Special Needs (CWSN) Total. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `cwsn_share_of_enr_pct` | Children With Special Needs (CWSN) Share Of Enrolment (%) | float | % | Percentage share or rate for Children With Special Needs (CWSN) Share Of Enrolment. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (2 of 2,426 rows [0.1%] are intentionally blank). |
-| `cwsn_female_share_pct` | Children With Special Needs (CWSN) Female Share (%) | float | % | Percentage share or rate for Children With Special Needs (CWSN) Female Share. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1,230 of 2,426 rows [50.7%] are intentionally blank). |
-| `ramp_pct` | Ramp (%) | float | % | Percentage share or rate for Ramp. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `ramp_handrail_pct` | Ramp Handrail (%) | float | % | Percentage share or rate for Ramp Handrail. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (495 of 2,426 rows [20.4%] are intentionally blank). |
-| `cwsn_toilet_pct` | Children With Special Needs (CWSN) Toilet (%) | float | % | Percentage share or rate for Children With Special Needs (CWSN) Toilet. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (495 of 2,426 rows [20.4%] are intentionally blank). |
-| `spl_ed_dedicated_pct` | Spl Education Dedicated (%) | float | % | Percentage share or rate for Spl Education Dedicated. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (987 of 2,426 rows [40.7%] are intentionally blank). |
-| `spl_ed_any_pct` | Spl Education Any (%) | float | % | Percentage share or rate for Spl Education Any. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (987 of 2,426 rows [40.7%] are intentionally blank). |
-| `cwsn_trained_tch_pct` | Children With Special Needs (CWSN) Trained Teacher (%) | float | % | Percentage share or rate for Children With Special Needs (CWSN) Trained Teacher. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (495 of 2,426 rows [20.4%] are intentionally blank). |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `deprivation_rank` | `int64` | 0 | No blank cells (100% populated across all rows). |
+| `state_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `district_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `adp_flag` | `object` | 0 | No blank cells (100% populated). Used to quantify ADP targeting blind spots |
+| `total_schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `deprivation_index_z` | `float64` | 0 | No blank cells (100% populated). deprivation_rank = 1 is most supply-deprived district in 2025-26 |
+| `single_tch_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `rte_ptr_viol_pct` | `float64` | 0 | No blank cells (100% populated). Lower is better |
+| `no_func_gt_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `no_internet_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `no_computers_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `pri_to_sec_ratio` | `float64` | 0 | No blank cells (100% populated). Higher values = fewer local secondary seats |
+| `no_cwsn_ramp_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
 
-## `1A2_district_deprivation_bottom100.csv` (14 columns)
+## `1A2_english_medium_flight_2018_26.csv` (198 rows x 13 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `deprivation_rank` | Deprivation Rank | integer | String | Classification, count, or analytical attribute representing Deprivation Rank. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `state_name` | State / Union Territory Name | string | Category | Harmonized name of the Indian State or Union Territory (aligned across all six Indian Education System Research datasets). | Canonical state lookup key | No blank cells (100% populated across all rows). |
-| `district_name` | District Name | string | String | Classification, count, or analytical attribute representing District Name. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `adp_flag` | 112 ADP Membership Flag | string | Category | Indicates whether the deprived district sits Inside or Outside NITI Aayog's 112 Aspirational Districts list. | Composite match against aspirational_districts_112_lookup | No blank cells (100% populated). Used to quantify ADP targeting blind spots |
-| `total_schools` | Total Schools | integer | Count | Classification, count, or analytical attribute representing Total Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `deprivation_index_z` | District Supply Deprivation Z-Score | float | Z-Score (Standard Deviation) | Equal-weighted composite z-score across 7 school-supply deficit metrics (higher = more severe supply deprivation). | Mean z-score of single_tch, rte_ptr_viol, no_func_gt, no_internet, no_computers, pri_to_sec_ratio, no_cwsn_ramp | No blank cells (100% populated). deprivation_rank = 1 is most supply-deprived district in 2025-26 |
-| `single_tch_pct` | Single Teacher (%) | float | % | Percentage share or rate for Single Teacher. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `rte_ptr_viol_pct` | RTE PTR-Violating Elementary Schools (%) | float | % | Percentage of elementary schools violating statutory RTE Pupil-Teacher Ratio ceilings. | rte_ptr_violating_schools / elem_schools * 100 | No blank cells (100% populated). Lower is better |
-| `no_func_gt_pct` | No Functional Girls' Toilet (%) | float | % | Percentage share or rate for No Functional Girls' Toilet. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `no_internet_pct` | No Internet (%) | float | % | Percentage share or rate for No Internet. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `no_computers_pct` | No Computers (%) | float | % | Percentage share or rate for No Computers. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `pri_to_sec_ratio` | Primary-to-Secondary School Supply Ratio | float | Ratio (x) | Number of primary-serving schools per secondary-serving school in that district/state. | schools_with_primary / schools_with_secondary | No blank cells (100% populated). Higher values = fewer local secondary seats |
-| `no_cwsn_ramp_pct` | No Children With Special Needs (CWSN) Ramp (%) | float | % | Percentage share or rate for No Children With Special Needs (CWSN) Ramp. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `section` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `mgmt_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `total_schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `eng_primary_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `eng_any_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `eng_primary_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `eng_primary_school_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `eng_primary_enr_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1 of 198 rows [0.5%] are intentionally blank). |
 
-## `1A2_english_medium_flight_2018_26.csv` (13 columns)
+## `1A2_four_era_policy_scorecard.csv` (108 rows x 21 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `section` | Section | string | Category | Classification, count, or analytical attribute representing Section. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `mgmt_group` | Mgmt Group | string | Category | Classification, count, or analytical attribute representing Management Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `total_schools` | Total Schools | integer | Count | Classification, count, or analytical attribute representing Total Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `eng_primary_schools` | Eng Primary Schools | float | Count | Classification, count, or analytical attribute representing Eng Primary Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `eng_any_schools` | Eng Any Schools | float | Count | Classification, count, or analytical attribute representing Eng Any Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr` | Total Enrolment | float | Count | Classification, count, or analytical attribute representing Total Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `eng_primary_enr` | Eng Primary Enrolment | float | Count | Classification, count, or analytical attribute representing Eng Primary Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `eng_primary_school_pct` | Eng Primary School (%) | float | % | Percentage share or rate for Eng Primary School. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `eng_primary_enr_pct` | Eng Primary Enrolment (%) | float | % | Percentage share or rate for Eng Primary Enrolment. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1 of 198 rows [0.5%] are intentionally blank). |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `rollup_type` | `object` | 0 | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
+| `group_name` | `object` | 0 | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
+| `wave` | `object` | 0 | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
+| `era` | `object` | 0 | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
+| `coverage_scope` | `object` | 0 | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
+| `govt_schools` | `float64` | 0 | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
+| `pvt_unaided_schools` | `float64` | 0 | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
+| `enr_c1_8` | `float64` | 0 | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
+| `enr_c1_12` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (24/96 rows blank). |
+| `govt_enr_share_pct` | `float64` | 0 | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
+| `govt_killzone_le30_pct` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (24/96 rows blank). |
+| `govt_single_teacher_pct` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (24/96 rows blank). |
+| `elem_rte_ptr_viol_pct` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (24/96 rows blank). |
+| `func_girls_toilet_pct` | `float64` | 0 | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
+| `electricity_pct` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (12/96 rows blank). |
+| `internet_pct` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (36/96 rows blank). |
+| `trans_c8_to_c9_pct` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (24/96 rows blank). |
+| `rep_rate_c1_8_pct` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (12/96 rows blank). |
+| `rep_rate_c5_pct` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (12/96 rows blank). |
+| `rep_rate_c8_pct` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (12/96 rows blank). |
+| `rep_rate_c9_10_pct` | `float64` | 0 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (36/96 rows blank). |
 
-## `1A2_four_era_policy_scorecard.csv` (21 columns)
+## `1A2_four_era_policy_transitions.csv` (60 rows x 21 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `rollup_type` | Rollup Type | string | Category | Classification, count, or analytical attribute representing Rollup Type. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
-| `group_name` | Group Name | string | Category | Classification, count, or analytical attribute representing Group Name. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
-| `coverage_scope` | Grade Coverage Scope | string | Category | Indicates whether wave covers Elementary-only ('Elementary_Only_C1_8' for pending NIEPA slots) or full K-12 ('Verified_Unit_Level_K12'). | Scorecard scope tag | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
-| `govt_schools` | Government Schools | float | Count | Classification, count, or analytical attribute representing Government Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
-| `pvt_unaided_schools` | Private Unaided Schools | float | Count | Classification, count, or analytical attribute representing Private Unaided Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
-| `enr_c1_8` | Enrolment Class 1 8 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 1 8. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
-| `enr_c1_12` | Enrolment Class 1 Code 12 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 1 Code 12. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (24/96 rows blank). |
-| `govt_enr_share_pct` | Government Enrolment Share (%) | float | % | Percentage share or rate for Government Enrolment Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
-| `govt_killzone_le30_pct` | Ultra-Small Government Schools (<=30 Enrolled, %) | float | % | Percentage of Government schools enrolling 30 or fewer students ('kill-zone' schools targeted by state merger/consolidation drives). | (govt_killzone_0_enr + 1_10 + 11_20 + 21_30) / govt_schools * 100 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (24/96 rows blank). |
-| `govt_single_teacher_pct` | Government Single Teacher (%) | float | % | Percentage share or rate for Government Single Teacher. | Numerator / Denominator * 100 across verified unit-level records | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (24/96 rows blank). |
-| `elem_rte_ptr_viol_pct` | RTE PTR-Violating Elementary Schools (%) | float | % | Percentage of elementary schools violating statutory RTE Pupil-Teacher Ratio ceilings. | rte_ptr_violating_schools / elem_schools * 100 | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (24/96 rows blank). |
-| `func_girls_toilet_pct` | Functional Girls Toilet (%) | float | % | Percentage share or rate for Functional Girls Toilet. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated across all 2009-10 to 2025-26 waves; 2009-10 and 2011-12 reflect Official DISE Elementary Classes 1-8). |
-| `electricity_pct` | Electricity (%) | float | % | Percentage share or rate for Electricity. | Numerator / Denominator * 100 across verified unit-level records | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (12/96 rows blank). |
-| `internet_pct` | Internet (%) | float | % | Percentage share or rate for Internet. | Numerator / Denominator * 100 across verified unit-level records | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (36/96 rows blank). |
-| `trans_c8_to_c9_pct` | Transition Class 8 To Class 9 (%) | float | % | Percentage share or rate for Transition Class 8 To Class 9. | Numerator / Denominator * 100 across verified unit-level records | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (24/96 rows blank). |
-| `rep_rate_c1_8_pct` | Repeater Rate Class 1 8 (%) | float | % | Percentage share or rate for Repeater Rate Class 1 8. | Numerator / Denominator * 100 across verified unit-level records | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (12/96 rows blank). |
-| `rep_rate_c5_pct` | Repeater Rate Class 5 (%) | float | % | Percentage share or rate for Repeater Rate Class 5. | Numerator / Denominator * 100 across verified unit-level records | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (12/96 rows blank). |
-| `rep_rate_c8_pct` | Repeater Rate Class 8 (%) | float | % | Percentage share or rate for Repeater Rate Class 8. | Numerator / Denominator * 100 across verified unit-level records | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (12/96 rows blank). |
-| `rep_rate_c9_10_pct` | Repeater Rate Class 9 10 (%) | float | % | Percentage share or rate for Repeater Rate Class 9 10. | Numerator / Denominator * 100 across verified unit-level records | Blank (NULL) where the metric was not reported in legacy 2009-12 Elementary DISE or 2018-19 public UDISE+ waves; do not treat blanks as zero. (36/96 rows blank). |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `rollup_type` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `group_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `coverage_scope` | `object` | 0 | No blank cells (100% populated). Prevents mixing Classes 1–8 with Classes 1–12 |
+| `delta_govt_schools` | `float64` | 0 | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_pvt_unaided_schools` | `float64` | 0 | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `enr_c1_8_cagr_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if start/end period missing |
+| `enr_c1_12_cagr_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if start/end period missing |
+| `delta_govt_enr_share_pp` | `float64` | 0 | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_govt_killzone_le30_pp` | `float64` | 0 | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_govt_single_teacher_pp` | `float64` | 0 | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_elem_rte_ptr_viol_pp` | `float64` | 0 | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_func_girls_toilet_pp` | `float64` | 0 | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_electricity_pp` | `float64` | 0 | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_internet_pp` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (24/60 rows blank). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_trans_c8_to_c9_pp` | `float64` | 0 | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_rep_rate_c1_8_pp` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (24/60 rows blank). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_rep_rate_c5_pp` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (24/60 rows blank). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_rep_rate_c8_pp` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (24/60 rows blank). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| `delta_rep_rate_c9_10_pp` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (24/60 rows blank). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
 
-## `1A2_four_era_policy_transitions.csv` (21 columns)
+## `1A2_govt_submanagement_audit.csv` (230 rows x 14 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `rollup_type` | Rollup Type | string | Category | Classification, count, or analytical attribute representing Rollup Type. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `group_name` | Group Name | string | Category | Classification, count, or analytical attribute representing Group Name. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `coverage_scope` | Grade Coverage Scope | string | Category | Indicates whether wave covers Elementary-only ('Elementary_Only_C1_8' for pending NIEPA slots) or full K-12 ('Verified_Unit_Level_K12'). | Scorecard scope tag | No blank cells (100% populated). Prevents mixing Classes 1–8 with Classes 1–12 |
-| `delta_govt_schools` | Era Transition Change: Government Schools | float | Count Change (Schools) | Absolute change in Government Schools across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_pvt_unaided_schools` | Era Transition Change: Private Unaided Schools | float | Count Change (Schools) | Absolute change in Private Unaided Schools across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `enr_c1_8_cagr_pct` | Enrolment C1 8 CAGR (%) | float | % (Annualized CAGR) | Compound Annual Growth Rate for Enrolment C1 8 CAGR (%). | ((End_Value / Start_Value)^(1 / n_years) - 1) * 100 | No blank cells (100% populated). Rounded to 2 decimals; NULL if start/end period missing |
-| `enr_c1_12_cagr_pct` | Enrolment C1 12 CAGR (%) | float | % (Annualized CAGR) | Compound Annual Growth Rate for Enrolment C1 12 CAGR (%). | ((End_Value / Start_Value)^(1 / n_years) - 1) * 100 | No blank cells (100% populated). Rounded to 2 decimals; NULL if start/end period missing |
-| `delta_govt_enr_share_pp` | Era Transition Change: Government Enrolment Share | float | Percentage Points (pp) | Absolute change in Government Enrolment Share across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_govt_killzone_le30_pp` | Era Transition Change: Government Killzone Le30 | float | Percentage Points (pp) | Absolute change in Government Killzone Le30 across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_govt_single_teacher_pp` | Era Transition Change: Government Single Teacher | float | Percentage Points (pp) | Absolute change in Government Single Teacher across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_elem_rte_ptr_viol_pp` | Era Transition Change: Elementary Rte Ptr Viol | float | Percentage Points (pp) | Absolute change in Elementary Rte Ptr Viol across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_func_girls_toilet_pp` | Era Transition Change: Func Girls Toilet | float | Percentage Points (pp) | Absolute change in Func Girls Toilet across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_electricity_pp` | Era Transition Change: Electricity | float | Percentage Points (pp) | Absolute change in Electricity across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_internet_pp` | Era Transition Change: Internet | float | Percentage Points (pp) | Absolute change in Internet across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (24/60 rows blank). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_trans_c8_to_c9_pp` | Era Transition Change: Trans C8 To C9 | float | Percentage Points (pp) | Absolute change in Trans C8 To C9 across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | No blank cells (100% populated). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_rep_rate_c1_8_pp` | Era Transition Change: Rep Rate C1 8 | float | Percentage Points (pp) | Absolute change in Rep Rate C1 8 across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (24/60 rows blank). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_rep_rate_c5_pp` | Era Transition Change: Rep Rate C5 | float | Percentage Points (pp) | Absolute change in Rep Rate C5 across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (24/60 rows blank). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_rep_rate_c8_pp` | Era Transition Change: Rep Rate C8 | float | Percentage Points (pp) | Absolute change in Rep Rate C8 across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (24/60 rows blank). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
-| `delta_rep_rate_c9_10_pp` | Era Transition Change: Rep Rate C9 10 | float | Percentage Points (pp) | Absolute change in Rep Rate C9 10 across the era transition window specified in 'wave' (e.g., 2014-15 -> 2025-26). | End_Wave_Value - Start_Wave_Value | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (24/60 rows blank). Isolated in 1A2_four_era_policy_transitions.csv so deltas never share columns with wave headcounts |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `sub_management` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c1_12` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `teachers` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `avg_ptr` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `single_teacher_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `zero_teacher_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `girls_toilet_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `electricity_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `st_enr_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `sc_enr_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
 
-## `1A2_govt_submanagement_audit.csv` (14 columns)
+## `1A2_hsec_streams_school_gatekeeping_2018_19.csv` (39 rows x 11 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `sub_management` | Sub Management | string | Category | Classification, count, or analytical attribute representing Sub Management. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `schools` | Schools | integer | Count | Classification, count, or analytical attribute representing Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c1_12` | Enrolment Class 1 Code 12 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 1 Code 12. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `teachers` | Teachers | float | Count | Classification, count, or analytical attribute representing Teachers. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `avg_ptr` | Average Pupil-Teacher Ratio (PTR) | float | String | Classification, count, or analytical attribute representing Average Pupil-Teacher Ratio (PTR). | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `single_teacher_pct` | Single Teacher (%) | float | % | Percentage share or rate for Single Teacher. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `zero_teacher_pct` | Zero Teacher (%) | float | % | Percentage share or rate for Zero Teacher. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `girls_toilet_pct` | Girls Toilet (%) | float | % | Percentage share or rate for Girls Toilet. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `electricity_pct` | Electricity (%) | float | % | Percentage share or rate for Electricity. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `st_enr_share_pct` | Scheduled Tribe (ST) Enrolment Share (%) | float | % | Percentage share or rate for Scheduled Tribe (ST) Enrolment Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `sc_enr_share_pct` | Scheduled Caste (SC) Enrolment Share (%) | float | % | Percentage share or rate for Scheduled Caste (SC) Enrolment Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `section` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `mgmt_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `hsec_schools_with_streams` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `arts_only_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `offers_science_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `offers_commerce_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `all_3_streams_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `offers_vocational_stream_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
 
-## `1A2_hsec_streams_school_gatekeeping_2018_19.csv` (11 columns)
+## `1A2_hsec_streams_student_sociology_2018_19.csv` (1,502 rows x 12 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `section` | Section | string | Category | Classification, count, or analytical attribute representing Section. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `mgmt_group` | Mgmt Group | string | Category | Classification, count, or analytical attribute representing Management Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `hsec_schools_with_streams` | Higher Secondary Schools With Streams | integer | Count | Classification, count, or analytical attribute representing Higher Secondary Schools With Streams. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `arts_only_pct` | Arts Only (%) | float | % | Percentage share or rate for Arts Only. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `offers_science_pct` | Offers Science (%) | float | % | Percentage share or rate for Offers Science. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `offers_commerce_pct` | Offers Commerce (%) | float | % | Percentage share or rate for Offers Commerce. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `all_3_streams_pct` | All 3 Streams (%) | float | % | Percentage share or rate for All 3 Streams. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `offers_vocational_stream_pct` | Offers Vocational Stream (%) | float | % | Percentage share or rate for Offers Vocational Stream. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `section` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `mgmt_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `stream` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `caste` | `object` | 0 | Blank (NULL) on rows belonging to other sub-sections of this multi-part table (or where the subgroup denominator is absent/masked); filter by 'section' before charting. (130/1,502 rows blank). |
+| `boys_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `girls_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `social_category` | `object` | 0 | Blank (NULL) on rows belonging to other sub-sections of this multi-part table (or where the subgroup denominator is absent/masked); filter by 'section' before charting. (130/1,502 rows blank). |
+| `category_axis` | `object` | 0 | No blank cells (100% populated). CRITICAL: Never sum Core Social and Minority rows together (double-counts students) |
 
-## `1A2_hsec_streams_student_sociology_2018_19.csv` (12 columns)
+## `1A2_infrastructure_digital_and_safety_audit.csv` (1,509 rows x 42 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `section` | Section | string | Category | Classification, count, or analytical attribute representing Section. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `mgmt_group` | Mgmt Group | string | Category | Classification, count, or analytical attribute representing Management Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `stream` | Stream | string | Category | Classification, count, or analytical attribute representing Stream. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `caste` | Caste | string | String | Classification, count, or analytical attribute representing Caste. | Canonical lakehouse key or lookup attribute | Blank (NULL) on rows belonging to other sub-sections of this multi-part table (or where the subgroup denominator is absent/masked); filter by 'section' before charting. (130/1,502 rows blank). |
-| `boys_enr` | Boys Enrolment | float | Count | Classification, count, or analytical attribute representing Boys Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `girls_enr` | Girls Enrolment | float | Count | Classification, count, or analytical attribute representing Girls Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr` | Total Enrolment | float | Count | Classification, count, or analytical attribute representing Total Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `social_category` | Social Category | string | Category | Classification, count, or analytical attribute representing Social Category. | Canonical lakehouse key or lookup attribute | Blank (NULL) on rows belonging to other sub-sections of this multi-part table (or where the subgroup denominator is absent/masked); filter by 'section' before charting. (130/1,502 rows blank). |
-| `category_axis` | Social vs. Minority Axis Warning | string | Category | Distinguishes mutually exclusive Core Social groups (Gen/SC/ST/OBC, sum=100%) from orthogonal Minority groups in 2018-19 stream sociology. | Mutually Exclusive vs Orthogonal discriminator | No blank cells (100% populated). CRITICAL: Never sum Core Social and Minority rows together (double-counts students) |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `state_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `zone` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `mgmt_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `sec_hsec_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `gt_avail_cnt` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `gt_func_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `dw_avail_cnt` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `dw_func_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `elec_cnt` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `comp_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `inet_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `smart_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `ict_lab_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `sec_any_sci_lab_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (797/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `hsec_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `hsec_phy_lab_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (839/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `cctv_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (1,264/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `fire_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (1,264/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `sdmp_disaster_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (1,264/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `self_defense_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (1,264/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `struct_safety_audit_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (1,264/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `gt_avail_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `gt_func_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
+| `gt_nonfunc_gap_pp` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). Measures 'paper infrastructure' gap |
+| `dw_avail_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `dw_func_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
+| `dw_nonfunc_gap_pp` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). Slight negative values (down to -4.56 pp) reflect raw portal entries checking functional without checking available |
+| `electricity_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `computers_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
+| `internet_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
+| `smart_class_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
+| `ict_lab_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
+| `sec_sci_lab_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (797 of 1,509 rows [52.8%] are intentionally blank). |
+| `cctv_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1,264 of 1,509 rows [83.8%] are intentionally blank). |
+| `fire_safety_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1,264 of 1,509 rows [83.8%] are intentionally blank). |
+| `disaster_plan_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1,264 of 1,509 rows [83.8%] are intentionally blank). |
+| `self_defense_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1,264 of 1,509 rows [83.8%] are intentionally blank). |
 
-## `1A2_infrastructure_digital_and_safety_audit.csv` (42 columns)
+## `1A2_national_state_consolidation_closures.csv` (222 rows x 58 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `state_name` | State / Union Territory Name | string | String | Harmonized name of the Indian State or Union Territory (aligned across all six Indian Education System Research datasets). | Canonical state lookup key | No blank cells (100% populated across all rows). |
-| `zone` | Zone | string | Category | Classification, count, or analytical attribute representing Zone. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `mgmt_group` | Mgmt Group | string | Category | Classification, count, or analytical attribute representing Management Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `schools` | Schools | integer | Count | Classification, count, or analytical attribute representing Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `sec_hsec_schools` | Secondary Higher Secondary Schools | float | Count | Classification, count, or analytical attribute representing Secondary Higher Secondary Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `gt_avail_cnt` | Girls' Toilet Available Count | float | Count | Classification, count, or analytical attribute representing Girls' Toilet Available Count. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `gt_func_cnt` | Girls' Toilet Functional Count | float | Count | Classification, count, or analytical attribute representing Girls' Toilet Functional Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `dw_avail_cnt` | Drinking Water Available Count | float | Count | Classification, count, or analytical attribute representing Drinking Water Available Count. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `dw_func_cnt` | Drinking Water Functional Count | float | Count | Classification, count, or analytical attribute representing Drinking Water Functional Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `elec_cnt` | Elec Count | float | Count | Classification, count, or analytical attribute representing Elec Count. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `comp_cnt` | Computer Count | float | Count | Classification, count, or analytical attribute representing Computer Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `inet_cnt` | Inet Count | float | Count | Classification, count, or analytical attribute representing Inet Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `smart_cnt` | Smart Count | float | Count | Classification, count, or analytical attribute representing Smart Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `ict_lab_cnt` | ICT Lab Count | float | Count | Classification, count, or analytical attribute representing ICT Lab Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `sec_any_sci_lab_cnt` | Secondary Any Sci Lab Count | float | Count | Classification, count, or analytical attribute representing Secondary Any Sci Lab Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (797/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `hsec_schools` | Higher Secondary Schools | float | Count | Classification, count, or analytical attribute representing Higher Secondary Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `hsec_phy_lab_cnt` | Higher Secondary Phy Lab Count | float | Count | Classification, count, or analytical attribute representing Higher Secondary Phy Lab Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (839/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `cctv_cnt` | CCTV Count | float | Count | Classification, count, or analytical attribute representing CCTV Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (1,264/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `fire_cnt` | Fire Count | float | Count | Classification, count, or analytical attribute representing Fire Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (1,264/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `sdmp_disaster_cnt` | Sdmp Disaster Count | float | Count | Classification, count, or analytical attribute representing Sdmp Disaster Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (1,264/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `self_defense_cnt` | Self Defense Count | float | Count | Classification, count, or analytical attribute representing Self Defense Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (1,264/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `struct_safety_audit_cnt` | Struct Safety Audit Count | float | Count | Classification, count, or analytical attribute representing Struct Safety Audit Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (1,264/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `gt_avail_pct` | Girls' Toilet Available (%) | float | % | Percentage share or rate for Girls' Toilet Available. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `gt_func_pct` | Girls' Toilet Functional (%) | float | % | Percentage share or rate for Girls' Toilet Functional. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
-| `gt_nonfunc_gap_pp` | Non-Functional Girls' Toilet Gap (pp) | float | Percentage Points (pp) | Gap between schools reporting a girls' toilet available and those reporting a functional girls' toilet. | gt_avail_pct - gt_func_pct | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). Measures 'paper infrastructure' gap |
-| `dw_avail_pct` | Drinking Water Available (%) | float | % | Percentage share or rate for Drinking Water Available. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `dw_func_pct` | Drinking Water Functional (%) | float | % | Percentage share or rate for Drinking Water Functional. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
-| `dw_nonfunc_gap_pp` | Non-Functional Drinking Water Gap (pp) | float | Percentage Points (pp) | Gap between schools reporting drinking water availability and those reporting functional drinking water. | dw_avail_pct - dw_func_pct | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). Slight negative values (down to -4.56 pp) reflect raw portal entries checking functional without checking available |
-| `electricity_pct` | Electricity (%) | float | % | Percentage share or rate for Electricity. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `computers_pct` | Computers (%) | float | % | Percentage share or rate for Computers. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
-| `internet_pct` | Internet (%) | float | % | Percentage share or rate for Internet. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
-| `smart_class_pct` | Smart Class (%) | float | % | Percentage share or rate for Smart Class. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
-| `ict_lab_pct` | ICT Lab (%) | float | % | Percentage share or rate for ICT Lab. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
-| `sec_sci_lab_pct` | Secondary Sci Lab (%) | float | % | Percentage share or rate for Secondary Sci Lab. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (797 of 1,509 rows [52.8%] are intentionally blank). |
-| `cctv_pct` | CCTV (%) | float | % | Percentage share or rate for CCTV. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1,264 of 1,509 rows [83.8%] are intentionally blank). |
-| `fire_safety_pct` | Fire Safety (%) | float | % | Percentage share or rate for Fire Safety. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1,264 of 1,509 rows [83.8%] are intentionally blank). |
-| `disaster_plan_pct` | Disaster Plan (%) | float | % | Percentage share or rate for Disaster Plan. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1,264 of 1,509 rows [83.8%] are intentionally blank). |
-| `self_defense_pct` | Self Defense (%) | float | % | Percentage share or rate for Self Defense. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (1,264 of 1,509 rows [83.8%] are intentionally blank). |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `wave_note` | `object` | 0 | No blank cells (100% populated). Crucial for interpreting 2021-22 -> 2023-24 enrolment drops |
+| `total_schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pvt_aided_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pvt_unaided_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `other_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rural_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `urban_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rural_govt_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rural_pvt_unaided_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr_pp_12` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr_c1_12` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr_pp` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; check sign convention in section header |
+| `govt_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pvt_aided_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pvt_unaided_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `other_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_killzone_0_enr` | `float64` | 0 | No blank cells (100% populated). Part of <=30 consolidation pool |
+| `govt_killzone_1_10` | `float64` | 0 | No blank cells (100% populated). Part of <=30 consolidation pool |
+| `govt_killzone_11_20` | `float64` | 0 | No blank cells (100% populated). Part of <=30 consolidation pool |
+| `govt_killzone_21_30` | `float64` | 0 | No blank cells (100% populated). Part of <=30 consolidation pool |
+| `schools_with_primary` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `schools_with_secondary` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `girls_only_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `boys_only_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `coed_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_awc_colocated_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (37/222 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `govt_balvatika_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (111/222 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `total_teachers` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_single_teacher_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_zero_teacher_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `schools_with_internet` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (37/222 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `govt_grants_receipt_rs` | `float64` | 0 | NULL in 2021-22 (unreported in public wave; previously zero-coded, now patched to NULL) (74 of 222 rows [33.3%] are intentionally blank). |
+| `govt_grants_expend_rs` | `float64` | 0 | Rounded to 2 decimals; 2021-22 school grants set to NULL (37 of 222 rows [16.7%] are intentionally blank). |
+| `state_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `zone` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `govt_school_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `pvt_unaided_school_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `govt_enr_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `pvt_unaided_enr_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `govt_killzone_le30_pct` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `primary_to_secondary_supply_ratio` | `float64` | 0 | No blank cells (100% populated). Higher values = steeper secondary supply funnel |
+| `girls_only_school_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `govt_awc_colocated_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (37 of 222 rows [16.7%] are intentionally blank). |
+| `govt_balvatika_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (111 of 222 rows [50.0%] are intentionally blank). |
+| `avg_ptr_all` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `net_govt_chg_2014_15_to_2024_25` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
+| `net_govt_chg_2014_15_to_2025_26` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
+| `net_govt_chg_2018_19_to_2025_26` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
+| `net_pvt_unaided_chg_2014_15_to_2024_25` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
+| `net_pvt_unaided_chg_2014_15_to_2025_26` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
+| `net_pvt_unaided_chg_2018_19_to_2025_26` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
+| `cagr_enr_pre_sdms_2014_15_to_2021_22_pct` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). Pre-deduplication regime |
+| `cagr_enr_post_sdms_2021_22_to_2025_26_pct` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (4/222 rows blank). Reflects both demographic shift and duplicate-ID purge |
+| `booklet_t27_unrecognized_block_enr` | `float64` | 0 | NULL in waves where booklet Table 27 is absent (219 of 222 rows [98.6%] are intentionally blank). |
 
-## `1A2_national_state_consolidation_closures.csv` (58 columns)
+## `1A2_repeaters_by_grade_1_to_12.csv` (480 rows x 15 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `wave_note` | UDISE+ Structural Break Note | string | Category | Highlights major administrative shifts per wave (DISE 2014-15 baseline; Pre-SDMS 2018-22; Post-SDMS PEN deduplication from 2023-24 onward). | Wave metadata tag | No blank cells (100% populated). Crucial for interpreting 2021-22 -> 2023-24 enrolment drops |
-| `total_schools` | Total Schools | integer | Count | Classification, count, or analytical attribute representing Total Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_schools` | Government Schools | float | Count | Classification, count, or analytical attribute representing Government Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pvt_aided_schools` | Private Aided Schools | float | Count | Classification, count, or analytical attribute representing Private Aided Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pvt_unaided_schools` | Private Unaided Schools | float | Count | Classification, count, or analytical attribute representing Private Unaided Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `other_schools` | Other Schools | float | Count | Classification, count, or analytical attribute representing Other Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rural_schools` | Rural Schools | float | Count | Classification, count, or analytical attribute representing Rural Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `urban_schools` | Urban Schools | float | Count | Classification, count, or analytical attribute representing Urban Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rural_govt_schools` | Rural Government Schools | float | Count | Classification, count, or analytical attribute representing Rural Government Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rural_pvt_unaided_schools` | Rural Private Unaided Schools | float | Count | Classification, count, or analytical attribute representing Rural Private Unaided Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr_pp_12` | Total Enrolment (Percentage Points) Code 12 | float | Count | Classification, count, or analytical attribute representing Total Enrolment (Percentage Points) Code 12. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr_c1_12` | Total Enrolment Class 1 Code 12 | float | Count | Classification, count, or analytical attribute representing Total Enrolment Class 1 Code 12. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr_pp` | Total Enrolment (Pp) | float | Percentage Points (pp) | Percentage-point difference or change for Total Enrolment (Pp). | Group_A_pct - Group_B_pct (or End_pct - Start_pct) | No blank cells (100% populated). Rounded to 2 decimals; check sign convention in section header |
-| `govt_enr` | Government Enrolment | float | Count | Classification, count, or analytical attribute representing Government Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pvt_aided_enr` | Private Aided Enrolment | float | Count | Classification, count, or analytical attribute representing Private Aided Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pvt_unaided_enr` | Private Unaided Enrolment | float | Count | Classification, count, or analytical attribute representing Private Unaided Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `other_enr` | Other Enrolment | float | Count | Classification, count, or analytical attribute representing Other Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_killzone_0_enr` | Zero-Enrolment Government Schools | float | Count (Schools) | Government schools reporting literally 0 enrolled students in that academic year. | COUNT(schools where govt and total_enr = 0) | No blank cells (100% populated). Part of <=30 consolidation pool |
-| `govt_killzone_1_10` | Government Schools with 1–10 Students | float | Count (Schools) | Government schools enrolling between 1 and 10 total students. | COUNT(schools where govt and total_enr BETWEEN 1 AND 10) | No blank cells (100% populated). Part of <=30 consolidation pool |
-| `govt_killzone_11_20` | Government Schools with 11–20 Students | float | Count (Schools) | Government schools enrolling between 11 and 20 total students. | COUNT(schools where govt and total_enr BETWEEN 11 AND 20) | No blank cells (100% populated). Part of <=30 consolidation pool |
-| `govt_killzone_21_30` | Government Schools with 21–30 Students | float | Count (Schools) | Government schools enrolling between 21 and 30 total students. | COUNT(schools where govt and total_enr BETWEEN 21 AND 30) | No blank cells (100% populated). Part of <=30 consolidation pool |
-| `schools_with_primary` | Schools With Primary | float | Count | Classification, count, or analytical attribute representing Schools With Primary. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `schools_with_secondary` | Schools With Secondary | float | Count | Classification, count, or analytical attribute representing Schools With Secondary. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `girls_only_schools` | Girls Only Schools | float | Count | Classification, count, or analytical attribute representing Girls Only Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `boys_only_schools` | Boys Only Schools | float | Count | Classification, count, or analytical attribute representing Boys Only Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `coed_schools` | Coed Schools | float | Count | Classification, count, or analytical attribute representing Coed Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_awc_colocated_cnt` | Government Awc Colocated Count | float | Count | Classification, count, or analytical attribute representing Government Awc Colocated Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (37/222 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `govt_balvatika_cnt` | Government Balvatika Count | float | Count | Classification, count, or analytical attribute representing Government Balvatika Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (111/222 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `total_teachers` | Total Teachers | float | Count | Classification, count, or analytical attribute representing Total Teachers. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_single_teacher_schools` | Government Single Teacher Schools | float | Count | Classification, count, or analytical attribute representing Government Single Teacher Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_zero_teacher_schools` | Government Zero Teacher Schools | float | Count | Classification, count, or analytical attribute representing Government Zero Teacher Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `schools_with_internet` | Schools With Internet | float | Count | Classification, count, or analytical attribute representing Schools With Internet. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (37/222 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `govt_grants_receipt_rs` | Total Government School Grants Received (₹) | float | ₹ (Nominal) | Aggregate annual composite/school grants received by government schools. | SUM(school grant receipts) | NULL in 2021-22 (unreported in public wave; previously zero-coded, now patched to NULL) (74 of 222 rows [33.3%] are intentionally blank). |
-| `govt_grants_expend_rs` | Government Grants Expend (₹) | float | ₹ (Nominal) | Monetary value in nominal Indian Rupees for Government Grants Expend (₹). | Aggregate or summary statistic in ₹ from verified UDISE+ records | Rounded to 2 decimals; 2021-22 school grants set to NULL (37 of 222 rows [16.7%] are intentionally blank). |
-| `state_name` | State / Union Territory Name | string | String | Harmonized name of the Indian State or Union Territory (aligned across all six Indian Education System Research datasets). | Canonical state lookup key | No blank cells (100% populated across all rows). |
-| `zone` | Zone | string | Category | Classification, count, or analytical attribute representing Zone. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `govt_school_share_pct` | Government School Share (%) | float | % | Percentage share or rate for Government School Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `pvt_unaided_school_share_pct` | Private Unaided School Share (%) | float | % | Percentage share or rate for Private Unaided School Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `govt_enr_share_pct` | Government Enrolment Share (%) | float | % | Percentage share or rate for Government Enrolment Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `pvt_unaided_enr_share_pct` | Private Unaided Enrolment Share (%) | float | % | Percentage share or rate for Private Unaided Enrolment Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `govt_killzone_le30_pct` | Ultra-Small Government Schools (<=30 Enrolled, %) | float | % | Percentage of Government schools enrolling 30 or fewer students ('kill-zone' schools targeted by state merger/consolidation drives). | (govt_killzone_0_enr + 1_10 + 11_20 + 21_30) / govt_schools * 100 | No blank cells (100% populated across all rows). |
-| `primary_to_secondary_supply_ratio` | Primary-to-Secondary School Supply Ratio | float | Ratio (x) | Number of primary-serving schools per secondary-serving school (measures the Grade 8->9 structural bottleneck). | schools_with_primary / schools_with_secondary | No blank cells (100% populated). Higher values = steeper secondary supply funnel |
-| `girls_only_school_pct` | Girls Only School (%) | float | % | Percentage share or rate for Girls Only School. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `govt_awc_colocated_pct` | Government Awc Colocated (%) | float | % | Percentage share or rate for Government Awc Colocated. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (37 of 222 rows [16.7%] are intentionally blank). |
-| `govt_balvatika_pct` | Government Balvatika (%) | float | % | Percentage share or rate for Government Balvatika. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (111 of 222 rows [50.0%] are intentionally blank). |
-| `avg_ptr_all` | Average Pupil-Teacher Ratio (PTR) All | float | String | Classification, count, or analytical attribute representing Average Pupil-Teacher Ratio (PTR) All. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `net_govt_chg_2014_15_to_2024_25` | Net Government Chg 2014 15 To 2024 25 | float | String | Classification, count, or analytical attribute representing Net Government Chg 2014 15 To 2024 25. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
-| `net_govt_chg_2014_15_to_2025_26` | Net Government Chg 2014 15 To 2025 26 | float | String | Classification, count, or analytical attribute representing Net Government Chg 2014 15 To 2025 26. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
-| `net_govt_chg_2018_19_to_2025_26` | Net Government Chg 2018 19 To 2025 26 | float | String | Classification, count, or analytical attribute representing Net Government Chg 2018 19 To 2025 26. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
-| `net_pvt_unaided_chg_2014_15_to_2024_25` | Net Private Unaided Chg 2014 15 To 2024 25 | float | String | Classification, count, or analytical attribute representing Net Private Unaided Chg 2014 15 To 2024 25. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
-| `net_pvt_unaided_chg_2014_15_to_2025_26` | Net Private Unaided Chg 2014 15 To 2025 26 | float | String | Classification, count, or analytical attribute representing Net Private Unaided Chg 2014 15 To 2025 26. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
-| `net_pvt_unaided_chg_2018_19_to_2025_26` | Net Private Unaided Chg 2018 19 To 2025 26 | float | String | Classification, count, or analytical attribute representing Net Private Unaided Chg 2018 19 To 2025 26. | Canonical lakehouse key or lookup attribute | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). |
-| `cagr_enr_pre_sdms_2014_15_to_2021_22_pct` | Pre-SDMS Annualized Enrolment CAGR (2014-22, %) | float | % (CAGR) | Compound Annual Growth Rate of total K-12 enrolment from 2014-15 to 2021-22 prior to PEN/SDMS deduplication. | ((Enr_2021_22 / Enr_2014_15)^(1/7) - 1) * 100 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (12/222 rows blank). Pre-deduplication regime |
-| `cagr_enr_post_sdms_2021_22_to_2025_26_pct` | Post-SDMS Annualized Enrolment CAGR (2021-26, %) | float | % (CAGR) | Compound Annual Growth Rate of total K-12 enrolment from 2021-22 to 2025-26 spanning the 2023-24 SDMS/PEN deduplication break. | ((Enr_2025_26 / Enr_2021_22)^(1/4) - 1) * 100 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (4/222 rows blank). Reflects both demographic shift and duplicate-ID purge |
-| `booklet_t27_unrecognized_block_enr` | MoE Table 27 Unrecognized Enrolment | float | Count (Students) | Official MoE published booklet Table 27 student enrolment in unrecognized schools excluded from unit-level UDISE+ microdata. | External official UDISE+ booklet reconciliation column | NULL in waves where booklet Table 27 is absent (219 of 222 rows [98.6%] are intentionally blank). |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `class_num` | `int64` | 0 | No blank cells (100% populated across all rows). |
+| `grade_label` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `mgmt_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `enr_boys` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_girls` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_boys` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_girls` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_tot` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_tot` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_rate_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `rep_rate_boys_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `rep_rate_girls_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
 
-## `1A2_repeaters_by_grade_1_to_12.csv` (15 columns)
+## `1A2_repeaters_rte_section16_audit.csv` (2,173 rows x 42 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `class_num` | Class Number | integer | Category | Classification, count, or analytical attribute representing Class Number. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `grade_label` | Grade Label | string | Category | Classification, count, or analytical attribute representing Grade Label. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `mgmt_group` | Mgmt Group | string | Category | Classification, count, or analytical attribute representing Management Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `enr_boys` | Enrolment Boys | float | Count | Classification, count, or analytical attribute representing Enrolment Boys. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_girls` | Enrolment Girls | float | Count | Classification, count, or analytical attribute representing Enrolment Girls. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_boys` | Repeater Boys | float | Count | Classification, count, or analytical attribute representing Repeater Boys. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_girls` | Repeater Girls | float | Count | Classification, count, or analytical attribute representing Repeater Girls. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_tot` | Enrolment Total | float | Count | Classification, count, or analytical attribute representing Enrolment Total. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_tot` | Repeater Total | float | Count | Classification, count, or analytical attribute representing Repeater Total. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_rate_pct` | Repeater Rate (%) | float | % | Percentage share or rate for Repeater Rate. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `rep_rate_boys_pct` | Repeater Rate Boys (%) | float | % | Percentage share or rate for Repeater Rate Boys. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `rep_rate_girls_pct` | Repeater Rate Girls (%) | float | % | Percentage share or rate for Repeater Rate Girls. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `state_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `zone` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `adp_status` | `object` | 0 | No blank cells (100% populated). Restricted to 27 ADP states for within-state DiD |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `mgmt_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `enr_c1_8_b` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c1_8_g` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c1_8_b` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c1_8_g` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c5` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c5` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c8` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c8` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c9` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c9` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c10` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c10` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c9_10_b` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c9_10_g` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c9_10_b` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c9_10_g` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c11_12` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c11_12` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c1_8` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c1_8` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c9_10` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c9_10` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rate_c1_8_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (4 of 2,173 rows [0.2%] are intentionally blank). |
+| `rate_c5_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (28 of 2,173 rows [1.3%] are intentionally blank). |
+| `rate_c8_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (62 of 2,173 rows [2.9%] are intentionally blank). |
+| `rate_c9_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (181 of 2,173 rows [8.3%] are intentionally blank). |
+| `rate_c10_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (190 of 2,173 rows [8.7%] are intentionally blank). |
+| `rate_c9_10_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (179 of 2,173 rows [8.2%] are intentionally blank). |
+| `rate_c11_12_pct` | `float64` | 0 | Exceeds 100% (109.5%-263.6%) on 4 legacy 2014-15 Karnataka PUC rows tagged raw_udise_rep_gt_enr_flag = 1 (321 of 2,173 rows [14.8%] are intentionally blank). |
+| `rate_c1_8_boys_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (7 of 2,173 rows [0.3%] are intentionally blank). |
+| `rate_c1_8_girls_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (9 of 2,173 rows [0.4%] are intentionally blank). |
+| `rate_c9_10_boys_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (183 of 2,173 rows [8.4%] are intentionally blank). |
+| `rate_c9_10_girls_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (188 of 2,173 rows [8.7%] are intentionally blank). |
+| `raw_udise_rep_gt_enr_flag` | `int64` | 0 | No blank cells (100% populated). Preserved for raw traceability; exclude flagged rows when plotting Classes 11–12 rates |
 
-## `1A2_repeaters_rte_section16_audit.csv` (42 columns)
+## `1A2_repeaters_school_composition_proxy.csv` (43 rows x 16 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `state_name` | State / Union Territory Name | string | String | Harmonized name of the Indian State or Union Territory (aligned across all six Indian Education System Research datasets). | Canonical state lookup key | No blank cells (100% populated across all rows). |
-| `zone` | Zone | string | Category | Classification, count, or analytical attribute representing Zone. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `adp_status` | 112 ADP Peer Group Status | string | Category | Compares 'ADP (112)' districts against same-state 'Non-ADP' peer districts. | Composite match against aspirational_districts_112_lookup | No blank cells (100% populated). Restricted to 27 ADP states for within-state DiD |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `mgmt_group` | Mgmt Group | string | Category | Classification, count, or analytical attribute representing Management Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `enr_c1_8_b` | Enrolment Class 1 8 Boys | float | Count | Classification, count, or analytical attribute representing Enrolment Class 1 8 Boys. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c1_8_g` | Enrolment Class 1 8 Girls | float | Count | Classification, count, or analytical attribute representing Enrolment Class 1 8 Girls. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c1_8_b` | Repeater Class 1 8 Boys | float | Count | Classification, count, or analytical attribute representing Repeater Class 1 8 Boys. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c1_8_g` | Repeater Class 1 8 Girls | float | Count | Classification, count, or analytical attribute representing Repeater Class 1 8 Girls. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c5` | Enrolment Class 5 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 5. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c5` | Repeater Class 5 | float | Count | Classification, count, or analytical attribute representing Repeater Class 5. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c8` | Enrolment Class 8 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 8. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c8` | Repeater Class 8 | float | Count | Classification, count, or analytical attribute representing Repeater Class 8. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c9` | Enrolment Class 9 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 9. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c9` | Repeater Class 9 | float | Count | Classification, count, or analytical attribute representing Repeater Class 9. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c10` | Enrolment Class 10 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 10. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c10` | Repeater Class 10 | float | Count | Classification, count, or analytical attribute representing Repeater Class 10. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c9_10_b` | Enrolment Class 9 10 Boys | float | Count | Classification, count, or analytical attribute representing Enrolment Class 9 10 Boys. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c9_10_g` | Enrolment Class 9 10 Girls | float | Count | Classification, count, or analytical attribute representing Enrolment Class 9 10 Girls. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c9_10_b` | Repeater Class 9 10 Boys | float | Count | Classification, count, or analytical attribute representing Repeater Class 9 10 Boys. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c9_10_g` | Repeater Class 9 10 Girls | float | Count | Classification, count, or analytical attribute representing Repeater Class 9 10 Girls. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c11_12` | Enrolment Class 11 Code 12 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 11 Code 12. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c11_12` | Repeater Class 11 Code 12 | float | Count | Classification, count, or analytical attribute representing Repeater Class 11 Code 12. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c1_8` | Enrolment Class 1 8 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 1 8. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c1_8` | Repeater Class 1 8 | float | Count | Classification, count, or analytical attribute representing Repeater Class 1 8. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c9_10` | Enrolment Class 9 10 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 9 10. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c9_10` | Repeater Class 9 10 | float | Count | Classification, count, or analytical attribute representing Repeater Class 9 10. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rate_c1_8_pct` | Rate Class 1 8 (%) | float | % | Percentage share or rate for Rate Class 1 8. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (4 of 2,173 rows [0.2%] are intentionally blank). |
-| `rate_c5_pct` | Rate Class 5 (%) | float | % | Percentage share or rate for Rate Class 5. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (28 of 2,173 rows [1.3%] are intentionally blank). |
-| `rate_c8_pct` | Rate Class 8 (%) | float | % | Percentage share or rate for Rate Class 8. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (62 of 2,173 rows [2.9%] are intentionally blank). |
-| `rate_c9_pct` | Rate Class 9 (%) | float | % | Percentage share or rate for Rate Class 9. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (181 of 2,173 rows [8.3%] are intentionally blank). |
-| `rate_c10_pct` | Rate Class 10 (%) | float | % | Percentage share or rate for Rate Class 10. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (190 of 2,173 rows [8.7%] are intentionally blank). |
-| `rate_c9_10_pct` | Rate Class 9 10 (%) | float | % | Percentage share or rate for Rate Class 9 10. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (179 of 2,173 rows [8.2%] are intentionally blank). |
-| `rate_c11_12_pct` | Class 11-12 Repeater Rate (%) | float | % | Percentage of Class 11-12 enrolled students repeating the same grade. | rep_c11_12 / enr_c11_12 * 100 | Exceeds 100% (109.5%-263.6%) on 4 legacy 2014-15 Karnataka PUC rows tagged raw_udise_rep_gt_enr_flag = 1 (321 of 2,173 rows [14.8%] are intentionally blank). |
-| `rate_c1_8_boys_pct` | Rate Class 1 8 Boys (%) | float | % | Percentage share or rate for Rate Class 1 8 Boys. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (7 of 2,173 rows [0.3%] are intentionally blank). |
-| `rate_c1_8_girls_pct` | Rate Class 1 8 Girls (%) | float | % | Percentage share or rate for Rate Class 1 8 Girls. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (9 of 2,173 rows [0.4%] are intentionally blank). |
-| `rate_c9_10_boys_pct` | Rate Class 9 10 Boys (%) | float | % | Percentage share or rate for Rate Class 9 10 Boys. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (183 of 2,173 rows [8.4%] are intentionally blank). |
-| `rate_c9_10_girls_pct` | Rate Class 9 10 Girls (%) | float | % | Percentage share or rate for Rate Class 9 10 Girls. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (188 of 2,173 rows [8.7%] are intentionally blank). |
-| `raw_udise_rep_gt_enr_flag` | Raw UDISE+ Repeaters > Enrolment Flag | integer | Flag (0/1) | Flags 4 legacy 2014-15 Karnataka Private Aided/Unaided rows where raw DISE Class 11-12 repeaters exceed recorded Classes 11–12 school enrolment (Pre-University College reporting mismatch). | 1 if any grade repeater rate > 100% else 0 | No blank cells (100% populated). Preserved for raw traceability; exclude flagged rows when plotting Classes 11–12 rates |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `slice_type` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `slice_value` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c1_8` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c1_8` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c5` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c5` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c8` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c8` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `enr_c9_10` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rep_c9_10` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rate_c1_8_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `rate_c5_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `rate_c8_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `rate_c9_10_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
 
-## `1A2_repeaters_school_composition_proxy.csv` (16 columns)
+## `1A2_school_grant_execution_audit.csv` (613 rows x 18 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `slice_type` | Grouping Dimension | string | Category | Analytical axis along which rows are grouped (e.g., National, Rural/Urban Sector, Administrative Zone, State, Household Wealth Quintile, Social Group, Religion, or Gender). | Grouping axis identifier | No blank cells (100% populated across all rows). |
-| `slice_value` | Category / Subgroup Name | string | Category | Specific category or subgroup within the grouping dimension (e.g., 'All India', 'East', 'Rural | Q1 (Poorest)', or 'Bihar'). | Specific subgroup value | No blank cells (100% populated across all rows). |
-| `schools` | Schools | integer | Count | Classification, count, or analytical attribute representing Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c1_8` | Enrolment Class 1 8 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 1 8. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c1_8` | Repeater Class 1 8 | float | Count | Classification, count, or analytical attribute representing Repeater Class 1 8. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c5` | Enrolment Class 5 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 5. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c5` | Repeater Class 5 | float | Count | Classification, count, or analytical attribute representing Repeater Class 5. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c8` | Enrolment Class 8 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 8. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c8` | Repeater Class 8 | float | Count | Classification, count, or analytical attribute representing Repeater Class 8. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `enr_c9_10` | Enrolment Class 9 10 | float | Count | Classification, count, or analytical attribute representing Enrolment Class 9 10. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rep_c9_10` | Repeater Class 9 10 | float | Count | Classification, count, or analytical attribute representing Repeater Class 9 10. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rate_c1_8_pct` | Rate Class 1 8 (%) | float | % | Percentage share or rate for Rate Class 1 8. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `rate_c5_pct` | Rate Class 5 (%) | float | % | Percentage share or rate for Rate Class 5. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `rate_c8_pct` | Rate Class 8 (%) | float | % | Percentage share or rate for Rate Class 8. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `rate_c9_10_pct` | Rate Class 9 10 (%) | float | % | Percentage share or rate for Rate Class 9 10. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `state_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `zone` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `adp_status` | `object` | 0 | No blank cells (100% populated). Restricted to 27 ADP states for within-state DiD |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `govt_schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `zero_grant_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_grant_receipt_rs` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; 2021-22 school grants set to NULL |
+| `total_grant_expend_rs` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; 2021-22 school grants set to NULL |
+| `govt_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `median_grant_per_school_rs` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; 2021-22 school grants set to NULL |
+| `median_grant_nonzero_rs` | `float64` | 0 | Rounded to 2 decimals; 2021-22 school grants set to NULL (139 of 613 rows [22.7%] are intentionally blank). |
+| `zero_grant_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `mean_grant_per_school_rs` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; 2021-22 school grants set to NULL |
+| `mean_grant_per_student_rs` | `float64` | 0 | Rounded to 2 decimals; 2021-22 school grants set to NULL (1 of 613 rows [0.2%] are intentionally blank). |
+| `unspent_grant_pct` | `float64` | 0 | Negative values (down to -113.3%) indicate spending of prior-year carry-over balances; 2021-22 grants are NULL (unreported) (139 of 613 rows [22.7%] are intentionally blank). |
 
-## `1A2_school_grant_execution_audit.csv` (18 columns)
+## `1A2_school_vocational_nsqf_gender_audit.csv` (1,206 rows x 18 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `state_name` | State / Union Territory Name | string | String | Harmonized name of the Indian State or Union Territory (aligned across all six Indian Education System Research datasets). | Canonical state lookup key | No blank cells (100% populated across all rows). |
-| `zone` | Zone | string | Category | Classification, count, or analytical attribute representing Zone. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `adp_status` | 112 ADP Peer Group Status | string | Category | Compares 'ADP (112)' districts against same-state 'Non-ADP' peer districts. | Composite match against aspirational_districts_112_lookup | No blank cells (100% populated). Restricted to 27 ADP states for within-state DiD |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `govt_schools` | Government Schools | integer | Count | Classification, count, or analytical attribute representing Government Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `zero_grant_schools` | Zero Grant Schools | float | Count | Classification, count, or analytical attribute representing Zero Grant Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_grant_receipt_rs` | Total Grant Receipt (₹) | float | ₹ (Nominal) | Monetary value in nominal Indian Rupees for Total Grant Receipt (₹). | Aggregate or summary statistic in ₹ from verified UDISE+ records | No blank cells (100% populated). Rounded to 2 decimals; 2021-22 school grants set to NULL |
-| `total_grant_expend_rs` | Total Grant Expend (₹) | float | ₹ (Nominal) | Monetary value in nominal Indian Rupees for Total Grant Expend (₹). | Aggregate or summary statistic in ₹ from verified UDISE+ records | No blank cells (100% populated). Rounded to 2 decimals; 2021-22 school grants set to NULL |
-| `govt_enr` | Government Enrolment | float | Count | Classification, count, or analytical attribute representing Government Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `median_grant_per_school_rs` | Median Grant Per School (₹) | float | ₹ (Nominal) | Monetary value in nominal Indian Rupees for Median Grant Per School (₹). | Aggregate or summary statistic in ₹ from verified UDISE+ records | No blank cells (100% populated). Rounded to 2 decimals; 2021-22 school grants set to NULL |
-| `median_grant_nonzero_rs` | Median Grant Nonzero (₹) | float | ₹ (Nominal) | Monetary value in nominal Indian Rupees for Median Grant Nonzero (₹). | Aggregate or summary statistic in ₹ from verified UDISE+ records | Rounded to 2 decimals; 2021-22 school grants set to NULL (139 of 613 rows [22.7%] are intentionally blank). |
-| `zero_grant_pct` | Zero Grant (%) | float | % | Percentage share or rate for Zero Grant. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `mean_grant_per_school_rs` | Mean Grant Per School (₹) | float | ₹ (Nominal) | Monetary value in nominal Indian Rupees for Mean Grant Per School (₹). | Aggregate or summary statistic in ₹ from verified UDISE+ records | No blank cells (100% populated). Rounded to 2 decimals; 2021-22 school grants set to NULL |
-| `mean_grant_per_student_rs` | Mean Grant Per Studentdent (₹) | float | ₹ (Nominal) | Monetary value in nominal Indian Rupees for Mean Grant Per Studentdent (₹). | Aggregate or summary statistic in ₹ from verified UDISE+ records | Rounded to 2 decimals; 2021-22 school grants set to NULL (1 of 613 rows [0.2%] are intentionally blank). |
-| `unspent_grant_pct` | Unspent School Grant Share (%) | float | % (Can Be Negative) | Percentage of annual school grant receipts remaining unspent at year-end. | (total_grant_receipt_rs - total_grant_expend_rs) / total_grant_receipt_rs * 100 | Negative values (down to -113.3%) indicate spending of prior-year carry-over balances; 2021-22 grants are NULL (unreported) (139 of 613 rows [22.7%] are intentionally blank). |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `state_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `zone` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `adp_status` | `object` | 0 | No blank cells (100% populated). Restricted to 27 ADP states for within-state DiD |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `mgmt_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `board_tier` | `object` | 0 | No blank cells (100% populated). Applies strictly to schools with highclass >= 9 |
+| `upr_plus_schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `sec_hsec_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `sec_hsec_nsqf_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `all_nsqf_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `prevoc_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `nsqf_with_ict_lab` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `nsqf_with_internet` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `nsqf_with_atl` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `nsqf_coverage_sec_hsec_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (341 of 1,206 rows [28.3%] are intentionally blank). |
+| `prevoc_coverage_upr_plus_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
 
-## `1A2_school_vocational_nsqf_gender_audit.csv` (18 columns)
+## `1A2_secondary_rte_era_2010_14_state.csv` (108 rows x 81 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `state_name` | State / Union Territory Name | string | String | Harmonized name of the Indian State or Union Territory (aligned across all six Indian Education System Research datasets). | Canonical state lookup key | No blank cells (100% populated across all rows). |
-| `zone` | Zone | string | Category | Classification, count, or analytical attribute representing Zone. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `adp_status` | 112 ADP Peer Group Status | string | Category | Compares 'ADP (112)' districts against same-state 'Non-ADP' peer districts. | Composite match against aspirational_districts_112_lookup | No blank cells (100% populated). Restricted to 27 ADP states for within-state DiD |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `mgmt_group` | Mgmt Group | string | Category | Classification, count, or analytical attribute representing Management Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `board_tier` | School Examination Board Tier | string | Category | Affiliated examination board for secondary/higher-secondary schools (CBSE, State Board, ICSE, IB/IGCSE, Madarsa, Both, Others). | Uses aff_board_hsec where valid (not in {0, 9}), falling back to aff_board_sec | No blank cells (100% populated). Applies strictly to schools with highclass >= 9 |
-| `upr_plus_schools` | Upr Plus Schools | integer | Count | Classification, count, or analytical attribute representing Upr Plus Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `sec_hsec_schools` | Secondary Higher Secondary Schools | float | Count | Classification, count, or analytical attribute representing Secondary Higher Secondary Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `sec_hsec_nsqf_schools` | Secondary Higher Secondary NSQF Vocational Schools | float | Count | Classification, count, or analytical attribute representing Secondary Higher Secondary NSQF Vocational Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `all_nsqf_schools` | All NSQF Vocational Schools | float | Count | Classification, count, or analytical attribute representing All NSQF Vocational Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `prevoc_schools` | Prevoc Schools | float | Count | Classification, count, or analytical attribute representing Prevoc Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `nsqf_with_ict_lab` | NSQF Vocational With ICT Lab | float | String | Classification, count, or analytical attribute representing NSQF Vocational With ICT Lab. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `nsqf_with_internet` | NSQF Vocational With Internet | float | String | Classification, count, or analytical attribute representing NSQF Vocational With Internet. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `nsqf_with_atl` | NSQF Vocational With Atal Tinkering Lab (ATL) | float | String | Classification, count, or analytical attribute representing NSQF Vocational With Atal Tinkering Lab (ATL). | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `nsqf_coverage_sec_hsec_pct` | NSQF Vocational Coverage Secondary Higher Secondary (%) | float | % | Percentage share or rate for NSQF Vocational Coverage Secondary Higher Secondary. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (341 of 1,206 rows [28.3%] are intentionally blank). |
-| `prevoc_coverage_upr_plus_pct` | Prevoc Coverage Upr Plus (%) | float | % | Percentage share or rate for Prevoc Coverage Upr Plus. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | nan |
+| `era` | `object` | 0 | nan |
+| `source_regime` | `object` | 0 | nan |
+| `geo_level` | `object` | 0 | nan |
+| `state_name` | `object` | 0 | nan |
+| `zone` | `object` | 0 | nan |
+| `demographic_group` | `object` | 0 | nan |
+| `sec_schools` | `float64` | 0 | nan |
+| `hsec_schools` | `float64` | 0 | nan |
+| `total_sec_hsec_schools` | `float64` | 0 | nan |
+| `sec_hsec_all_govt_sch_pct` | `float64` | 0 | nan |
+| `sec_hsec_all_pvt_combined_sch_pct` | `float64` | 0 | nan |
+| `ratio_up_to_sec` | `float64` | 0 | nan |
+| `ratio_sec_to_hsec` | `float64` | 0 | nan |
+| `scr_sec` | `float64` | 0 | nan |
+| `scr_hsec` | `float64` | 0 | nan |
+| `girls_toilet_sec_pct` | `float64` | 0 | nan |
+| `girls_toilet_hsec_pct` | `float64` | 0 | nan |
+| `girls_toilet_all_pct` | `float64` | 0 | nan |
+| `electricity_sec_pct` | `float64` | 0 | nan |
+| `electricity_hsec_pct` | `float64` | 0 | nan |
+| `electricity_all_pct` | `float64` | 0 | nan |
+| `computers_sec_pct` | `float64` | 0 | nan |
+| `computers_hsec_pct` | `float64` | 0 | nan |
+| `computers_all_pct` | `float64` | 0 | nan |
+| `sec_enr_total` | `float64` | 0 | nan |
+| `sec_enr_girls_pct` | `float64` | 0 | nan |
+| `hsec_enr_total` | `float64` | 0 | nan |
+| `hsec_enr_girls_pct` | `float64` | 0 | nan |
+| `total_sec_hsec_enr` | `float64` | 0 | nan |
+| `total_enr_girls_pct` | `float64` | 0 | nan |
+| `sec_enr_govt_pct` | `float64` | 0 | nan |
+| `sec_enr_pvt_combined_pct` | `float64` | 0 | nan |
+| `hsec_enr_govt_pct` | `float64` | 0 | nan |
+| `hsec_enr_pvt_combined_pct` | `float64` | 0 | nan |
+| `sec_rep_rate_pct` | `float64` | 0 | nan |
+| `hsec_rep_rate_pct` | `float64` | 0 | nan |
+| `trans_sec_to_hsec_pct` | `float64` | 0 | nan |
+| `ger_sec_pct` | `float64` | 0 | nan |
+| `ger_hsec_pct` | `float64` | 0 | nan |
+| `ptr_sec` | `float64` | 0 | nan |
+| `ptr_hsec` | `float64` | 0 | nan |
+| `ptr_all` | `float64` | 0 | nan |
+| `sec_enr_sc_pct` | `float64` | 0 | nan |
+| `sec_enr_st_pct` | `float64` | 0 | nan |
+| `hsec_enr_sc_pct` | `float64` | 0 | nan |
+| `hsec_enr_st_pct` | `float64` | 0 | nan |
+| `sec_govt_sch_pct` | `float64` | 0 | nan |
+| `sec_pvt_aided_sch_pct` | `float64` | 0 | nan |
+| `sec_pvt_unaided_sch_pct` | `float64` | 0 | nan |
+| `hsec_govt_sch_pct` | `float64` | 0 | nan |
+| `hsec_pvt_aided_sch_pct` | `float64` | 0 | nan |
+| `hsec_pvt_unaided_sch_pct` | `float64` | 0 | nan |
+| `scr_all` | `float64` | 0 | nan |
+| `sci_lab_sec_pct` | `float64` | 0 | nan |
+| `comp_internet_sec_pct` | `float64` | 0 | nan |
+| `comp_internet_hsec_pct` | `float64` | 0 | nan |
+| `comp_internet_all_pct` | `float64` | 0 | nan |
+| `sec_enr_pvt_aided_pct` | `float64` | 0 | nan |
+| `sec_enr_pvt_unaided_pct` | `float64` | 0 | nan |
+| `hsec_enr_pvt_aided_pct` | `float64` | 0 | nan |
+| `hsec_enr_pvt_unaided_pct` | `float64` | 0 | nan |
+| `hsec_avail_arts_pct` | `float64` | 0 | nan |
+| `hsec_avail_science_pct` | `float64` | 0 | nan |
+| `hsec_avail_commerce_pct` | `float64` | 0 | nan |
+| `hsec_avail_vocational_pct` | `float64` | 0 | nan |
+| `hsec_enr_arts` | `float64` | 0 | nan |
+| `hsec_enr_science` | `float64` | 0 | nan |
+| `hsec_enr_commerce` | `float64` | 0 | nan |
+| `hsec_enr_vocational` | `float64` | 0 | nan |
+| `hsec_enr_other_stream` | `float64` | 0 | nan |
+| `trans_up_to_sec_pct` | `float64` | 0 | nan |
+| `ner_sec_pct` | `float64` | 0 | nan |
+| `ner_hsec_pct` | `float64` | 0 | nan |
+| `sec_dropout_rate_pct` | `float64` | 0 | nan |
+| `hsec_dropout_rate_pct` | `float64` | 0 | nan |
+| `hsec_stream_enr_reported_total` | `float64` | 0 | nan |
+| `hsec_stream_arts_share_pct` | `float64` | 0 | nan |
+| `hsec_stream_science_share_pct` | `float64` | 0 | nan |
+| `hsec_stream_commerce_share_pct` | `float64` | 0 | nan |
+| `hsec_stream_vocational_share_pct` | `float64` | 0 | nan |
 
-## `1A2_socioeconomic_category_segregation.csv` (15 columns)
+## `1A2_socioeconomic_category_segregation.csv` (240 rows x 15 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `section` | Section | string | Category | Classification, count, or analytical attribute representing Section. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `category` | Category | string | Category | Classification, count, or analytical attribute representing Category. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `total_boys` | Total Boys | integer | Count | Classification, count, or analytical attribute representing Total Boys. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_girls` | Total Girls | integer | Count | Classification, count, or analytical attribute representing Total Girls. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr` | Total Enrolment | integer | Count | Classification, count, or analytical attribute representing Total Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `female_share_pct` | Female Share (%) | float | % | Percentage share or rate for Female Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `govt_concentration_pct` | Government Concentration (%) | float | % | Percentage share or rate for Government Concentration. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `rural_govt_concentration_pct` | Rural Government Concentration (%) | float | % | Percentage share or rate for Rural Government Concentration. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (40 of 240 rows [16.7%] are intentionally blank). |
-| `pvt_unaided_share_pct` | Private Unaided Share (%) | float | % | Percentage share or rate for Private Unaided Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `male_pvt_unaided_pct` | Male Private Unaided (%) | float | % | Percentage share or rate for Male Private Unaided. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `female_pvt_unaided_pct` | Female Private Unaided (%) | float | % | Percentage share or rate for Female Private Unaided. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `pro_male_private_gap_pp` | Pro-Male Private Unaided Enrolment Gap (pp) | float | Percentage Points (pp) | Percentage-point lead of boys over girls in Private Unaided enrolment share. | male_pvt_unaided_pct - female_pvt_unaided_pct | No blank cells (100% populated). Positive = higher male concentration in private unaided schools |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `section` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `category` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `total_boys` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_girls` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `female_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `govt_concentration_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `rural_govt_concentration_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (40 of 240 rows [16.7%] are intentionally blank). |
+| `pvt_unaided_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `male_pvt_unaided_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `female_pvt_unaided_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `pro_male_private_gap_pp` | `float64` | 0 | No blank cells (100% populated). Positive = higher male concentration in private unaided schools |
 
-## `1A2_teacher_deployment_and_ptr_inequality.csv` (31 columns)
+## `1A2_teacher_deployment_and_ptr_inequality.csv` (1,509 rows x 31 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `state_name` | State / Union Territory Name | string | String | Harmonized name of the Indian State or Union Territory (aligned across all six Indian Education System Research datasets). | Canonical state lookup key | No blank cells (100% populated across all rows). |
-| `zone` | Zone | string | Category | Classification, count, or analytical attribute representing Zone. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `mgmt_group` | Mgmt Group | string | Category | Classification, count, or analytical attribute representing Management Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `schools` | Schools | integer | Count | Classification, count, or analytical attribute representing Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr` | Total Enrolment | float | Count | Classification, count, or analytical attribute representing Total Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_teachers` | Total Teachers | float | Count | Classification, count, or analytical attribute representing Total Teachers. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `mean_ptr` | Mean Pupil-Teacher Ratio (PTR) | float | String | Classification, count, or analytical attribute representing Mean Pupil-Teacher Ratio (PTR). | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `median_ptr` | Median Pupil-Teacher Ratio (PTR) | float | String | Classification, count, or analytical attribute representing Median Pupil-Teacher Ratio (PTR). | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `p90_ptr` | 90th Percentile Pupil-Teacher Ratio | float | Students per Teacher | 90th percentile of school-level Pupil-Teacher Ratio (exposes extreme classroom overcrowding masked by national mean PTR). | PERCENTILE_CONT(0.90) of school-level PTR | No blank cells (100% populated). High upper-tail values reflect severe teacher shortages |
-| `elem_schools` | Elementary Schools | float | Count | Classification, count, or analytical attribute representing Elementary Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rte_ptr_violating_schools` | Right to Education (RTE) Pupil-Teacher Ratio (PTR) Violating Schools | float | Count | Classification, count, or analytical attribute representing Right to Education (RTE) Pupil-Teacher Ratio (PTR) Violating Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `single_teacher_schools` | Single Teacher Schools | float | Count | Classification, count, or analytical attribute representing Single Teacher Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `zero_teacher_schools` | Zero Teacher Schools | float | Count | Classification, count, or analytical attribute representing Zero Teacher Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `regular_teachers` | Regular Teachers | float | Count | Classification, count, or analytical attribute representing Regular Teachers. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `contract_teachers` | Contract Teachers | float | Count | Classification, count, or analytical attribute representing Contract Teachers. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `female_teachers` | Female Teachers | float | Count | Classification, count, or analytical attribute representing Female Teachers. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `fem_tch_primary_only` | Female Teacher Primary Only | float | String | Classification, count, or analytical attribute representing Female Teacher Primary Only. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `tot_tch_primary_only` | Total Teacher Primary Only | float | String | Classification, count, or analytical attribute representing Total Teacher Primary Only. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `fem_tch_sec_hsec` | Female Teacher Secondary Higher Secondary | float | String | Classification, count, or analytical attribute representing Female Teacher Secondary Higher Secondary. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `tot_tch_sec_hsec` | Total Teacher Secondary Higher Secondary | float | String | Classification, count, or analytical attribute representing Total Teacher Secondary Higher Secondary. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `prof_qualified_teachers` | Full Professor Qualified Teachers | float | Count | Classification, count, or analytical attribute representing Full Professor Qualified Teachers. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rte_ptr_violation_pct` | RTE PTR-Violating Elementary Schools (%) | float | % | Percentage of elementary schools violating statutory RTE Pupil-Teacher Ratio ceilings (>30:1 Primary or >35:1 Upper Primary). | rte_ptr_violating_schools / elem_schools * 100 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (58/1,509 rows blank). Computed at school level before aggregation |
-| `single_teacher_pct` | Single Teacher (%) | float | % | Percentage share or rate for Single Teacher. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `zero_teacher_pct` | Zero Teacher (%) | float | % | Percentage share or rate for Zero Teacher. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `contract_teacher_pct` | Contract Teacher (%) | float | % | Percentage share or rate for Contract Teacher. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
-| `female_teacher_pct` | Female Teacher (%) | float | % | Percentage share or rate for Female Teacher. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `prof_qualified_pct` | Full Professor Qualified (%) | float | % | Percentage share or rate for Full Professor Qualified. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `state_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `zone` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `mgmt_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_teachers` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `mean_ptr` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `median_ptr` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `p90_ptr` | `float64` | 0 | No blank cells (100% populated). High upper-tail values reflect severe teacher shortages |
+| `elem_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rte_ptr_violating_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `single_teacher_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `zero_teacher_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `regular_teachers` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `contract_teachers` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (255/1,509 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `female_teachers` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `fem_tch_primary_only` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `tot_tch_primary_only` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `fem_tch_sec_hsec` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `tot_tch_sec_hsec` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `prof_qualified_teachers` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rte_ptr_violation_pct` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (58/1,509 rows blank). Computed at school level before aggregation |
+| `single_teacher_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `zero_teacher_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `contract_teacher_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (255 of 1,509 rows [16.9%] are intentionally blank). |
+| `female_teacher_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `prof_qualified_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
 
-## `1A2_vocational_stream_gender_2018_19.csv` (6 columns)
+## `1A2_vocational_stream_gender_2018_19.csv` (10 rows x 6 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `demographic_group` | Demographic Group | string | Category | Classification, count, or analytical attribute representing Demographic Group. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `rural_urban` | Rural Urban | string | Category | Classification, count, or analytical attribute representing Rural Urban. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `boys_enr` | Boys Enrolment | float | Count | Classification, count, or analytical attribute representing Boys Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `girls_enr` | Girls Enrolment | float | Count | Classification, count, or analytical attribute representing Girls Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr` | Total Enrolment | float | Count | Classification, count, or analytical attribute representing Total Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `female_share_pct` | Female Share (%) | float | % | Percentage share or rate for Female Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `demographic_group` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `rural_urban` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `boys_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `girls_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `female_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
 
-## `1A2_zone_and_typology_rollups.csv` (45 columns)
+## `1A2_zone_and_typology_rollups.csv` (66 rows x 45 cols)
 
-| Column Name | Plain-English Name | Type | Unit / Scale | Plain-English Definition | Formula / Denominator | Missing & Flag Rules |
-| :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| `rollup_type` | Rollup Type | string | Category | Classification, count, or analytical attribute representing Rollup Type. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `wave` | Academic Year Wave | string | Category (AY) | Verified unit-level UDISE+/DISE academic year (2014-15 to 2025-26), or transition label ('DELTA: ...') / quarantined NIEPA slot ('Pending_NIEPA_*'). | Verified canonical UDISE+ wave key | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
-| `era` | Research Era (Academic) | string | Category | Project chronological era label for UDISE+ school supply waves (2014-15 through 2025-26). | Academic-year era mapping (note: AY 2023-24 is Post-Covid/SDMS break) | No blank cells (100% populated across all rows). |
-| `group_name` | Group Name | string | Category | Classification, count, or analytical attribute representing Group Name. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `total_schools` | Total Schools | integer | Count | Classification, count, or analytical attribute representing Total Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_schools` | Government Schools | float | Count | Classification, count, or analytical attribute representing Government Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pvt_aided_schools` | Private Aided Schools | float | Count | Classification, count, or analytical attribute representing Private Aided Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pvt_unaided_schools` | Private Unaided Schools | float | Count | Classification, count, or analytical attribute representing Private Unaided Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `other_schools` | Other Schools | float | Count | Classification, count, or analytical attribute representing Other Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rural_schools` | Rural Schools | float | Count | Classification, count, or analytical attribute representing Rural Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `urban_schools` | Urban Schools | float | Count | Classification, count, or analytical attribute representing Urban Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rural_govt_schools` | Rural Government Schools | float | Count | Classification, count, or analytical attribute representing Rural Government Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `rural_pvt_unaided_schools` | Rural Private Unaided Schools | float | Count | Classification, count, or analytical attribute representing Rural Private Unaided Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr_pp_12` | Total Enrolment (Percentage Points) Code 12 | float | Count | Classification, count, or analytical attribute representing Total Enrolment (Percentage Points) Code 12. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr_c1_12` | Total Enrolment Class 1 Code 12 | float | Count | Classification, count, or analytical attribute representing Total Enrolment Class 1 Code 12. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `total_enr_pp` | Total Enrolment (Pp) | float | Percentage Points (pp) | Percentage-point difference or change for Total Enrolment (Pp). | Group_A_pct - Group_B_pct (or End_pct - Start_pct) | No blank cells (100% populated). Rounded to 2 decimals; check sign convention in section header |
-| `govt_enr` | Government Enrolment | float | Count | Classification, count, or analytical attribute representing Government Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pvt_aided_enr` | Private Aided Enrolment | float | Count | Classification, count, or analytical attribute representing Private Aided Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `pvt_unaided_enr` | Private Unaided Enrolment | float | Count | Classification, count, or analytical attribute representing Private Unaided Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `other_enr` | Other Enrolment | float | Count | Classification, count, or analytical attribute representing Other Enrolment. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_killzone_0_enr` | Zero-Enrolment Government Schools | float | Count (Schools) | Government schools reporting literally 0 enrolled students in that academic year. | COUNT(schools where govt and total_enr = 0) | No blank cells (100% populated). Part of <=30 consolidation pool |
-| `govt_killzone_1_10` | Government Schools with 1–10 Students | float | Count (Schools) | Government schools enrolling between 1 and 10 total students. | COUNT(schools where govt and total_enr BETWEEN 1 AND 10) | No blank cells (100% populated). Part of <=30 consolidation pool |
-| `govt_killzone_11_20` | Government Schools with 11–20 Students | float | Count (Schools) | Government schools enrolling between 11 and 20 total students. | COUNT(schools where govt and total_enr BETWEEN 11 AND 20) | No blank cells (100% populated). Part of <=30 consolidation pool |
-| `govt_killzone_21_30` | Government Schools with 21–30 Students | float | Count (Schools) | Government schools enrolling between 21 and 30 total students. | COUNT(schools where govt and total_enr BETWEEN 21 AND 30) | No blank cells (100% populated). Part of <=30 consolidation pool |
-| `schools_with_primary` | Schools With Primary | float | Count | Classification, count, or analytical attribute representing Schools With Primary. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `schools_with_secondary` | Schools With Secondary | float | Count | Classification, count, or analytical attribute representing Schools With Secondary. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `girls_only_schools` | Girls Only Schools | float | Count | Classification, count, or analytical attribute representing Girls Only Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `boys_only_schools` | Boys Only Schools | float | Count | Classification, count, or analytical attribute representing Boys Only Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `coed_schools` | Coed Schools | float | Count | Classification, count, or analytical attribute representing Coed Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_awc_colocated_cnt` | Government Awc Colocated Count | float | Count | Classification, count, or analytical attribute representing Government Awc Colocated Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (11/66 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `govt_balvatika_cnt` | Government Balvatika Count | float | Count | Classification, count, or analytical attribute representing Government Balvatika Count. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (33/66 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `total_teachers` | Total Teachers | float | Count | Classification, count, or analytical attribute representing Total Teachers. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_single_teacher_schools` | Government Single Teacher Schools | float | Count | Classification, count, or analytical attribute representing Government Single Teacher Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `govt_zero_teacher_schools` | Government Zero Teacher Schools | float | Count | Classification, count, or analytical attribute representing Government Zero Teacher Schools. | SUM() or COUNT() over canonical unit-level records | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
-| `schools_with_internet` | Schools With Internet | float | Count | Classification, count, or analytical attribute representing Schools With Internet. | SUM() or COUNT() over canonical unit-level records | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (11/66 rows blank). 0 IEEE-754 float noise; verified waves only |
-| `govt_grants_receipt_rs` | Total Government School Grants Received (₹) | float | ₹ (Nominal) | Aggregate annual composite/school grants received by government schools. | SUM(school grant receipts) | NULL in 2021-22 (unreported in public wave; previously zero-coded, now patched to NULL) (22 of 66 rows [33.3%] are intentionally blank). |
-| `govt_grants_expend_rs` | Government Grants Expend (₹) | float | ₹ (Nominal) | Monetary value in nominal Indian Rupees for Government Grants Expend (₹). | Aggregate or summary statistic in ₹ from verified UDISE+ records | Rounded to 2 decimals; 2021-22 school grants set to NULL (11 of 66 rows [16.7%] are intentionally blank). |
-| `govt_school_share_pct` | Government School Share (%) | float | % | Percentage share or rate for Government School Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `pvt_unaided_school_share_pct` | Private Unaided School Share (%) | float | % | Percentage share or rate for Private Unaided School Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `govt_enr_share_pct` | Government Enrolment Share (%) | float | % | Percentage share or rate for Government Enrolment Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `pvt_unaided_enr_share_pct` | Private Unaided Enrolment Share (%) | float | % | Percentage share or rate for Private Unaided Enrolment Share. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `avg_ptr_all` | Average Pupil-Teacher Ratio (PTR) All | float | String | Classification, count, or analytical attribute representing Average Pupil-Teacher Ratio (PTR) All. | Canonical lakehouse key or lookup attribute | No blank cells (100% populated across all rows). |
-| `govt_single_teacher_pct` | Government Single Teacher (%) | float | % | Percentage share or rate for Government Single Teacher. | Numerator / Denominator * 100 across verified unit-level records | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
-| `internet_pct` | Internet (%) | float | % | Percentage share or rate for Internet. | Numerator / Denominator * 100 across verified unit-level records | Rounded to 2 decimals; NULL if denominator is 0 or unreported (11 of 66 rows [16.7%] are intentionally blank). |
-| `govt_grant_unspent_pct` | Unspent Government School Grant Share (%) | float | % (Can Be Negative) | Percentage of annual government school grant receipts remaining unspent. | (govt_grants_receipt_rs - govt_grants_expend_rs) / govt_grants_receipt_rs * 100 | Negative values reflect carry-over spending; 2021-22 set to NULL (unreported in public wave) (22 of 66 rows [33.3%] are intentionally blank). |
+| Column | Type | Nulls | Description |
+| :--- | :--- | :---: | :--- |
+| `rollup_type` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `wave` | `object` | 0 | No blank cells (100% populated). Unverified legacy 2009-10 & 2011-12 rows purged from all analytical tables |
+| `era` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `group_name` | `object` | 0 | No blank cells (100% populated across all rows). |
+| `total_schools` | `int64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pvt_aided_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pvt_unaided_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `other_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rural_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `urban_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rural_govt_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `rural_pvt_unaided_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr_pp_12` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr_c1_12` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `total_enr_pp` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; check sign convention in section header |
+| `govt_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pvt_aided_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `pvt_unaided_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `other_enr` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_killzone_0_enr` | `float64` | 0 | No blank cells (100% populated). Part of <=30 consolidation pool |
+| `govt_killzone_1_10` | `float64` | 0 | No blank cells (100% populated). Part of <=30 consolidation pool |
+| `govt_killzone_11_20` | `float64` | 0 | No blank cells (100% populated). Part of <=30 consolidation pool |
+| `govt_killzone_21_30` | `float64` | 0 | No blank cells (100% populated). Part of <=30 consolidation pool |
+| `schools_with_primary` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `schools_with_secondary` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `girls_only_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `boys_only_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `coed_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_awc_colocated_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (11/66 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `govt_balvatika_cnt` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (33/66 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `total_teachers` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_single_teacher_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `govt_zero_teacher_schools` | `float64` | 0 | No blank cells (100% populated). 0 IEEE-754 float noise; verified waves only |
+| `schools_with_internet` | `float64` | 0 | Blank (NULL) where the denominator is zero, unreported in that wave, or masked due to small sample size (< 30); do not treat blanks as zero. (11/66 rows blank). 0 IEEE-754 float noise; verified waves only |
+| `govt_grants_receipt_rs` | `float64` | 0 | NULL in 2021-22 (unreported in public wave; previously zero-coded, now patched to NULL) (22 of 66 rows [33.3%] are intentionally blank). |
+| `govt_grants_expend_rs` | `float64` | 0 | Rounded to 2 decimals; 2021-22 school grants set to NULL (11 of 66 rows [16.7%] are intentionally blank). |
+| `govt_school_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `pvt_unaided_school_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `govt_enr_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `pvt_unaided_enr_share_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `avg_ptr_all` | `float64` | 0 | No blank cells (100% populated across all rows). |
+| `govt_single_teacher_pct` | `float64` | 0 | No blank cells (100% populated). Rounded to 2 decimals; NULL if denominator is 0 or unreported |
+| `internet_pct` | `float64` | 0 | Rounded to 2 decimals; NULL if denominator is 0 or unreported (11 of 66 rows [16.7%] are intentionally blank). |
+| `govt_grant_unspent_pct` | `float64` | 0 | Negative values reflect carry-over spending; 2021-22 set to NULL (unreported in public wave) (22 of 66 rows [33.3%] are intentionally blank). |
