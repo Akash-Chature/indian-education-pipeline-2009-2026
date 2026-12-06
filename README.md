@@ -109,6 +109,7 @@ indian-education-pipeline-2009-2026/
 │   ├── 1A_5_AISHE_HigherEd/                         # AISHE 7-Wave Higher Education Panel (12 CSVs + dict)
 │   ├── 1A_6_PLFS_Labour/                            # NSSO/PLFS 6-Wave Labour Panel (12 CSVs + dict)
 │   └── 1B_1_Fiscal_Supply_Demand_Synthesis/         # Cross-Agency Fiscal × UDISE+ × NSSO 71st (8 CSVs + dict)
+├── dashboards/                                      # Interactive Looker Studio dashboard index & exports
 └── sql/                                             # Reproducible analytical SQL scripts (rolling release)
 ```
 
