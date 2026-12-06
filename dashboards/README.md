@@ -39,5 +39,5 @@ All public dashboards in this directory are powered strictly by open, compliance
 ### Page 4
 ![Dashboard 1 — Page 4](assets/dashboard1_page_4.png)
 
-### Page 5
+### Page 5 — Sources & Methodology
 ![Dashboard 1 — Page 5](assets/dashboard1_page_5.png)
