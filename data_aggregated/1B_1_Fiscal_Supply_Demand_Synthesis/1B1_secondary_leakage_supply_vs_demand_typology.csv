@@ -1,0 +1,559 @@
+geo_level,geo_name,state_name,zone,demographic_group,is_adp_112,udise_pri_to_sec_supply_ratio,udise_c8_to_c9_transition_proxy_pct,udise_govt_c9_10_repeater_rate_pct,udise_rural_govt_arts_only_2018_19_pct,udise_sc_trans_8_to_9_pct,udise_st_trans_8_to_9_pct,udise_muslim_trans_8_to_9_pct,udise_cwsn_trans_8_to_9_pct,nsso71_n_hh,nsso71_sec_dist_ge3km_pct,nsso71_sec_dist_ge5km_pct,nsso71_secondary_nar_pct,nsso71_n_sec_dropouts,b7_rsn_financial_pct,b7_rsn_economic_work_pct,b7_rsn_domestic_work_pct,b7_rsn_unable_to_cope_pct,b7_rsn_marriage_pct,b7_rsn_school_far_off_pct,secondary_leakage_typology,low_n_flag
+National,All India,All India,All India,All India,,4.0,92.82,8.03,48.58,92.5,89.94,88.14,83.61,65926.0,16.39,8.45,51.66,22948.0,21.69,16.73,17.96,6.87,5.43,2.33,Academic-Wall Driven,0
+Zone,Central,All,Central,Zone Rollup,,5.46,86.42,9.85,,,,,,12739.0,20.12,10.52,40.07,5174.0,21.91,15.65,19.46,4.42,3.64,3.46,Multi-Failure,0
+Zone,East,All,East,Zone Rollup,,6.56,90.5,10.45,,,,,,12083.0,19.61,9.25,51.14,4414.0,27.61,14.95,17.19,6.58,7.48,1.07,Multi-Failure,0
+Zone,North,All,North,Zone Rollup,,2.87,95.37,6.04,,,,,,8768.0,9.39,4.27,48.34,2875.0,15.4,18.78,23.78,4.73,3.8,2.59,Low-Stress / Balanced Transition,0
+Zone,North-East,All,North-East,Zone Rollup,,4.26,93.43,17.44,,,,,,8385.0,18.28,10.65,56.34,3103.0,23.74,18.21,20.51,9.71,5.97,0.66,Multi-Failure,0
+Zone,South,All,South,Zone Rollup,,2.79,99.87,1.52,,,,,,13931.0,13.32,7.24,68.52,3633.0,19.86,17.01,12.16,8.4,6.59,1.89,Academic-Wall Driven,0
+Zone,West,All,West,Zone Rollup,,3.21,95.82,4.42,,,,,,8740.0,16.31,8.88,59.39,3307.0,18.99,18.5,19.24,10.26,5.21,3.25,Academic-Wall Driven,0
+Typology,Ageing / Low-TFR South + Goa,All,Typology Rollup,Ageing / Low-TFR South + Goa,,2.79,99.84,1.51,18.87,100.84,97.05,98.92,101.89,13743.0,13.41,7.28,68.68,3523.0,20.01,16.95,12.19,8.37,6.55,1.89,Academic-Wall Driven,0
+Typology,High-GSDP Industrial / Metro & Other,All,Typology Rollup,High-GSDP Industrial / Metro & Other,,3.68,99.29,14.01,58.38,105.6,93.64,99.83,96.69,17412.0,12.7,5.97,56.55,6144.0,24.51,15.77,16.35,8.23,7.58,2.08,Academic-Wall Driven,0
+Typology,North-East & Hill Special Category,All,Typology Rollup,North-East & Hill Special Category,,4.15,94.02,13.8,50.22,99.99,93.46,88.42,83.99,9281.0,18.65,10.35,55.15,3296.0,23.32,17.97,20.71,9.45,5.46,0.85,Multi-Failure,0
+Typology,UT (Non-Legislature),All,Typology Rollup,UT (Non-Legislature),,3.09,102.65,5.32,41.03,132.7,102.46,97.78,88.56,820.0,6.09,3.24,72.75,314.0,30.12,6.32,5.98,3.77,6.4,0.24,Low-Stress / Balanced Transition,0
+Typology,Youthful / High-Fertility EAG,All,Typology Rollup,Youthful / High-Fertility EAG,,4.82,86.24,6.15,51.47,82.9,85.83,72.8,68.13,23390.0,20.44,10.57,43.67,9229.0,20.35,17.07,21.37,5.11,3.62,2.89,Supply-Starved,0
+State,Andaman & Nicobar Islands,Andaman & Nicobar Islands,South,UT (Non-Legislature),,3.1,102.17,2.56,41.03,,,,,253.0,20.76,8.25,55.02,88.0,12.51,2.92,5.66,3.27,9.52,0.2,Low-Stress / Balanced Transition,0
+State,Andhra Pradesh,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,,2.96,98.63,0.45,18.87,,,,,2448.0,14.16,10.55,53.92,646.0,22.27,12.56,9.5,5.72,6.47,1.94,Low-Stress / Balanced Transition,0
+State,Arunachal Pradesh,Arunachal Pradesh,North-East,North-East & Hill Special Category,,5.55,102.6,11.81,50.22,,,,,626.0,45.78,35.41,54.63,145.0,25.73,4.67,20.22,5.52,8.78,0.0,Multi-Failure,0
+State,Assam,Assam,North-East,North-East & Hill Special Category,,4.41,93.16,19.49,50.22,,,,,2256.0,17.82,9.75,55.6,952.0,23.06,20.07,23.29,9.84,4.5,0.5,Multi-Failure,0
+State,Bihar,Bihar,East,Youthful / High-Fertility EAG,,6.72,75.37,3.29,51.47,,,,,3167.0,25.54,12.61,44.07,938.0,17.88,23.41,27.77,2.14,3.35,1.41,Multi-Failure,0
+State,Chandigarh,Chandigarh,North,UT (Non-Legislature),,1.17,103.56,6.53,41.03,,,,,184.0,0.0,0.0,84.32,36.0,21.34,1.1,3.29,0.0,3.66,0.0,Low-Stress / Balanced Transition,0
+State,Chhattisgarh,Chhattisgarh,Central,Youthful / High-Fertility EAG,,4.99,97.82,8.61,51.47,,,,,1205.0,20.12,7.46,54.94,383.0,14.76,17.43,18.46,6.04,3.23,2.85,Multi-Failure,0
+State,Dadra & Nagar Haveli and Daman & Diu,Dadra & Nagar Haveli and Daman & Diu,West,UT (Non-Legislature),,3.56,102.42,5.5,41.03,,,,,256.0,5.98,4.7,,116.0,43.28,9.71,7.84,2.12,7.01,0.42,Demand/Cost-Driven,0
+State,Delhi,Delhi,North,High-GSDP Industrial / Metro & Other,,2.21,90.73,8.79,58.38,,,,,1147.0,0.86,0.0,43.45,259.0,16.77,20.23,13.8,8.7,4.0,0.14,Academic-Wall Driven,0
+State,Goa,Goa,West,Ageing / Low-TFR South + Goa,,2.43,95.97,1.48,18.87,,,,,192.0,32.36,15.4,91.59,52.0,45.61,0.0,16.17,4.55,0.0,1.83,Demand/Cost-Driven,0
+State,Gujarat,Gujarat,West,High-GSDP Industrial / Metro & Other,,3.22,88.83,3.86,58.38,,,,,2887.0,18.68,9.81,53.85,1302.0,16.97,19.73,20.08,13.96,1.36,3.03,Academic-Wall Driven,0
+State,Haryana,Haryana,North,High-GSDP Industrial / Metro & Other,,1.94,95.83,3.3,58.38,,,,,1424.0,5.79,3.52,54.5,468.0,15.77,11.94,24.37,3.17,2.4,1.92,Low-Stress / Balanced Transition,0
+State,Himachal Pradesh,Himachal Pradesh,North,North-East & Hill Special Category,,2.72,98.05,5.14,50.22,,,,,896.0,20.83,8.54,67.24,193.0,18.96,15.46,22.79,6.72,0.18,2.82,Low-Stress / Balanced Transition,0
+State,Jammu & Kashmir,Jammu & Kashmir,North,North-East & Hill Special Category,,5.13,94.28,3.52,50.22,,,,,1280.0,18.0,12.33,44.39,442.0,25.38,22.29,16.41,4.21,0.67,0.41,Multi-Failure,0
+State,Jharkhand,Jharkhand,East,Youthful / High-Fertility EAG,,7.84,82.02,6.21,51.47,,,,,1453.0,27.26,15.62,43.09,609.0,15.18,18.02,26.49,4.56,8.78,1.69,Supply-Starved,0
+State,Karnataka,Karnataka,South,Ageing / Low-TFR South + Goa,,2.59,97.26,5.8,18.87,,,,,2959.0,11.11,6.3,73.58,1075.0,17.25,22.38,16.48,7.22,7.23,2.14,Low-Stress / Balanced Transition,0
+State,Kerala,Kerala,South,Ageing / Low-TFR South + Goa,,3.06,100.0,0.19,18.87,,,,,2478.0,15.44,4.54,80.32,404.0,19.78,10.83,4.4,16.62,6.99,0.51,Academic-Wall Driven,0
+State,Ladakh,Ladakh,North,UT (Non-Legislature),,4.8,97.56,4.24,41.03,,,,,,,,,,,,,,,,Supply-Starved,0
+State,Lakshadweep,Lakshadweep,South,UT (Non-Legislature),,2.27,107.67,2.72,41.03,,,,,127.0,9.92,3.96,75.11,74.0,0.75,15.12,3.01,54.0,5.25,0.0,Academic-Wall Driven,0
+State,Madhya Pradesh,Madhya Pradesh,Central,Youthful / High-Fertility EAG,,5.68,95.18,12.64,51.47,,,,,3611.0,29.03,16.77,46.94,1590.0,16.7,17.16,22.81,8.45,2.83,5.67,Multi-Failure,0
+State,Maharashtra,Maharashtra,West,High-GSDP Industrial / Metro & Other,,3.22,99.72,4.65,58.38,,,,,5405.0,14.98,8.35,62.09,1837.0,19.74,18.01,18.85,8.06,7.69,3.43,Academic-Wall Driven,0
+State,Manipur,Manipur,North-East,North-East & Hill Special Category,,3.39,93.37,6.58,50.22,,,,,1408.0,21.26,15.54,67.56,497.0,28.55,18.17,26.22,4.94,3.72,0.0,Demand/Cost-Driven,0
+State,Meghalaya,Meghalaya,North-East,North-East & Hill Special Category,,4.98,83.26,10.83,50.22,,,,,832.0,30.41,18.58,38.43,363.0,18.0,21.5,14.83,8.51,2.54,3.0,Multi-Failure,0
+State,Mizoram,Mizoram,North-East,North-East & Hill Special Category,,3.12,100.92,20.24,50.22,,,,,767.0,12.5,10.74,64.08,400.0,16.71,16.68,17.89,6.92,4.67,1.46,Academic-Wall Driven,0
+State,Nagaland,Nagaland,North-East,North-East & Hill Special Category,,3.2,103.87,14.92,50.22,,,,,576.0,11.17,10.04,73.14,167.0,19.64,10.48,15.42,6.67,4.19,0.0,Academic-Wall Driven,0
+State,Odisha,Odisha,East,Youthful / High-Fertility EAG,,4.12,98.12,1.46,51.47,,,,,2443.0,20.01,10.13,67.28,1080.0,28.29,10.93,15.01,12.16,1.07,1.43,Academic-Wall Driven,0
+State,Puducherry,Puducherry,South,Ageing / Low-TFR South + Goa,,1.69,106.63,3.19,18.87,,,,,256.0,8.06,7.16,56.94,62.0,24.58,17.55,1.65,1.01,0.49,1.32,Low-Stress / Balanced Transition,0
+State,Punjab,Punjab,North,High-GSDP Industrial / Metro & Other,,2.23,101.47,2.29,58.38,,,,,1529.0,5.46,0.56,53.07,491.0,23.28,16.5,20.68,3.02,6.33,1.19,Demand/Cost-Driven,0
+State,Rajasthan,Rajasthan,North,Youthful / High-Fertility EAG,,2.93,94.44,7.53,51.47,,,,,2917.0,11.6,5.85,43.17,1247.0,11.67,22.65,25.44,5.22,3.38,3.87,Academic-Wall Driven,0
+State,Sikkim,Sikkim,North-East,North-East & Hill Special Category,,4.39,106.46,11.87,50.22,,,,,512.0,11.15,5.52,42.26,121.0,6.59,15.98,7.79,10.59,2.56,1.62,Academic-Wall Driven,0
+State,Tamil Nadu,Tamil Nadu,South,Ageing / Low-TFR South + Goa,,3.42,103.84,0.08,18.87,,,,,3917.0,13.96,7.32,69.0,913.0,21.64,13.97,10.56,10.81,3.48,1.6,Academic-Wall Driven,0
+State,Telangana,Telangana,South,Ageing / Low-TFR South + Goa,,2.25,98.89,0.2,18.87,,,,,1493.0,12.18,6.12,67.9,371.0,17.71,23.1,15.63,5.43,12.15,2.76,Low-Stress / Balanced Transition,0
+State,Tripura,Tripura,North-East,North-East & Hill Special Category,,3.88,95.28,6.22,50.22,,,,,1408.0,9.21,2.88,62.37,458.0,35.8,6.44,3.92,14.61,22.11,0.33,Academic-Wall Driven,0
+State,Uttar Pradesh,Uttar Pradesh,Central,Youthful / High-Fertility EAG,,5.45,81.82,3.03,51.47,,,,,7923.0,16.46,8.42,35.64,3201.0,25.53,14.65,17.95,2.19,4.1,2.46,Supply-Starved,0
+State,Uttarakhand,Uttarakhand,North,Youthful / High-Fertility EAG,,3.94,96.79,4.87,51.47,,,,,671.0,19.72,10.02,61.03,181.0,15.06,13.96,33.24,4.65,4.48,1.54,Demand/Cost-Driven,0
+State,West Bengal,West Bengal,East,High-GSDP Industrial / Metro & Other,,8.5,109.16,19.98,58.38,,,,,5020.0,12.05,4.08,55.37,1787.0,37.17,10.98,8.91,6.86,13.21,0.46,Multi-Failure,0
+District,Andaman & Nicobar Islands | Nicobars,Andaman & Nicobar Islands,South,UT (Non-Legislature),0.0,2.68,94.99,2.86,41.03,,,,,31.0,95.39,83.73,,20.0,36.59,3.84,0.0,0.0,0.0,0.97,Supply-Starved,1
+District,Andhra Pradesh | Anantapur,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,0.0,2.46,96.52,0.15,18.87,,,,,208.0,29.05,23.36,64.29,61.0,33.43,28.03,15.13,0.0,7.56,0.0,Demand/Cost-Driven,0
+District,Andhra Pradesh | Chittoor,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,0.0,3.6,96.58,0.2,18.87,,,,,185.0,13.03,11.11,60.49,37.0,23.15,13.47,12.55,7.39,6.17,1.94,Low-Stress / Balanced Transition,0
+District,Andhra Pradesh | East Godavari,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,0.0,2.3,102.38,1.12,18.87,,,,,239.0,19.5,19.5,35.1,65.0,30.65,1.61,5.67,0.0,1.13,5.15,Low-Stress / Balanced Transition,0
+District,Andhra Pradesh | Guntur,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,0.0,2.07,101.2,0.53,18.87,,,,,256.0,10.77,9.69,64.3,64.0,12.25,22.85,17.26,16.1,8.61,0.0,Academic-Wall Driven,0
+District,Andhra Pradesh | Krishna,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,0.0,2.63,103.14,0.23,18.87,,,,,256.0,9.78,4.81,57.35,78.0,27.58,16.2,3.71,11.89,8.43,0.59,Academic-Wall Driven,0
+District,Andhra Pradesh | Kurnool,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,0.0,2.34,95.76,0.26,18.87,,,,,184.0,0.0,0.0,54.7,58.0,25.84,0.9,7.6,0.0,2.65,0.0,Low-Stress / Balanced Transition,0
+District,Andhra Pradesh | Prakasam,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,0.0,3.01,98.52,0.47,18.87,,,,,144.0,14.08,6.99,51.02,38.0,9.84,7.84,4.45,32.82,12.39,0.0,Academic-Wall Driven,0
+District,Andhra Pradesh | Srikakulam,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,0.0,3.45,99.34,0.11,18.87,,,,,128.0,8.12,8.12,81.29,27.0,37.12,0.0,0.0,0.0,0.0,0.0,Low-Stress / Balanced Transition,1
+District,Andhra Pradesh | Visakhapatnam,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,1.0,1.55,102.98,0.49,18.87,,,,,216.0,11.68,8.88,50.69,53.0,17.51,15.57,4.42,0.0,12.69,6.9,Low-Stress / Balanced Transition,0
+District,Andhra Pradesh | Vizianagaram,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,1.0,2.95,99.5,0.24,18.87,,,,,96.0,9.2,9.2,57.74,28.0,32.76,7.12,2.85,4.77,4.32,0.0,Low-Stress / Balanced Transition,1
+District,Andhra Pradesh | West Godavari,Andhra Pradesh,South,Ageing / Low-TFR South + Goa,0.0,2.73,100.89,1.42,18.87,,,,,184.0,11.97,1.17,69.61,55.0,16.18,17.44,7.43,0.0,5.6,3.75,Low-Stress / Balanced Transition,0
+District,Arunachal Pradesh | Changlang,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,6.87,107.25,12.53,50.22,,,,,56.0,51.17,35.22,,36.0,13.71,0.0,13.49,4.51,0.0,0.0,Multi-Failure,0
+District,Arunachal Pradesh | East Kameng,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,8.11,97.21,9.42,50.22,,,,,32.0,41.28,16.65,,9.0,36.16,19.7,19.7,0.0,24.44,0.0,Multi-Failure,1
+District,Arunachal Pradesh | East Siang,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,3.51,118.41,14.99,50.22,,,,,48.0,68.56,31.83,,2.0,39.14,0.0,0.0,60.86,0.0,0.0,Multi-Failure,1
+District,Arunachal Pradesh | Kurung Kumey,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,6.43,78.73,8.29,50.22,,,,,32.0,47.2,47.2,,8.0,7.15,11.91,0.0,0.0,11.91,0.0,Multi-Failure,1
+District,Arunachal Pradesh | Lohit,Arunachal Pradesh,North-East,North-East & Hill Special Category,1.0,5.88,94.56,3.36,50.22,,,,,80.0,48.14,37.72,73.33,15.0,26.01,0.0,42.49,5.01,10.12,0.0,Multi-Failure,1
+District,Arunachal Pradesh | Lower Dibang Valley,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,3.88,99.68,7.11,50.22,,,,,32.0,89.05,36.2,,4.0,0.0,56.48,0.0,43.52,0.0,0.0,Multi-Failure,1
+District,Arunachal Pradesh | Lower Subansiri,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,2.65,127.06,8.75,50.22,,,,,32.0,0.0,0.0,,6.0,0.0,0.0,53.45,0.0,0.0,0.0,Academic-Wall Driven,1
+District,Arunachal Pradesh | Papum Pare,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,5.91,106.85,17.37,50.22,,,,,64.0,15.28,15.28,60.05,4.0,66.85,0.0,0.0,0.0,0.0,0.0,Multi-Failure,1
+District,Arunachal Pradesh | Tawang,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,5.45,95.75,1.81,50.22,,,,,32.0,0.0,0.0,,2.0,0.0,0.0,0.0,0.0,50.0,0.0,Supply-Starved,1
+District,Arunachal Pradesh | Tirap,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,6.29,94.88,4.96,50.22,,,,,47.0,65.41,65.41,,17.0,62.78,4.37,2.02,5.9,0.0,0.0,Multi-Failure,1
+District,Arunachal Pradesh | Upper Subansiri,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,8.92,87.62,17.49,50.22,,,,,32.0,81.37,81.37,,5.0,15.07,0.0,0.0,34.79,45.24,0.0,Multi-Failure,1
+District,Arunachal Pradesh | West Kameng,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,4.7,83.93,4.59,50.22,,,,,32.0,35.03,35.03,,12.0,16.06,0.0,62.22,0.0,16.06,0.0,Multi-Failure,1
+District,Arunachal Pradesh | West Siang,Arunachal Pradesh,North-East,North-East & Hill Special Category,0.0,4.78,100.11,3.79,50.22,,,,,64.0,59.18,39.74,65.49,19.0,8.06,0.0,17.49,0.0,9.84,0.0,Supply-Starved,1
+District,Assam | Baksa,Assam,North-East,North-East & Hill Special Category,1.0,4.46,96.74,14.43,50.22,,,,,64.0,0.0,0.0,,31.0,24.08,16.1,26.64,3.82,5.98,0.0,Multi-Failure,0
+District,Assam | Barpeta,Assam,North-East,North-East & Hill Special Category,1.0,3.13,90.73,14.8,50.22,,,,,96.0,31.13,10.77,,33.0,12.4,25.7,51.29,1.07,0.02,0.0,Multi-Failure,0
+District,Assam | Bongaigaon,Assam,North-East,North-East & Hill Special Category,0.0,4.27,98.12,29.49,50.22,,,,,64.0,20.91,0.0,,29.0,11.18,27.95,24.46,1.05,16.64,0.0,Multi-Failure,1
+District,Assam | Cachar,Assam,North-East,North-East & Hill Special Category,0.0,5.59,98.0,27.87,50.22,,,,,112.0,34.99,18.71,,37.0,45.62,19.25,17.12,11.08,1.6,0.0,Multi-Failure,0
+District,Assam | Chirang,Assam,North-East,North-East & Hill Special Category,0.0,6.47,99.65,24.18,50.22,,,,,48.0,26.71,0.0,,21.0,1.89,48.46,18.11,31.54,0.0,0.0,Multi-Failure,1
+District,Assam | Darrang,Assam,North-East,North-East & Hill Special Category,1.0,3.72,90.47,10.61,50.22,,,,,80.0,0.0,0.0,,37.0,24.82,11.82,9.22,0.0,4.36,0.0,Academic-Wall Driven,0
+District,Assam | Dhemaji,Assam,North-East,North-East & Hill Special Category,0.0,3.97,100.09,5.76,50.22,,,,,64.0,33.83,27.15,,41.0,4.06,27.9,21.79,19.5,0.0,0.0,Academic-Wall Driven,0
+District,Assam | Dhubri,Assam,North-East,North-East & Hill Special Category,1.0,5.16,85.98,22.41,50.22,,,,,112.0,18.51,13.55,,39.0,0.56,19.38,41.38,11.85,2.85,0.0,Multi-Failure,0
+District,Assam | Dibrugarh,Assam,North-East,North-East & Hill Special Category,0.0,4.07,98.48,19.82,50.22,,,,,112.0,16.87,7.91,59.55,67.0,44.66,15.18,19.41,0.0,0.0,0.0,Multi-Failure,0
+District,Assam | Dima Hasao,Assam,North-East,North-East & Hill Special Category,0.0,7.04,96.76,13.37,50.22,,,,,32.0,0.0,0.0,,10.0,48.94,0.61,4.75,29.35,0.0,0.0,Multi-Failure,1
+District,Assam | Goalpara,Assam,North-East,North-East & Hill Special Category,1.0,5.31,91.97,24.77,50.22,,,,,80.0,5.59,2.4,,45.0,47.58,10.74,27.53,6.2,0.87,1.29,Multi-Failure,0
+District,Assam | Golaghat,Assam,North-East,North-East & Hill Special Category,0.0,4.05,93.98,20.69,50.22,,,,,80.0,22.01,17.13,52.21,38.0,1.2,34.18,30.31,0.0,17.06,0.0,Multi-Failure,0
+District,Assam | Hailakandi,Assam,North-East,North-East & Hill Special Category,1.0,7.53,82.84,18.94,50.22,,,,,64.0,12.76,12.36,,21.0,34.47,18.89,23.94,4.4,3.11,0.0,Multi-Failure,1
+District,Assam | Jorhat,Assam,North-East,North-East & Hill Special Category,0.0,3.67,96.74,16.45,50.22,,,,,96.0,12.41,0.71,58.23,53.0,0.59,29.09,17.74,21.43,5.5,3.17,Academic-Wall Driven,0
+District,Assam | Karbi Anglong,Assam,North-East,North-East & Hill Special Category,0.0,4.01,91.7,16.91,50.22,,,,,80.0,37.95,33.59,,17.0,2.81,53.26,2.81,0.0,2.39,0.0,Multi-Failure,1
+District,Assam | Kokrajhar,Assam,North-East,North-East & Hill Special Category,0.0,8.69,92.9,20.85,50.22,,,,,80.0,1.72,0.8,,31.0,19.64,45.33,35.03,0.0,0.0,0.0,Multi-Failure,0
+District,Assam | Lakhimpur,Assam,North-East,North-East & Hill Special Category,0.0,3.59,93.46,10.78,50.22,,,,,80.0,8.53,7.42,70.28,39.0,4.58,23.4,18.8,10.98,4.39,0.0,Academic-Wall Driven,0
+District,Assam | Morigaon,Assam,North-East,North-East & Hill Special Category,0.0,5.44,90.29,17.92,50.22,,,,,80.0,13.18,0.17,72.06,39.0,35.59,5.15,17.65,10.66,6.66,0.0,Multi-Failure,0
+District,Assam | Nagaon,Assam,North-East,North-East & Hill Special Category,0.0,3.31,86.33,17.78,50.22,,,,,144.0,11.86,3.12,29.85,65.0,38.79,10.16,12.78,12.0,7.75,0.0,Multi-Failure,0
+District,Assam | Nalbari,Assam,North-East,North-East & Hill Special Category,0.0,3.67,96.3,10.06,50.22,,,,,64.0,0.0,0.0,,11.0,40.6,14.91,34.92,0.0,6.33,0.0,Multi-Failure,1
+District,Assam | Sonitpur,Assam,North-East,North-East & Hill Special Category,0.0,4.18,94.34,22.65,50.22,,,,,96.0,17.49,7.16,,49.0,18.48,20.81,30.81,11.01,0.0,0.0,Multi-Failure,0
+District,Assam | Tinsukia,Assam,North-East,North-East & Hill Special Category,0.0,4.02,98.17,28.09,50.22,,,,,112.0,39.47,16.82,61.29,42.0,34.75,7.45,10.47,14.16,2.29,0.0,Multi-Failure,0
+District,Assam | Udalguri,Assam,North-East,North-East & Hill Special Category,1.0,5.8,91.37,23.19,50.22,,,,,64.0,36.82,36.82,,23.0,0.0,28.93,25.98,11.76,0.0,0.0,Multi-Failure,1
+District,Bihar | Araria,Bihar,East,Youthful / High-Fertility EAG,1.0,8.32,64.09,5.22,51.47,,,,,80.0,26.43,13.51,37.01,24.0,13.42,52.45,21.68,0.0,0.0,10.14,Multi-Failure,1
+District,Bihar | Arwal,Bihar,East,Youthful / High-Fertility EAG,0.0,6.59,86.32,3.81,51.47,,,,,32.0,0.0,0.0,,8.0,17.85,46.9,18.73,0.0,0.0,0.0,Multi-Failure,1
+District,Bihar | Banka,Bihar,East,Youthful / High-Fertility EAG,1.0,8.69,73.35,2.96,51.47,,,,,64.0,19.11,4.05,,16.0,19.95,5.77,43.16,11.72,0.19,0.0,Multi-Failure,1
+District,Bihar | Begusarai,Bihar,East,Youthful / High-Fertility EAG,1.0,5.48,76.52,2.27,51.47,,,,,96.0,7.87,4.28,40.89,26.0,23.44,53.03,17.84,0.0,4.17,0.0,Multi-Failure,1
+District,Bihar | Bhagalpur,Bihar,East,Youthful / High-Fertility EAG,0.0,5.24,80.68,3.8,51.47,,,,,96.0,24.61,1.77,,19.0,45.11,5.78,6.56,0.0,5.9,15.48,Supply-Starved,1
+District,Bihar | Bhojpur,Bihar,East,Youthful / High-Fertility EAG,0.0,6.84,82.74,4.05,51.47,,,,,96.0,0.0,0.0,60.38,26.0,23.06,8.44,19.78,0.0,0.0,0.0,Supply-Starved,1
+District,Bihar | Buxar,Bihar,East,Youthful / High-Fertility EAG,0.0,6.06,76.84,3.94,51.47,,,,,64.0,18.14,0.0,,25.0,0.0,19.42,12.64,5.29,5.39,0.0,Supply-Starved,1
+District,Bihar | Darbhanga,Bihar,East,Youthful / High-Fertility EAG,0.0,6.11,67.21,3.93,51.47,,,,,112.0,16.39,9.74,42.19,33.0,10.67,21.55,37.23,0.0,0.0,0.0,Multi-Failure,0
+District,Bihar | Gaya,Bihar,East,Youthful / High-Fertility EAG,1.0,7.02,74.05,3.59,51.47,,,,,112.0,30.35,27.54,38.15,53.0,24.35,43.68,4.7,1.9,12.12,0.0,Multi-Failure,0
+District,Bihar | Gopalganj,Bihar,East,Youthful / High-Fertility EAG,0.0,6.53,86.72,2.82,51.47,,,,,80.0,49.04,21.26,58.13,28.0,24.18,5.17,28.24,0.0,0.0,0.63,Supply-Starved,1
+District,Bihar | Jamui,Bihar,East,Youthful / High-Fertility EAG,1.0,8.85,69.8,2.66,51.47,,,,,64.0,47.82,33.26,49.65,30.0,8.23,4.54,53.73,0.0,21.44,0.0,Multi-Failure,0
+District,Bihar | Jehanabad,Bihar,East,Youthful / High-Fertility EAG,0.0,7.01,83.62,2.39,51.47,,,,,64.0,48.74,22.26,41.12,20.0,28.27,2.34,28.47,0.0,8.5,0.0,Supply-Starved,1
+District,Bihar | Kaimur (Bhabua),Bihar,East,Youthful / High-Fertility EAG,0.0,6.73,79.31,3.08,51.47,,,,,48.0,0.22,0.0,,3.0,0.0,0.0,2.88,0.0,0.0,0.0,Supply-Starved,1
+District,Bihar | Katihar,Bihar,East,Youthful / High-Fertility EAG,1.0,7.0,57.33,3.86,51.47,,,,,96.0,61.65,43.9,10.21,22.0,9.81,46.12,3.89,10.27,0.0,9.81,Multi-Failure,1
+District,Bihar | Khagaria,Bihar,East,Youthful / High-Fertility EAG,1.0,6.62,75.25,2.29,51.47,,,,,64.0,11.06,11.06,,8.0,43.55,4.99,0.0,0.0,40.99,0.0,Supply-Starved,1
+District,Bihar | Kishanganj,Bihar,East,Youthful / High-Fertility EAG,0.0,9.44,55.51,4.02,51.47,,,,,64.0,50.1,28.48,54.56,25.0,10.13,44.32,40.19,0.0,3.41,0.0,Multi-Failure,1
+District,Bihar | Lakhisarai,Bihar,East,Youthful / High-Fertility EAG,0.0,7.42,72.61,1.98,51.47,,,,,32.0,0.0,0.0,,11.0,28.05,0.0,57.37,12.88,1.7,0.0,Multi-Failure,1
+District,Bihar | Madhepura,Bihar,East,Youthful / High-Fertility EAG,0.0,7.03,64.39,4.32,51.47,,,,,64.0,22.62,12.06,,16.0,7.61,32.73,58.69,0.0,0.0,0.0,Multi-Failure,1
+District,Bihar | Madhubani,Bihar,East,Youthful / High-Fertility EAG,0.0,6.5,69.62,3.07,51.47,,,,,96.0,24.52,18.33,47.48,23.0,10.79,37.24,23.54,0.0,1.09,0.0,Multi-Failure,1
+District,Bihar | Munger,Bihar,East,Youthful / High-Fertility EAG,0.0,6.2,82.47,3.29,51.47,,,,,80.0,25.36,0.0,25.78,25.0,29.52,10.79,27.41,0.87,0.0,0.0,Multi-Failure,1
+District,Bihar | Muzaffarpur,Bihar,East,Youthful / High-Fertility EAG,1.0,6.84,80.36,3.02,51.47,,,,,112.0,14.78,7.12,56.27,30.0,17.17,13.31,16.53,25.66,3.59,0.0,Multi-Failure,0
+District,Bihar | Nalanda,Bihar,East,Youthful / High-Fertility EAG,0.0,7.52,82.19,2.79,51.47,,,,,96.0,27.01,8.48,39.1,34.0,15.57,0.03,0.0,0.0,1.83,1.5,Supply-Starved,0
+District,Bihar | Nawada,Bihar,East,Youthful / High-Fertility EAG,1.0,7.82,77.68,1.94,51.47,,,,,64.0,35.96,15.95,63.7,26.0,22.03,0.0,15.01,0.0,0.0,0.0,Supply-Starved,1
+District,Bihar | Pashchim Champaran,Bihar,East,Youthful / High-Fertility EAG,0.0,7.31,71.29,2.23,51.47,,,,,127.0,19.54,17.34,89.03,26.0,59.55,0.65,18.35,0.0,0.42,0.0,Multi-Failure,1
+District,Bihar | Patna,Bihar,East,Youthful / High-Fertility EAG,0.0,5.7,85.96,3.31,51.47,,,,,176.0,9.83,0.0,46.99,47.0,21.83,18.29,17.46,0.0,0.91,0.0,Supply-Starved,0
+District,Bihar | Purba Champaran,Bihar,East,Youthful / High-Fertility EAG,0.0,5.94,77.03,3.44,51.47,,,,,112.0,21.66,12.11,33.74,36.0,0.0,57.94,12.23,0.0,0.0,8.66,Multi-Failure,0
+District,Bihar | Purnia,Bihar,East,Youthful / High-Fertility EAG,1.0,6.63,65.86,3.93,51.47,,,,,96.0,51.73,36.83,30.31,29.0,4.59,7.36,71.25,0.0,0.0,0.0,Multi-Failure,1
+District,Bihar | Rohtas,Bihar,East,Youthful / High-Fertility EAG,0.0,6.3,90.61,3.03,51.47,,,,,112.0,0.0,0.0,60.75,43.0,13.46,37.86,39.44,0.0,1.83,0.0,Multi-Failure,0
+District,Bihar | Saharsa,Bihar,East,Youthful / High-Fertility EAG,0.0,6.95,67.88,2.62,51.47,,,,,64.0,4.82,0.0,,22.0,29.39,20.11,24.5,0.0,4.72,0.0,Multi-Failure,1
+District,Bihar | Samastipur,Bihar,East,Youthful / High-Fertility EAG,0.0,5.75,80.99,4.3,51.47,,,,,96.0,22.47,10.73,19.99,18.0,3.32,22.43,66.05,0.0,8.2,0.0,Multi-Failure,1
+District,Bihar | Saran,Bihar,East,Youthful / High-Fertility EAG,0.0,6.06,81.55,2.69,51.47,,,,,112.0,31.9,2.13,51.22,40.0,20.07,26.28,13.83,0.0,2.28,0.0,Multi-Failure,0
+District,Bihar | Sheikhpura,Bihar,East,Youthful / High-Fertility EAG,1.0,6.37,85.38,3.69,51.47,,,,,32.0,40.53,40.53,,8.0,21.77,0.0,37.51,0.0,0.0,0.0,Supply-Starved,1
+District,Bihar | Sheohar,Bihar,East,Youthful / High-Fertility EAG,0.0,6.83,66.58,2.78,51.47,,,,,32.0,29.71,0.0,,7.0,0.0,0.15,9.6,0.0,0.15,0.0,Supply-Starved,1
+District,Bihar | Sitamarhi,Bihar,East,Youthful / High-Fertility EAG,1.0,7.25,59.65,3.98,51.47,,,,,80.0,61.67,31.18,42.2,27.0,47.03,8.42,28.55,0.0,0.62,0.0,Multi-Failure,1
+District,Bihar | Siwan,Bihar,East,Youthful / High-Fertility EAG,0.0,6.85,85.61,2.84,51.47,,,,,96.0,0.0,0.0,41.31,36.0,2.97,13.2,75.13,0.0,7.11,0.0,Multi-Failure,0
+District,Bihar | Supaul,Bihar,East,Youthful / High-Fertility EAG,0.0,8.97,67.4,3.72,51.47,,,,,64.0,36.81,18.05,,16.0,16.05,57.39,20.65,0.0,0.0,0.0,Multi-Failure,1
+District,Bihar | Vaishali,Bihar,East,Youthful / High-Fertility EAG,0.0,5.89,82.47,3.55,51.47,,,,,96.0,47.87,5.64,50.38,23.0,3.12,11.68,42.79,2.36,9.34,0.0,Supply-Starved,1
+District,Chandigarh | Chandigarh,Chandigarh,North,UT (Non-Legislature),0.0,1.17,103.56,6.53,41.03,,,,,184.0,0.0,0.0,84.32,36.0,21.34,1.1,3.29,0.0,3.66,0.0,Low-Stress / Balanced Transition,0
+District,Chhattisgarh | Bijapur,Chhattisgarh,Central,Youthful / High-Fertility EAG,1.0,10.43,79.61,4.43,51.47,,,,,32.0,42.9,42.9,,8.0,1.76,78.1,3.28,0.0,0.0,0.0,Multi-Failure,1
+District,Chhattisgarh | Bilaspur,Chhattisgarh,Central,Youthful / High-Fertility EAG,0.0,3.48,101.34,9.58,51.47,,,,,80.0,14.13,14.13,60.53,26.0,24.39,3.96,11.84,26.78,7.29,0.0,Academic-Wall Driven,1
+District,Chhattisgarh | Dhamtari,Chhattisgarh,Central,Youthful / High-Fertility EAG,0.0,4.59,111.55,12.31,51.47,,,,,48.0,20.8,0.0,,22.0,18.85,13.72,16.11,0.0,0.0,0.0,Multi-Failure,1
+District,Chhattisgarh | Durg,Chhattisgarh,Central,Youthful / High-Fertility EAG,0.0,2.74,105.43,9.29,51.47,,,,,128.0,2.77,0.0,23.95,46.0,11.15,17.13,27.26,3.47,0.0,0.0,Academic-Wall Driven,0
+District,Chhattisgarh | Jashpur,Chhattisgarh,Central,Youthful / High-Fertility EAG,0.0,7.59,91.46,4.75,51.47,,,,,48.0,24.39,0.0,,11.0,74.64,0.0,0.0,6.07,0.0,8.03,Multi-Failure,1
+District,Chhattisgarh | Korba,Chhattisgarh,Central,Youthful / High-Fertility EAG,1.0,5.68,98.16,10.35,51.47,,,,,64.0,57.77,32.54,,19.0,6.25,67.99,12.18,0.0,5.59,0.0,Multi-Failure,1
+District,Chhattisgarh | Koriya,Chhattisgarh,Central,Youthful / High-Fertility EAG,0.0,4.71,97.79,7.95,51.47,,,,,32.0,9.87,9.87,,4.0,36.84,0.0,24.81,0.0,0.0,1.5,Multi-Failure,1
+District,Chhattisgarh | Mahasamund,Chhattisgarh,Central,Youthful / High-Fertility EAG,1.0,5.4,95.2,9.49,51.47,,,,,48.0,0.0,0.0,,15.0,18.23,13.52,43.71,0.0,0.0,2.77,Multi-Failure,1
+District,Chhattisgarh | Raigarh,Chhattisgarh,Central,Youthful / High-Fertility EAG,0.0,5.19,93.47,7.35,51.47,,,,,80.0,14.77,14.77,70.09,22.0,17.05,42.61,16.27,0.0,5.67,0.0,Multi-Failure,1
+District,Chhattisgarh | Raipur,Chhattisgarh,Central,Youthful / High-Fertility EAG,0.0,2.6,100.4,10.17,51.47,,,,,173.0,0.0,0.0,54.86,55.0,5.73,21.23,7.15,7.45,1.04,0.09,Academic-Wall Driven,0
+District,Chhattisgarh | Rajnandgaon,Chhattisgarh,Central,Youthful / High-Fertility EAG,1.0,4.02,105.99,10.84,51.47,,,,,80.0,37.25,16.07,58.46,27.0,10.32,12.72,21.05,0.1,0.0,0.0,Multi-Failure,1
+District,Chhattisgarh | Surguja,Chhattisgarh,Central,Youthful / High-Fertility EAG,0.0,5.97,98.04,7.21,51.47,,,,,96.0,74.12,8.44,66.51,43.0,17.17,1.87,19.16,2.39,0.0,5.85,Multi-Failure,0
+District,Goa | North Goa,Goa,West,Ageing / Low-TFR South + Goa,0.0,2.49,95.42,0.85,18.87,,,,,96.0,29.68,6.98,97.97,21.0,39.7,0.0,31.6,4.67,0.0,0.49,Demand/Cost-Driven,1
+District,Goa | South Goa,Goa,West,Ageing / Low-TFR South + Goa,0.0,2.38,96.41,2.05,18.87,,,,,96.0,35.88,26.45,88.89,31.0,50.87,0.0,2.41,4.45,0.0,3.02,Supply-Starved,0
+District,Gujarat | Ahmedabad,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,2.02,86.17,6.28,58.38,,,,,288.0,4.68,4.68,71.23,98.0,49.81,6.36,5.01,0.0,4.75,1.22,Demand/Cost-Driven,0
+District,Gujarat | Amreli,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,2.97,85.47,3.85,58.38,,,,,80.0,13.65,13.65,77.24,38.0,5.95,29.06,27.68,31.99,0.0,1.64,Multi-Failure,0
+District,Gujarat | Anand,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.48,95.91,3.64,58.38,,,,,96.0,8.62,8.62,44.96,42.0,20.87,15.72,15.54,0.0,0.0,0.0,Low-Stress / Balanced Transition,0
+District,Gujarat | Banas Kantha,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.98,84.33,5.17,58.38,,,,,144.0,30.4,14.92,57.34,78.0,9.67,32.21,30.56,1.03,0.0,0.0,Demand/Cost-Driven,0
+District,Gujarat | Bharuch,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.15,94.1,3.97,58.38,,,,,80.0,18.66,0.0,47.4,34.0,17.43,23.88,21.57,6.25,0.0,8.31,Demand/Cost-Driven,0
+District,Gujarat | Bhavnagar,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,2.82,92.12,3.79,58.38,,,,,128.0,32.42,0.0,58.72,114.0,16.04,24.05,15.96,23.51,0.3,6.97,Academic-Wall Driven,0
+District,Gujarat | Gandhinagar,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,2.15,104.65,2.4,58.38,,,,,80.0,19.84,0.0,,24.0,42.18,19.97,18.75,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Gujarat | Jamnagar,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.03,82.9,4.22,58.38,,,,,96.0,4.11,0.0,,29.0,0.92,21.79,7.31,65.66,0.0,0.0,Academic-Wall Driven,1
+District,Gujarat | Junagadh,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,2.72,97.59,1.79,58.38,,,,,112.0,26.26,16.21,49.88,52.0,7.66,29.02,23.26,21.67,0.0,11.0,Academic-Wall Driven,0
+District,Gujarat | Kachchh,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.72,80.76,8.05,58.38,,,,,112.0,21.42,21.42,32.5,58.0,0.0,46.52,32.86,0.0,0.0,0.0,Multi-Failure,0
+District,Gujarat | Kheda,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,4.02,93.19,2.62,58.38,,,,,96.0,0.0,0.0,47.29,35.0,21.99,0.0,4.73,0.0,0.0,0.0,Low-Stress / Balanced Transition,0
+District,Gujarat | Mahesana,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.1,95.49,3.65,58.38,,,,,96.0,7.96,7.96,66.01,55.0,3.56,0.98,23.0,10.71,8.34,9.33,Academic-Wall Driven,0
+District,Gujarat | Narmada,Gujarat,West,High-GSDP Industrial / Metro & Other,1.0,5.68,88.57,1.96,58.38,,,,,47.0,71.93,18.54,,24.0,25.14,14.69,12.81,0.0,0.0,0.0,Supply-Starved,1
+District,Gujarat | Navsari,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.46,110.09,0.72,58.38,,,,,80.0,25.97,17.84,36.3,32.0,54.6,24.69,1.99,0.0,0.41,0.0,Demand/Cost-Driven,0
+District,Gujarat | Panch Mahals,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,4.44,86.26,1.84,58.38,,,,,112.0,46.35,23.58,72.77,50.0,18.64,0.0,29.84,16.63,1.89,0.0,Multi-Failure,0
+District,Gujarat | Patan,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.37,84.39,5.41,58.38,,,,,80.0,24.84,24.84,14.78,28.0,6.42,14.51,38.77,0.0,0.0,11.39,Low-Stress / Balanced Transition,1
+District,Gujarat | Porbandar,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.16,90.65,2.61,58.38,,,,,64.0,0.0,0.0,61.09,23.0,3.42,36.15,47.14,3.6,0.0,0.0,Demand/Cost-Driven,1
+District,Gujarat | Rajkot,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,2.21,90.61,2.1,58.38,,,,,208.0,14.13,9.1,54.64,96.0,1.65,38.37,31.29,2.34,1.35,3.07,Demand/Cost-Driven,0
+District,Gujarat | Sabar Kantha,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.65,88.73,2.02,58.38,,,,,96.0,0.0,0.0,49.79,34.0,11.42,13.5,30.21,0.0,5.25,0.0,Low-Stress / Balanced Transition,0
+District,Gujarat | Surat,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,2.47,90.36,2.32,58.38,,,,,224.0,4.34,0.0,54.47,80.0,9.66,29.68,25.08,23.42,0.05,0.0,Multi-Failure,0
+District,Gujarat | Surendranagar,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,2.83,77.63,3.47,58.38,,,,,80.0,64.62,51.97,50.08,38.0,0.99,24.04,31.96,0.0,0.0,0.0,Supply-Starved,0
+District,Gujarat | Tapi,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,5.35,80.26,2.58,58.38,,,,,48.0,43.1,43.1,,29.0,0.0,27.73,8.47,40.86,0.0,0.0,Multi-Failure,1
+District,Gujarat | Vadodara,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,2.8,92.88,3.41,58.38,,,,,200.0,25.91,9.01,44.71,88.0,44.89,7.39,14.55,16.96,0.0,3.86,Multi-Failure,0
+District,Gujarat | Valsad,Gujarat,West,High-GSDP Industrial / Metro & Other,0.0,3.68,84.3,2.48,58.38,,,,,96.0,34.35,19.18,61.07,33.0,20.61,19.4,2.89,5.99,6.27,13.42,Low-Stress / Balanced Transition,0
+District,Haryana | Ambala,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,2.31,100.46,3.91,58.38,,,,,64.0,0.0,0.0,,21.0,4.47,16.25,23.73,19.19,0.0,0.0,Academic-Wall Driven,1
+District,Haryana | Bhiwani,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.8,104.82,3.14,58.38,,,,,96.0,9.45,0.0,72.54,28.0,0.0,34.38,23.65,0.0,0.0,0.0,Low-Stress / Balanced Transition,1
+District,Haryana | Faridabad,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.99,91.48,2.24,58.38,,,,,96.0,6.47,6.47,39.08,25.0,27.29,20.18,23.87,4.89,0.0,0.0,Demand/Cost-Driven,1
+District,Haryana | Fatehabad,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.96,101.74,3.7,58.38,,,,,48.0,0.0,0.0,,20.0,32.57,16.11,12.05,0.0,24.18,0.0,Demand/Cost-Driven,1
+District,Haryana | Hisar,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.67,102.17,3.65,58.38,,,,,80.0,0.0,0.0,66.62,22.0,14.06,7.22,25.33,0.0,0.0,0.0,Low-Stress / Balanced Transition,1
+District,Haryana | Jhajjar,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.51,105.14,2.82,58.38,,,,,64.0,0.0,0.0,80.97,17.0,44.89,0.0,10.97,7.94,0.89,18.91,Low-Stress / Balanced Transition,1
+District,Haryana | Jind,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.67,103.01,2.84,58.38,,,,,80.0,14.74,0.0,76.14,22.0,0.0,0.03,43.82,2.92,0.0,0.0,Low-Stress / Balanced Transition,1
+District,Haryana | Kaithal,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.89,103.19,3.52,58.38,,,,,64.0,0.0,0.0,97.08,31.0,6.66,23.11,24.66,1.15,0.0,0.0,Low-Stress / Balanced Transition,0
+District,Haryana | Karnal,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,2.04,98.46,4.82,58.38,,,,,80.0,0.0,0.0,46.32,36.0,9.39,11.83,27.79,0.0,0.0,7.44,Low-Stress / Balanced Transition,0
+District,Haryana | Kurukshetra,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,2.45,101.46,4.02,58.38,,,,,56.0,2.88,0.0,,16.0,0.0,19.38,24.81,17.79,0.0,3.46,Academic-Wall Driven,1
+District,Haryana | Mahendragarh,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,2.01,105.4,2.11,58.38,,,,,48.0,0.0,0.0,,13.0,16.38,12.55,8.75,2.36,0.0,0.0,Low-Stress / Balanced Transition,1
+District,Haryana | Palwal,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,2.19,85.4,1.89,58.38,,,,,64.0,0.46,0.46,48.11,22.0,5.38,5.28,3.56,0.09,0.0,0.0,Low-Stress / Balanced Transition,1
+District,Haryana | Panchkula,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,2.73,96.05,5.48,58.38,,,,,40.0,27.04,27.04,,9.0,0.0,6.91,0.0,0.0,6.91,0.0,Low-Stress / Balanced Transition,1
+District,Haryana | Panipat,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.94,98.76,2.44,58.38,,,,,64.0,13.3,13.3,,32.0,43.26,10.34,14.08,0.5,0.0,0.0,Demand/Cost-Driven,0
+District,Haryana | Rewari,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.89,102.83,2.47,58.38,,,,,64.0,0.0,0.0,,23.0,15.08,2.4,58.06,0.0,2.63,1.4,Demand/Cost-Driven,1
+District,Haryana | Rohtak,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.32,97.96,3.45,58.38,,,,,64.0,0.0,0.0,,19.0,0.0,6.92,34.17,0.4,0.57,0.4,Low-Stress / Balanced Transition,1
+District,Haryana | Sirsa,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,2.05,98.7,4.09,58.38,,,,,80.0,13.98,13.98,,32.0,24.7,13.89,5.31,3.6,11.54,3.87,Low-Stress / Balanced Transition,0
+District,Haryana | Sonipat,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,1.7,99.64,2.54,58.38,,,,,64.0,0.0,0.0,59.81,13.0,9.53,7.1,43.69,0.0,0.0,4.0,Demand/Cost-Driven,1
+District,Haryana | Yamunanagar,Haryana,North,High-GSDP Industrial / Metro & Other,0.0,2.58,95.84,4.81,58.38,,,,,80.0,15.2,0.0,25.89,29.0,12.22,0.0,47.58,3.46,1.93,0.0,Low-Stress / Balanced Transition,1
+District,Himachal Pradesh | Chamba,Himachal Pradesh,North,North-East & Hill Special Category,1.0,4.07,96.07,7.26,50.22,,,,,80.0,31.54,21.93,100.0,25.0,14.98,6.9,23.41,11.39,0.0,11.38,Academic-Wall Driven,1
+District,Himachal Pradesh | Kangra,Himachal Pradesh,North,North-East & Hill Special Category,0.0,2.13,102.26,2.88,50.22,,,,,112.0,17.05,6.0,78.31,17.0,10.51,15.25,45.11,0.96,0.0,0.0,Demand/Cost-Driven,1
+District,Himachal Pradesh | Kullu,Himachal Pradesh,North,North-East & Hill Special Category,0.0,3.16,96.72,7.54,50.22,,,,,64.0,17.62,10.77,61.72,8.0,6.98,0.0,25.95,0.0,0.0,0.0,Academic-Wall Driven,1
+District,Himachal Pradesh | Mandi,Himachal Pradesh,North,North-East & Hill Special Category,0.0,2.69,98.95,3.06,50.22,,,,,112.0,12.82,6.66,62.64,17.0,12.06,6.82,70.68,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Himachal Pradesh | Shimla,Himachal Pradesh,North,North-East & Hill Special Category,0.0,2.94,99.14,5.81,50.22,,,,,128.0,19.38,0.06,53.96,18.0,7.01,3.32,16.39,36.74,1.71,0.0,Academic-Wall Driven,1
+District,Himachal Pradesh | Sirmaur,Himachal Pradesh,North,North-East & Hill Special Category,0.0,3.22,94.28,9.5,50.22,,,,,80.0,11.47,11.47,64.86,38.0,18.15,10.85,4.61,0.0,0.35,10.32,Academic-Wall Driven,0
+District,Himachal Pradesh | Solan,Himachal Pradesh,North,North-East & Hill Special Category,0.0,2.95,94.88,6.72,50.22,,,,,80.0,41.65,14.79,60.84,21.0,0.0,56.43,9.79,9.74,0.0,0.0,Multi-Failure,1
+District,Himachal Pradesh | Una,Himachal Pradesh,North,North-East & Hill Special Category,0.0,2.12,97.86,3.81,50.22,,,,,80.0,13.81,0.53,,20.0,71.34,1.75,1.75,4.85,0.0,0.0,Demand/Cost-Driven,1
+District,Jharkhand | Bokaro,Jharkhand,East,Youthful / High-Fertility EAG,1.0,7.07,92.08,4.22,51.47,,,,,80.0,15.8,15.8,20.32,49.0,17.16,5.16,13.95,8.45,21.25,0.0,Multi-Failure,0
+District,Jharkhand | Chatra,Jharkhand,East,Youthful / High-Fertility EAG,1.0,10.2,74.3,5.05,51.47,,,,,48.0,21.56,21.56,,12.0,0.0,59.5,33.11,0.0,7.39,0.0,Multi-Failure,1
+District,Jharkhand | Deoghar,Jharkhand,East,Youthful / High-Fertility EAG,0.0,11.37,73.87,7.29,51.47,,,,,80.0,58.85,16.58,29.99,37.0,8.34,19.81,53.38,0.0,3.07,0.0,Multi-Failure,0
+District,Jharkhand | Dhanbad,Jharkhand,East,Youthful / High-Fertility EAG,0.0,7.32,89.92,6.13,51.47,,,,,112.0,3.14,0.37,61.8,44.0,33.78,2.03,20.19,16.82,13.79,0.0,Multi-Failure,0
+District,Jharkhand | Dumka,Jharkhand,East,Youthful / High-Fertility EAG,1.0,13.1,77.14,7.73,51.47,,,,,42.0,42.45,37.87,,11.0,0.0,69.54,16.18,0.0,1.4,11.43,Multi-Failure,1
+District,Jharkhand | Garhwa,Jharkhand,East,Youthful / High-Fertility EAG,1.0,7.82,78.19,4.16,51.47,,,,,57.0,13.63,0.0,,22.0,6.49,3.63,2.38,0.0,0.0,4.3,Supply-Starved,1
+District,Jharkhand | Giridih,Jharkhand,East,Youthful / High-Fertility EAG,1.0,11.27,79.06,5.01,51.47,,,,,96.0,32.17,28.33,35.24,52.0,21.6,24.33,18.47,7.38,12.91,0.0,Multi-Failure,0
+District,Jharkhand | Godda,Jharkhand,East,Youthful / High-Fertility EAG,1.0,8.89,72.31,7.72,51.47,,,,,64.0,52.27,13.95,,10.0,4.58,24.84,51.19,0.0,0.0,0.0,Multi-Failure,1
+District,Jharkhand | Gumla,Jharkhand,East,Youthful / High-Fertility EAG,1.0,7.85,81.54,7.68,51.47,,,,,36.0,76.08,51.18,,11.0,23.88,20.86,6.19,0.0,0.0,4.23,Multi-Failure,1
+District,Jharkhand | Hazaribagh,Jharkhand,East,Youthful / High-Fertility EAG,1.0,5.23,87.7,3.69,51.47,,,,,80.0,11.18,11.18,32.92,35.0,12.33,31.32,33.46,0.0,16.16,6.53,Multi-Failure,0
+District,Jharkhand | Jamtara,Jharkhand,East,Youthful / High-Fertility EAG,0.0,11.14,71.42,7.07,51.47,,,,,48.0,22.98,22.98,,19.0,41.25,1.27,38.46,8.65,0.0,0.0,Multi-Failure,1
+District,Jharkhand | Khunti,Jharkhand,East,Youthful / High-Fertility EAG,1.0,7.18,81.48,8.0,51.47,,,,,32.0,46.31,27.67,,8.0,62.8,0.0,3.81,0.0,15.11,0.0,Multi-Failure,1
+District,Jharkhand | Latehar,Jharkhand,East,Youthful / High-Fertility EAG,1.0,9.67,88.19,4.97,51.47,,,,,48.0,38.48,38.48,,13.0,27.24,28.04,0.0,0.0,14.79,6.67,Supply-Starved,1
+District,Jharkhand | Lohardaga,Jharkhand,East,Youthful / High-Fertility EAG,1.0,6.48,78.59,7.52,51.47,,,,,32.0,23.75,0.0,,16.0,37.18,0.0,21.35,0.0,0.0,9.91,Multi-Failure,1
+District,Jharkhand | Pakur,Jharkhand,East,Youthful / High-Fertility EAG,1.0,11.95,62.3,3.99,51.47,,,,,48.0,20.96,8.28,,21.0,1.93,19.19,57.55,0.0,1.08,0.0,Multi-Failure,1
+District,Jharkhand | Palamu,Jharkhand,East,Youthful / High-Fertility EAG,1.0,9.71,77.88,5.29,51.47,,,,,64.0,15.4,0.0,54.03,31.0,1.9,48.87,6.64,0.0,8.46,9.66,Supply-Starved,0
+District,Jharkhand | Ramgarh,Jharkhand,East,Youthful / High-Fertility EAG,1.0,4.71,89.26,4.85,51.47,,,,,32.0,0.0,0.0,,12.0,52.51,13.21,28.25,0.0,2.24,0.0,Multi-Failure,1
+District,Jharkhand | Ranchi,Jharkhand,East,Youthful / High-Fertility EAG,1.0,4.72,95.42,7.19,51.47,,,,,118.0,11.59,3.6,53.85,41.0,21.84,16.02,37.35,6.53,0.0,0.4,Multi-Failure,0
+District,Jharkhand | Simdega,Jharkhand,East,Youthful / High-Fertility EAG,1.0,6.55,87.05,7.75,51.47,,,,,32.0,50.68,48.86,,18.0,0.4,1.35,13.23,0.41,45.95,0.0,Multi-Failure,1
+District,Karnataka | Bagalkot,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,2.72,102.78,5.7,18.87,,,,,80.0,2.75,1.41,74.9,31.0,3.48,29.31,2.39,0.0,22.52,2.68,Low-Stress / Balanced Transition,0
+District,Karnataka | Bidar,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,2.54,97.78,6.2,18.87,,,,,80.0,0.0,0.0,51.04,36.0,0.0,61.36,31.09,5.45,0.99,0.0,Demand/Cost-Driven,0
+District,Karnataka | Chikkaballapura,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,3.81,90.95,5.7,18.87,,,,,64.0,11.78,11.78,,30.0,19.01,4.13,1.49,0.0,26.97,0.0,Low-Stress / Balanced Transition,0
+District,Karnataka | Chitradurga,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,3.15,95.16,3.95,18.87,,,,,96.0,9.18,0.0,89.02,24.0,42.74,5.38,0.45,26.59,1.98,0.0,Academic-Wall Driven,1
+District,Karnataka | Dakshina Kannada,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,1.85,93.44,2.32,18.87,,,,,112.0,3.54,3.54,68.1,50.0,47.4,0.0,1.27,22.25,0.31,1.16,Academic-Wall Driven,0
+District,Karnataka | Davanagere,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,2.44,96.66,5.98,18.87,,,,,112.0,12.08,2.52,38.98,54.0,0.89,35.13,24.63,0.0,2.0,6.05,Demand/Cost-Driven,0
+District,Karnataka | Dharwad,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,1.79,103.23,7.48,18.87,,,,,96.0,19.95,16.33,60.89,45.0,0.0,41.55,18.66,1.65,4.51,0.0,Multi-Failure,0
+District,Karnataka | Gadag,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,1.98,108.57,7.49,18.87,,,,,64.0,14.81,14.81,,29.0,2.46,39.78,29.39,0.0,0.03,0.0,Multi-Failure,1
+District,Karnataka | Hassan,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,3.56,90.35,3.56,18.87,,,,,96.0,15.98,15.98,63.9,17.0,55.68,28.41,0.0,3.57,0.0,0.69,Demand/Cost-Driven,1
+District,Karnataka | Haveri,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,2.31,103.14,6.96,18.87,,,,,80.0,13.07,13.07,38.56,56.0,6.41,28.17,21.54,9.66,3.84,0.0,Academic-Wall Driven,0
+District,Karnataka | Kodagu,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,2.31,94.47,3.22,18.87,,,,,32.0,30.59,0.0,,8.0,11.15,25.34,0.0,50.69,0.0,0.0,Academic-Wall Driven,1
+District,Karnataka | Kolar,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,3.99,92.28,4.84,18.87,,,,,96.0,29.5,28.18,68.73,36.0,70.78,2.75,0.0,0.0,4.92,0.0,Demand/Cost-Driven,0
+District,Karnataka | Koppal,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,2.63,100.56,6.56,18.87,,,,,80.0,1.77,0.0,64.92,18.0,14.79,32.29,34.86,5.14,9.62,0.0,Demand/Cost-Driven,1
+District,Karnataka | Mandya,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,3.03,90.35,3.26,18.87,,,,,96.0,0.0,0.0,65.9,23.0,12.54,10.18,7.37,38.62,0.0,3.35,Academic-Wall Driven,1
+District,Karnataka | Raichur,Karnataka,South,Ageing / Low-TFR South + Goa,1.0,3.08,94.33,4.93,18.87,,,,,96.0,17.78,17.78,92.13,20.0,36.52,17.48,19.79,4.1,0.0,0.0,Demand/Cost-Driven,1
+District,Karnataka | Ramanagara,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,3.26,93.77,3.52,18.87,,,,,48.0,23.17,8.73,,15.0,62.57,0.0,3.04,0.0,20.4,2.95,Demand/Cost-Driven,1
+District,Karnataka | Udupi,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,2.29,108.0,1.87,18.87,,,,,64.0,15.56,15.56,,26.0,63.03,0.0,0.06,17.3,0.0,0.0,Multi-Failure,1
+District,Karnataka | Uttara Kannada,Karnataka,South,Ageing / Low-TFR South + Goa,0.0,3.76,100.84,4.21,18.87,,,,,80.0,39.31,36.57,,28.0,5.24,28.17,15.04,11.39,8.04,14.99,Multi-Failure,1
+District,Kerala | Alappuzha,Kerala,South,Ageing / Low-TFR South + Goa,0.0,2.97,102.2,0.02,18.87,,,,,160.0,0.77,0.0,77.88,19.0,33.55,19.88,7.87,25.28,0.0,0.0,Multi-Failure,1
+District,Kerala | Ernakulam,Kerala,South,Ageing / Low-TFR South + Goa,0.0,2.15,100.49,0.65,18.87,,,,,216.0,10.59,5.47,63.81,12.0,24.05,4.9,0.0,7.62,3.18,0.0,Low-Stress / Balanced Transition,1
+District,Kerala | Idukki,Kerala,South,Ageing / Low-TFR South + Goa,0.0,2.39,99.35,0.35,18.87,,,,,96.0,43.53,32.24,87.7,11.0,21.93,54.07,4.92,0.0,0.0,0.0,Multi-Failure,1
+District,Kerala | Kannur,Kerala,South,Ageing / Low-TFR South + Goa,0.0,4.25,100.8,0.22,18.87,,,,,192.0,16.57,0.66,88.8,43.0,4.05,8.1,4.06,9.24,13.5,0.0,Academic-Wall Driven,0
+District,Kerala | Kasaragod,Kerala,South,Ageing / Low-TFR South + Goa,0.0,2.7,99.11,0.15,18.87,,,,,104.0,8.49,2.47,87.68,35.0,22.88,9.7,16.57,0.76,10.43,0.0,Low-Stress / Balanced Transition,0
+District,Kerala | Kollam,Kerala,South,Ageing / Low-TFR South + Goa,0.0,3.03,102.34,0.08,18.87,,,,,208.0,17.4,0.17,92.88,22.0,19.25,16.67,7.57,12.39,4.0,0.0,Academic-Wall Driven,1
+District,Kerala | Kottayam,Kerala,South,Ageing / Low-TFR South + Goa,0.0,2.69,101.28,0.42,18.87,,,,,144.0,9.87,2.85,91.78,10.0,9.15,14.24,0.0,44.49,0.0,0.0,Academic-Wall Driven,1
+District,Kerala | Kozhikode,Kerala,South,Ageing / Low-TFR South + Goa,0.0,4.26,99.35,0.09,18.87,,,,,207.0,18.51,5.83,69.5,47.0,23.15,7.08,1.37,18.78,3.3,0.7,Academic-Wall Driven,0
+District,Kerala | Malappuram,Kerala,South,Ageing / Low-TFR South + Goa,0.0,3.53,96.65,0.15,18.87,,,,,288.0,31.21,6.7,76.29,88.0,16.16,10.26,7.12,19.0,20.6,0.8,Academic-Wall Driven,0
+District,Kerala | Palakkad,Kerala,South,Ageing / Low-TFR South + Goa,0.0,3.61,100.44,0.16,18.87,,,,,192.0,6.18,1.2,78.79,40.0,18.75,2.68,1.18,1.06,4.41,0.0,Low-Stress / Balanced Transition,0
+District,Kerala | Pathanamthitta,Kerala,South,Ageing / Low-TFR South + Goa,0.0,3.25,101.13,0.13,18.87,,,,,112.0,4.39,1.42,92.54,9.0,0.0,72.6,11.35,2.06,0.0,0.0,Demand/Cost-Driven,1
+District,Kerala | Thiruvananthapuram,Kerala,South,Ageing / Low-TFR South + Goa,0.0,2.84,101.18,0.14,18.87,,,,,247.0,14.89,6.12,86.04,25.0,33.14,0.84,1.48,40.83,0.0,0.0,Academic-Wall Driven,1
+District,Kerala | Thrissur,Kerala,South,Ageing / Low-TFR South + Goa,0.0,2.72,101.5,0.28,18.87,,,,,232.0,13.41,0.0,86.36,25.0,20.45,4.08,0.0,30.96,1.05,0.0,Academic-Wall Driven,1
+District,Kerala | Wayanad,Kerala,South,Ageing / Low-TFR South + Goa,1.0,2.61,99.33,0.51,18.87,,,,,80.0,23.48,12.42,70.33,18.0,15.41,0.0,4.31,6.56,16.43,9.62,Low-Stress / Balanced Transition,1
+District,Madhya Pradesh | Alirajpur,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,16.57,81.07,9.52,51.47,,,,,48.0,3.48,3.48,,20.0,0.0,29.49,21.44,1.46,2.02,0.0,Multi-Failure,1
+District,Madhya Pradesh | Anuppur,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.18,110.66,10.65,51.47,,,,,48.0,35.54,31.35,,32.0,16.96,2.02,18.65,29.91,2.32,2.02,Multi-Failure,0
+District,Madhya Pradesh | Ashoknagar,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,7.27,91.37,14.48,51.47,,,,,48.0,36.08,16.97,,23.0,16.8,16.81,23.3,7.95,0.0,13.76,Multi-Failure,1
+District,Madhya Pradesh | Balaghat,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.4,120.9,13.11,51.47,,,,,64.0,32.9,0.0,,21.0,0.0,16.3,9.2,46.12,0.0,0.0,Multi-Failure,1
+District,Madhya Pradesh | Barwani,Madhya Pradesh,Central,Youthful / High-Fertility EAG,1.0,10.28,81.58,11.63,51.47,,,,,64.0,42.61,42.61,,29.0,20.15,30.06,22.67,3.88,3.52,4.49,Multi-Failure,1
+District,Madhya Pradesh | Betul,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.2,108.25,13.37,51.47,,,,,80.0,27.55,13.02,56.47,50.0,1.08,15.09,35.72,20.86,0.13,0.15,Multi-Failure,0
+District,Madhya Pradesh | Bhind,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.93,90.74,10.76,51.47,,,,,80.0,8.96,0.0,34.57,32.0,9.34,6.64,40.33,6.64,0.0,0.0,Multi-Failure,0
+District,Madhya Pradesh | Bhopal,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.14,93.41,8.78,51.47,,,,,126.0,9.83,4.76,47.37,49.0,34.89,18.73,13.86,17.51,0.79,2.93,Multi-Failure,0
+District,Madhya Pradesh | Burhanpur,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.24,90.88,14.8,51.47,,,,,64.0,15.46,15.46,,28.0,44.03,14.67,13.03,3.43,0.0,2.67,Multi-Failure,1
+District,Madhya Pradesh | Chhatarpur,Madhya Pradesh,Central,Youthful / High-Fertility EAG,1.0,6.43,96.61,16.94,51.47,,,,,80.0,51.72,22.24,57.58,37.0,8.01,43.86,30.97,0.0,0.0,0.0,Multi-Failure,0
+District,Madhya Pradesh | Chhindwara,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.89,105.93,11.53,51.47,,,,,80.0,25.6,25.6,,33.0,12.22,25.08,31.15,19.23,2.07,0.0,Multi-Failure,0
+District,Madhya Pradesh | Damoh,Madhya Pradesh,Central,Youthful / High-Fertility EAG,1.0,7.35,97.43,16.48,51.47,,,,,64.0,42.31,23.99,51.87,42.0,24.27,9.08,5.39,0.0,1.29,18.17,Multi-Failure,0
+District,Madhya Pradesh | Datia,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.84,92.92,11.46,51.47,,,,,64.0,22.99,22.99,,17.0,36.53,7.2,3.95,7.79,15.38,10.11,Multi-Failure,1
+District,Madhya Pradesh | Dewas,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.68,92.45,8.38,51.47,,,,,80.0,39.17,28.5,30.32,43.0,22.65,11.94,27.31,5.74,10.88,7.52,Multi-Failure,0
+District,Madhya Pradesh | Dhar,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.66,81.83,10.75,51.47,,,,,96.0,28.36,17.6,55.27,33.0,8.27,32.19,3.81,2.6,7.14,4.38,Multi-Failure,0
+District,Madhya Pradesh | Dindori,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,8.37,95.18,8.04,51.47,,,,,48.0,45.0,45.0,,14.0,0.0,7.61,0.26,15.88,0.0,0.0,Multi-Failure,1
+District,Madhya Pradesh | Guna,Madhya Pradesh,Central,Youthful / High-Fertility EAG,1.0,7.64,86.19,11.33,51.47,,,,,64.0,49.74,33.93,52.16,23.0,14.09,4.16,36.48,13.35,0.0,0.0,Multi-Failure,1
+District,Madhya Pradesh | Gwalior,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.99,93.63,10.55,51.47,,,,,112.0,17.14,6.38,62.64,47.0,24.56,12.77,30.49,1.43,2.35,11.86,Multi-Failure,0
+District,Madhya Pradesh | Harda,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.1,92.95,12.48,51.47,,,,,48.0,55.52,55.52,,24.0,7.7,23.03,13.41,17.92,0.0,9.55,Multi-Failure,1
+District,Madhya Pradesh | Hoshangabad,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.97,101.8,12.42,51.47,,,,,64.0,16.74,0.0,44.38,19.0,11.81,0.0,20.55,0.0,0.0,5.29,Academic-Wall Driven,1
+District,Madhya Pradesh | Indore,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.05,94.34,8.34,51.47,,,,,144.0,2.15,2.15,58.02,59.0,6.18,23.04,24.99,6.19,1.73,8.33,Academic-Wall Driven,0
+District,Madhya Pradesh | Jabalpur,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.41,99.75,14.1,51.47,,,,,128.0,23.54,0.0,45.05,61.0,8.13,25.48,11.08,2.47,14.11,5.87,Academic-Wall Driven,0
+District,Madhya Pradesh | Jhabua,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,11.17,85.96,13.21,51.47,,,,,48.0,40.49,40.49,,30.0,1.83,32.26,48.85,10.95,0.0,0.15,Multi-Failure,0
+District,Madhya Pradesh | Katni,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.45,96.43,15.21,51.47,,,,,63.0,17.72,17.72,,26.0,15.53,3.63,3.93,22.02,3.85,3.59,Multi-Failure,1
+District,Madhya Pradesh | Mandla,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,8.15,105.89,9.08,51.47,,,,,48.0,64.15,38.98,,8.0,37.29,0.0,9.31,0.0,0.0,26.33,Multi-Failure,1
+District,Madhya Pradesh | Mandsaur,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.03,101.61,10.55,51.47,,,,,64.0,37.59,37.59,,32.0,24.55,12.98,26.82,3.32,0.0,18.03,Multi-Failure,0
+District,Madhya Pradesh | Morena,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.43,83.82,6.41,51.47,,,,,80.0,31.18,0.0,54.35,43.0,28.28,0.96,45.29,0.0,14.17,3.68,Multi-Failure,0
+District,Madhya Pradesh | Narsimhapur,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.93,106.16,8.85,51.47,,,,,48.0,0.0,0.0,,19.0,17.7,12.26,27.61,1.99,0.0,0.0,Multi-Failure,1
+District,Madhya Pradesh | Neemuch,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.04,97.6,9.96,51.47,,,,,64.0,0.0,0.0,,23.0,2.15,29.77,9.66,0.0,0.0,35.17,Multi-Failure,1
+District,Madhya Pradesh | Panna,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,8.91,87.59,13.42,51.47,,,,,48.0,21.81,18.15,,24.0,8.85,19.51,18.98,30.13,0.0,0.0,Multi-Failure,1
+District,Madhya Pradesh | Raisen,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.14,96.8,13.11,51.47,,,,,64.0,56.04,56.04,17.55,40.0,6.36,18.94,38.74,19.01,0.0,8.96,Multi-Failure,0
+District,Madhya Pradesh | Rajgarh,Madhya Pradesh,Central,Youthful / High-Fertility EAG,1.0,5.64,98.08,12.38,51.47,,,,,64.0,0.0,0.0,,32.0,32.58,14.96,11.03,0.0,6.81,0.0,Multi-Failure,0
+District,Madhya Pradesh | Ratlam,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.79,87.18,12.43,51.47,,,,,64.0,29.0,17.18,,36.0,1.65,42.82,20.88,3.94,0.37,2.82,Multi-Failure,0
+District,Madhya Pradesh | Rewa,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.0,95.66,15.09,51.47,,,,,96.0,29.67,7.87,48.18,23.0,42.05,0.0,13.63,6.63,4.47,3.21,Multi-Failure,1
+District,Madhya Pradesh | Sagar,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.93,104.38,14.35,51.47,,,,,128.0,30.5,15.15,52.16,72.0,36.14,9.09,9.75,11.34,1.29,10.5,Multi-Failure,0
+District,Madhya Pradesh | Satna,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.81,100.68,19.68,51.47,,,,,96.0,29.28,20.16,32.49,45.0,15.88,5.57,13.98,0.0,0.0,0.0,Multi-Failure,0
+District,Madhya Pradesh | Sehore,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.01,97.26,8.34,51.47,,,,,64.0,0.0,0.0,,32.0,8.7,7.39,47.69,2.8,0.16,14.68,Multi-Failure,0
+District,Madhya Pradesh | Seoni,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,8.02,120.29,14.42,51.47,,,,,80.0,32.56,13.95,54.7,35.0,28.9,29.49,31.3,4.62,0.0,0.0,Multi-Failure,0
+District,Madhya Pradesh | Shahdol,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,7.48,106.12,14.59,51.47,,,,,47.0,41.49,0.0,,19.0,21.94,0.0,18.25,20.82,2.09,0.0,Multi-Failure,1
+District,Madhya Pradesh | Shajapur,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.14,100.43,8.82,51.47,,,,,64.0,38.99,38.99,,21.0,8.6,17.73,8.23,0.0,15.14,14.62,Multi-Failure,1
+District,Madhya Pradesh | Sheopur,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,8.3,73.85,10.19,51.47,,,,,48.0,42.09,42.09,,11.0,0.0,0.0,57.42,0.0,0.0,16.17,Multi-Failure,1
+District,Madhya Pradesh | Shivpuri,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.87,79.74,12.89,51.47,,,,,80.0,46.89,13.59,47.09,35.0,2.75,29.0,47.91,2.71,0.98,0.0,Multi-Failure,0
+District,Madhya Pradesh | Sidhi,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.34,90.28,9.55,51.47,,,,,48.0,28.24,26.76,,19.0,17.29,0.0,30.24,43.52,1.27,3.53,Multi-Failure,1
+District,Madhya Pradesh | Singrauli,Madhya Pradesh,Central,Youthful / High-Fertility EAG,1.0,7.18,86.65,11.28,51.47,,,,,64.0,41.68,40.87,,23.0,18.43,27.0,35.19,0.0,8.01,10.39,Multi-Failure,1
+District,Madhya Pradesh | Tikamgarh,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,7.22,105.07,20.23,51.47,,,,,64.0,41.13,0.0,,36.0,15.28,28.98,7.28,2.96,0.0,0.0,Multi-Failure,0
+District,Madhya Pradesh | Ujjain,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.24,94.0,10.15,51.47,,,,,112.0,21.21,19.1,60.71,46.0,12.52,15.3,34.57,0.0,1.99,2.72,Multi-Failure,0
+District,Madhya Pradesh | Umaria,Madhya Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.09,98.88,13.53,51.47,,,,,48.0,0.0,0.0,,25.0,11.05,10.5,24.32,0.0,11.16,0.0,Multi-Failure,1
+District,Madhya Pradesh | Vidisha,Madhya Pradesh,Central,Youthful / High-Fertility EAG,1.0,5.81,90.65,13.36,51.47,,,,,79.0,32.63,8.74,47.25,33.0,4.84,7.63,30.93,26.98,0.0,11.11,Multi-Failure,0
+District,Maharashtra | Akola,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,2.78,102.18,7.28,58.38,,,,,96.0,25.35,25.35,,26.0,53.79,10.61,9.93,5.05,5.86,0.0,Multi-Failure,1
+District,Maharashtra | Amravati,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.06,109.11,6.22,58.38,,,,,144.0,24.32,6.33,78.2,31.0,50.84,19.12,6.26,11.99,0.96,5.78,Multi-Failure,0
+District,Maharashtra | Bhandara,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.39,107.19,1.48,58.38,,,,,64.0,25.56,12.84,,25.0,29.49,7.93,8.51,26.68,0.0,4.53,Academic-Wall Driven,1
+District,Maharashtra | Bid,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.95,93.72,5.46,58.38,,,,,128.0,7.8,1.01,58.21,50.0,6.24,41.01,32.91,0.34,4.92,5.89,Demand/Cost-Driven,0
+District,Maharashtra | Buldana,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.05,100.9,3.17,58.38,,,,,128.0,39.01,24.22,82.87,40.0,39.31,18.31,12.25,5.78,3.41,6.1,Multi-Failure,0
+District,Maharashtra | Chandrapur,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.4,101.71,5.49,58.38,,,,,128.0,41.08,23.74,39.38,46.0,19.74,13.28,23.51,15.35,0.58,6.34,Multi-Failure,0
+District,Maharashtra | Dhule,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.48,97.35,1.86,58.38,,,,,112.0,14.92,10.64,25.23,53.0,15.9,35.12,12.04,15.85,17.19,0.0,Multi-Failure,0
+District,Maharashtra | Gadchiroli,Maharashtra,West,High-GSDP Industrial / Metro & Other,1.0,4.45,97.07,4.84,58.38,,,,,64.0,24.98,24.98,,30.0,3.72,25.47,17.33,0.0,15.66,0.0,Low-Stress / Balanced Transition,0
+District,Maharashtra | Gondiya,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.47,109.49,1.81,58.38,,,,,80.0,39.17,15.84,,23.0,13.53,7.54,0.0,44.78,5.04,2.72,Multi-Failure,1
+District,Maharashtra | Hingoli,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.48,95.11,7.52,58.38,,,,,64.0,3.09,1.55,,30.0,5.63,34.49,6.9,0.0,16.93,16.45,Academic-Wall Driven,0
+District,Maharashtra | Jalgaon,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.25,97.18,5.89,58.38,,,,,192.0,5.2,5.2,39.25,82.0,17.41,30.4,20.94,1.84,16.31,0.4,Demand/Cost-Driven,0
+District,Maharashtra | Jalna,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.38,97.05,4.67,58.38,,,,,112.0,13.08,13.08,64.53,66.0,6.37,20.53,19.39,0.0,13.05,6.69,Low-Stress / Balanced Transition,0
+District,Maharashtra | Kolhapur,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,2.85,102.02,2.46,58.38,,,,,176.0,8.64,3.58,85.48,55.0,2.71,10.14,12.22,23.88,2.39,0.0,Academic-Wall Driven,0
+District,Maharashtra | Latur,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,2.79,100.28,6.0,58.38,,,,,128.0,8.09,7.89,43.24,59.0,0.0,41.64,5.86,0.09,14.35,18.44,Low-Stress / Balanced Transition,0
+District,Maharashtra | Nagpur,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,2.61,106.63,4.22,58.38,,,,,256.0,8.21,0.36,63.67,71.0,39.38,3.82,8.88,12.14,1.27,3.84,Academic-Wall Driven,0
+District,Maharashtra | Nanded,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.7,98.9,4.04,58.38,,,,,160.0,10.34,4.71,63.73,85.0,1.66,35.96,15.96,0.37,28.7,4.89,Low-Stress / Balanced Transition,0
+District,Maharashtra | Nandurbar,Maharashtra,West,High-GSDP Industrial / Metro & Other,1.0,4.46,94.91,2.71,58.38,,,,,96.0,45.32,31.39,37.48,44.0,16.13,33.34,15.43,17.19,7.98,0.05,Multi-Failure,0
+District,Maharashtra | Nashik,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.41,97.78,1.91,58.38,,,,,272.0,12.59,8.49,57.6,116.0,15.07,28.74,15.62,13.06,3.56,3.97,Academic-Wall Driven,0
+District,Maharashtra | Parbhani,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,2.78,98.17,5.34,58.38,,,,,96.0,25.25,25.25,56.56,50.0,15.5,14.17,17.16,3.34,8.18,12.21,Low-Stress / Balanced Transition,0
+District,Maharashtra | Pune,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,2.78,95.04,4.33,58.38,,,,,424.0,8.66,3.26,66.22,96.0,9.33,11.3,16.01,2.75,12.15,2.13,Low-Stress / Balanced Transition,0
+District,Maharashtra | Ratnagiri,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,5.69,100.72,1.71,58.38,,,,,79.0,21.33,9.33,26.57,18.0,0.0,31.13,12.14,3.22,0.0,0.0,Supply-Starved,1
+District,Maharashtra | Sangli,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.29,102.73,6.63,58.38,,,,,144.0,3.62,0.0,60.47,24.0,10.17,0.0,6.16,39.8,0.0,0.0,Academic-Wall Driven,1
+District,Maharashtra | Satara,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,4.14,100.63,2.76,58.38,,,,,144.0,1.09,1.09,64.57,36.0,14.33,30.42,23.9,1.74,3.92,0.0,Demand/Cost-Driven,0
+District,Maharashtra | Sindhudurg,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,5.96,98.43,2.75,58.38,,,,,48.0,35.95,21.43,,13.0,6.6,0.0,3.47,0.0,1.78,0.0,Supply-Starved,1
+District,Maharashtra | Solapur,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.83,100.77,8.63,58.38,,,,,192.0,30.15,25.67,82.34,74.0,35.15,5.67,27.95,1.38,2.6,3.38,Multi-Failure,0
+District,Maharashtra | Thane,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,2.2,97.9,5.33,58.38,,,,,509.0,10.06,6.02,53.61,195.0,32.61,9.19,26.86,9.1,0.72,1.59,Multi-Failure,0
+District,Maharashtra | Wardha,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.64,100.9,4.83,58.38,,,,,96.0,13.9,11.23,50.68,25.0,14.21,5.15,8.71,14.62,0.0,2.45,Academic-Wall Driven,1
+District,Maharashtra | Washim,Maharashtra,West,High-GSDP Industrial / Metro & Other,1.0,3.14,104.09,3.28,58.38,,,,,64.0,26.14,26.14,,23.0,24.5,12.23,20.97,0.0,9.77,0.0,Low-Stress / Balanced Transition,1
+District,Maharashtra | Yavatmal,Maharashtra,West,High-GSDP Industrial / Metro & Other,0.0,3.59,103.05,5.11,58.38,,,,,120.0,21.01,5.22,27.65,44.0,40.06,0.0,1.43,21.5,6.72,3.86,Academic-Wall Driven,0
+District,Manipur | Bishnupur,Manipur,North-East,North-East & Hill Special Category,0.0,2.49,94.3,4.58,50.22,,,,,128.0,5.02,0.0,55.78,64.0,37.72,25.36,8.22,2.37,8.39,0.0,Demand/Cost-Driven,0
+District,Manipur | Chandel,Manipur,North-East,North-East & Hill Special Category,1.0,7.5,96.7,7.7,50.22,,,,,80.0,64.61,64.61,,41.0,29.84,33.7,0.0,17.25,0.0,0.0,Multi-Failure,0
+District,Manipur | Churachandpur,Manipur,North-East,North-East & Hill Special Category,0.0,4.41,89.05,8.48,50.22,,,,,112.0,24.12,19.13,41.85,54.0,43.79,3.46,24.52,3.26,2.77,0.0,Multi-Failure,0
+District,Manipur | Imphal East,Manipur,North-East,North-East & Hill Special Category,0.0,2.31,95.36,5.36,50.22,,,,,256.0,7.98,2.59,56.03,57.0,12.71,18.44,8.05,0.0,1.01,0.0,Low-Stress / Balanced Transition,0
+District,Manipur | Imphal West,Manipur,North-East,North-East & Hill Special Category,0.0,1.8,91.31,10.16,50.22,,,,,304.0,10.28,3.11,82.74,55.0,22.14,24.14,31.83,0.0,9.09,0.0,Multi-Failure,0
+District,Manipur | Senapati,Manipur,North-East,North-East & Hill Special Category,0.0,4.61,100.51,5.23,50.22,,,,,96.0,70.42,51.96,47.78,37.0,50.36,23.42,13.53,6.95,3.41,0.0,Multi-Failure,0
+District,Manipur | Tamenglong,Manipur,North-East,North-East & Hill Special Category,0.0,6.73,98.03,6.1,50.22,,,,,80.0,20.43,7.5,64.89,109.0,16.45,24.85,52.76,0.0,0.0,0.0,Multi-Failure,0
+District,Manipur | Thoubal,Manipur,North-East,North-East & Hill Special Category,0.0,2.59,91.61,2.3,50.22,,,,,240.0,0.0,0.0,84.28,50.0,7.95,6.13,51.49,21.46,4.22,0.0,Multi-Failure,0
+District,Manipur | Ukhrul,Manipur,North-East,North-East & Hill Special Category,0.0,2.86,93.33,8.12,50.22,,,,,112.0,58.39,54.83,,30.0,36.34,1.23,43.1,0.0,6.34,0.0,Multi-Failure,0
+District,Meghalaya | East Garo Hills,Meghalaya,North-East,North-East & Hill Special Category,0.0,8.19,69.32,17.98,50.22,,,,,96.0,76.51,55.52,40.48,52.0,26.4,23.83,4.01,11.82,0.79,1.5,Multi-Failure,0
+District,Meghalaya | East Khasi Hills,Meghalaya,North-East,North-East & Hill Special Category,0.0,3.07,92.41,5.9,50.22,,,,,240.0,12.55,9.55,41.67,77.0,14.76,27.53,8.16,3.63,6.14,9.89,Low-Stress / Balanced Transition,0
+District,Meghalaya | South Garo Hills,Meghalaya,North-East,North-East & Hill Special Category,0.0,9.74,76.26,11.62,50.22,,,,,48.0,22.97,0.0,,27.0,1.15,24.92,31.46,3.18,6.89,0.0,Multi-Failure,1
+District,Meghalaya | West Garo Hills,Meghalaya,North-East,North-East & Hill Special Category,0.0,4.43,82.51,11.36,50.22,,,,,160.0,39.61,11.38,37.59,67.0,32.45,9.7,20.92,6.61,0.0,2.85,Multi-Failure,0
+District,Meghalaya | West Khasi Hills,Meghalaya,North-East,North-East & Hill Special Category,0.0,8.22,74.91,16.33,50.22,,,,,112.0,38.64,28.64,49.81,38.0,1.0,26.92,8.26,16.74,4.68,0.0,Multi-Failure,0
+District,Mizoram | Aizawl,Mizoram,North-East,North-East & Hill Special Category,0.0,2.09,103.27,16.14,50.22,,,,,255.0,8.22,2.8,72.87,136.0,16.56,17.33,14.56,5.67,4.05,2.04,Academic-Wall Driven,0
+District,Mizoram | Champhai,Mizoram,North-East,North-East & Hill Special Category,0.0,2.69,104.64,18.17,50.22,,,,,80.0,0.42,0.0,74.99,69.0,1.25,29.52,3.24,14.4,7.53,0.0,Academic-Wall Driven,0
+District,Mizoram | Kolasib,Mizoram,North-East,North-East & Hill Special Category,0.0,3.6,103.14,22.78,50.22,,,,,64.0,0.0,0.0,,22.0,15.6,39.07,19.74,20.06,0.0,0.0,Multi-Failure,1
+District,Mizoram | Lawngtlai,Mizoram,North-East,North-East & Hill Special Category,0.0,5.27,90.82,22.82,50.22,,,,,64.0,34.2,34.2,,31.0,16.08,14.92,50.94,0.0,5.61,0.0,Multi-Failure,0
+District,Mizoram | Lunglei,Mizoram,North-East,North-East & Hill Special Category,0.0,3.73,98.06,26.8,50.22,,,,,128.0,15.62,15.62,51.0,54.0,34.06,0.0,3.9,0.0,7.93,0.0,Academic-Wall Driven,0
+District,Mizoram | Mamit,Mizoram,North-East,North-East & Hill Special Category,1.0,4.61,88.1,21.55,50.22,,,,,64.0,30.59,30.59,,30.0,28.64,17.44,11.32,4.27,2.0,13.59,Multi-Failure,0
+District,Mizoram | Serchhip,Mizoram,North-East,North-East & Hill Special Category,0.0,2.6,118.82,20.28,50.22,,,,,64.0,0.0,0.0,,35.0,8.51,0.16,30.57,13.34,3.54,0.0,Academic-Wall Driven,0
+District,Nagaland | Dimapur,Nagaland,North-East,North-East & Hill Special Category,0.0,2.39,102.74,17.74,50.22,,,,,88.0,0.92,0.92,76.55,17.0,6.37,30.95,7.76,14.75,0.0,0.0,Academic-Wall Driven,1
+District,Nagaland | Kiphire,Nagaland,North-East,North-East & Hill Special Category,1.0,4.17,104.46,10.75,50.22,,,,,32.0,0.0,0.0,,11.0,31.01,15.54,2.74,31.08,0.0,0.0,Academic-Wall Driven,1
+District,Nagaland | Kohima,Nagaland,North-East,North-East & Hill Special Category,0.0,2.33,106.07,10.81,50.22,,,,,64.0,4.92,2.76,73.42,25.0,6.98,0.31,11.57,0.0,0.0,0.0,Academic-Wall Driven,1
+District,Nagaland | Longleng,Nagaland,North-East,North-East & Hill Special Category,0.0,3.92,99.21,13.33,50.22,,,,,32.0,30.44,30.44,,6.0,33.78,0.0,0.0,0.0,0.0,0.0,Academic-Wall Driven,1
+District,Nagaland | Mokokchung,Nagaland,North-East,North-East & Hill Special Category,0.0,3.04,104.35,8.19,50.22,,,,,56.0,10.39,10.39,,8.0,0.0,0.0,24.77,0.0,12.95,0.0,Academic-Wall Driven,1
+District,Nagaland | Mon,Nagaland,North-East,North-East & Hill Special Category,0.0,4.35,103.1,12.07,50.22,,,,,48.0,0.0,0.0,,24.0,19.2,7.06,23.85,0.0,16.07,0.0,Academic-Wall Driven,1
+District,Nagaland | Peren,Nagaland,North-East,North-East & Hill Special Category,0.0,4.03,106.0,12.2,50.22,,,,,48.0,21.0,21.0,,15.0,9.9,24.98,27.74,6.85,0.0,0.0,Multi-Failure,1
+District,Nagaland | Phek,Nagaland,North-East,North-East & Hill Special Category,0.0,3.09,101.32,11.34,50.22,,,,,56.0,21.53,21.53,,12.0,85.0,9.86,0.0,0.0,0.0,0.0,Multi-Failure,1
+District,Nagaland | Tuensang,Nagaland,North-East,North-East & Hill Special Category,0.0,3.86,104.67,22.41,50.22,,,,,56.0,6.85,6.85,,19.0,3.66,0.0,7.18,16.58,0.0,0.0,Academic-Wall Driven,1
+District,Nagaland | Wokha,Nagaland,North-East,North-East & Hill Special Category,0.0,3.58,104.17,23.33,50.22,,,,,48.0,36.73,21.68,,13.0,0.0,40.41,25.81,19.19,5.99,0.0,Multi-Failure,1
+District,Nagaland | Zunheboto,Nagaland,North-East,North-East & Hill Special Category,0.0,4.71,108.81,22.98,50.22,,,,,48.0,15.7,15.7,,17.0,11.27,0.0,39.78,7.81,7.81,0.0,Multi-Failure,1
+District,Odisha | Balangir,Odisha,East,Youthful / High-Fertility EAG,1.0,4.12,100.5,1.88,51.47,,,,,96.0,24.27,4.79,,40.0,18.98,8.38,35.62,15.65,0.0,0.0,Multi-Failure,0
+District,Odisha | Bargarh,Odisha,East,Youthful / High-Fertility EAG,0.0,3.37,103.37,1.4,51.47,,,,,80.0,22.15,11.1,67.13,39.0,20.94,38.3,7.17,8.81,1.33,0.0,Multi-Failure,0
+District,Odisha | Bhadrak,Odisha,East,Youthful / High-Fertility EAG,0.0,3.78,104.17,1.24,51.47,,,,,96.0,1.63,0.0,49.86,54.0,20.68,17.2,8.95,35.77,1.74,0.0,Academic-Wall Driven,0
+District,Odisha | Cuttack,Odisha,East,Youthful / High-Fertility EAG,0.0,3.16,102.29,0.9,51.47,,,,,144.0,27.27,1.56,77.63,59.0,29.2,3.44,9.68,0.0,2.29,0.0,Low-Stress / Balanced Transition,0
+District,Odisha | Dhenkanal,Odisha,East,Youthful / High-Fertility EAG,1.0,3.72,107.17,1.13,51.47,,,,,64.0,28.83,6.92,,30.0,14.74,0.0,9.39,0.0,0.0,0.0,Low-Stress / Balanced Transition,0
+District,Odisha | Gajapati,Odisha,East,Youthful / High-Fertility EAG,1.0,4.55,97.94,1.03,51.47,,,,,48.0,40.98,19.22,,19.0,40.42,26.15,12.4,0.0,0.0,0.0,Multi-Failure,1
+District,Odisha | Ganjam,Odisha,East,Youthful / High-Fertility EAG,0.0,3.9,98.84,1.13,51.47,,,,,144.0,8.2,0.0,74.91,68.0,38.0,5.12,25.93,12.06,0.42,0.0,Multi-Failure,0
+District,Odisha | Jagatsinghapur,Odisha,East,Youthful / High-Fertility EAG,0.0,3.17,99.69,0.6,51.47,,,,,64.0,0.0,0.0,,28.0,35.69,0.0,15.01,42.96,0.0,0.0,Academic-Wall Driven,1
+District,Odisha | Jharsuguda,Odisha,East,Youthful / High-Fertility EAG,0.0,3.43,105.18,0.91,51.47,,,,,43.0,12.45,12.45,,22.0,26.17,0.24,11.45,0.0,1.38,0.0,Low-Stress / Balanced Transition,1
+District,Odisha | Kalahandi,Odisha,East,Youthful / High-Fertility EAG,1.0,4.93,89.81,2.54,51.47,,,,,96.0,20.22,11.4,62.47,47.0,23.01,18.03,28.53,18.45,0.0,0.11,Multi-Failure,0
+District,Odisha | Kandhamal,Odisha,East,Youthful / High-Fertility EAG,1.0,5.82,97.82,1.55,51.47,,,,,48.0,17.54,16.58,,29.0,80.72,3.91,0.0,0.0,0.0,0.0,Multi-Failure,1
+District,Odisha | Kendrapara,Odisha,East,Youthful / High-Fertility EAG,0.0,3.44,102.36,0.89,51.47,,,,,80.0,16.16,16.16,92.59,65.0,15.38,10.85,1.83,0.78,5.63,0.0,Low-Stress / Balanced Transition,0
+District,Odisha | Khordha,Odisha,East,Youthful / High-Fertility EAG,0.0,2.84,99.83,0.7,51.47,,,,,144.0,5.07,5.07,64.4,41.0,12.15,1.05,9.79,7.36,0.0,3.43,Low-Stress / Balanced Transition,0
+District,Odisha | Koraput,Odisha,East,Youthful / High-Fertility EAG,1.0,6.14,86.8,1.33,51.47,,,,,80.0,50.34,38.01,,28.0,18.81,25.45,44.62,2.88,0.0,0.0,Multi-Failure,1
+District,Odisha | Malkangiri,Odisha,East,Youthful / High-Fertility EAG,1.0,7.48,84.06,3.53,51.47,,,,,48.0,0.0,0.0,,16.0,9.8,59.66,20.91,0.0,4.41,0.0,Multi-Failure,1
+District,Odisha | Mayurbhanj,Odisha,East,Youthful / High-Fertility EAG,0.0,4.8,91.89,1.77,51.47,,,,,112.0,31.16,16.21,75.11,31.0,31.52,11.5,10.0,7.86,0.0,0.0,Supply-Starved,0
+District,Odisha | Nayagarh,Odisha,East,Youthful / High-Fertility EAG,0.0,3.48,102.47,0.67,51.47,,,,,64.0,14.03,14.03,75.58,28.0,39.93,0.0,17.01,40.62,0.0,0.0,Academic-Wall Driven,1
+District,Odisha | Nuapada,Odisha,East,Youthful / High-Fertility EAG,1.0,4.4,89.9,0.72,51.47,,,,,48.0,22.25,5.09,,22.0,40.5,0.83,21.83,0.0,0.0,22.33,Demand/Cost-Driven,1
+District,Odisha | Puri,Odisha,East,Youthful / High-Fertility EAG,0.0,4.05,104.01,0.56,51.47,,,,,112.0,0.0,0.0,64.74,54.0,29.66,0.0,11.73,11.4,0.0,0.0,Academic-Wall Driven,0
+District,Odisha | Rayagada,Odisha,East,Youthful / High-Fertility EAG,1.0,6.26,92.62,1.25,51.47,,,,,64.0,25.79,0.0,,24.0,5.05,35.59,32.95,2.31,0.0,17.32,Multi-Failure,1
+District,Odisha | Sambalpur,Odisha,East,Youthful / High-Fertility EAG,0.0,3.98,101.83,1.33,51.47,,,,,64.0,41.4,16.39,40.9,28.0,20.28,0.0,17.97,47.26,0.0,3.04,Multi-Failure,1
+District,Odisha | Sundargarh,Odisha,East,Youthful / High-Fertility EAG,0.0,4.18,98.71,1.4,51.47,,,,,112.0,23.1,20.25,86.7,39.0,17.34,18.55,10.14,10.72,1.22,0.1,Academic-Wall Driven,0
+District,Puducherry | Karaikal,Puducherry,South,Ageing / Low-TFR South + Goa,0.0,1.98,105.23,4.44,18.87,,,,,48.0,23.75,18.81,,9.0,14.08,60.32,10.54,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Punjab | Amritsar,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,2.29,97.1,1.62,58.38,,,,,137.0,0.0,0.0,36.26,44.0,22.39,29.76,0.0,0.0,17.54,4.27,Low-Stress / Balanced Transition,0
+District,Punjab | Barnala,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,1.54,110.45,2.73,58.38,,,,,48.0,0.0,0.0,,16.0,0.0,38.3,57.34,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Punjab | Bathinda,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,1.67,104.85,3.08,58.38,,,,,80.0,7.98,6.85,51.07,26.0,38.01,9.86,44.15,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Punjab | Faridkot,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,1.98,103.12,3.03,58.38,,,,,32.0,0.0,0.0,,7.0,0.0,4.36,7.16,0.0,16.09,0.0,Low-Stress / Balanced Transition,1
+District,Punjab | Fatehgarh Sahib,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,2.97,103.35,3.96,58.38,,,,,32.0,0.0,0.0,,6.0,56.79,0.0,0.0,0.0,0.0,18.86,Low-Stress / Balanced Transition,1
+District,Punjab | Gurdaspur,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,2.74,102.14,0.89,58.38,,,,,96.0,0.0,0.0,40.53,22.0,37.08,3.11,9.07,0.0,22.12,0.0,Low-Stress / Balanced Transition,1
+District,Punjab | Hoshiarpur,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,2.82,105.9,2.04,58.38,,,,,80.0,9.12,0.0,60.45,28.0,14.48,28.66,12.79,8.87,0.0,5.44,Academic-Wall Driven,1
+District,Punjab | Jalandhar,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,2.18,100.17,2.58,58.38,,,,,112.0,1.32,1.32,56.5,30.0,32.16,4.33,16.58,7.49,0.0,2.79,Low-Stress / Balanced Transition,0
+District,Punjab | Kapurthala,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,2.33,101.26,1.98,58.38,,,,,64.0,10.01,0.0,,23.0,35.27,9.25,0.26,0.0,10.05,0.0,Low-Stress / Balanced Transition,1
+District,Punjab | Ludhiana,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,1.81,97.08,2.73,58.38,,,,,176.0,6.16,0.0,55.47,51.0,14.87,19.52,28.63,0.41,2.8,0.59,Demand/Cost-Driven,0
+District,Punjab | Mansa,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,1.75,107.49,1.64,58.38,,,,,48.0,2.37,2.37,,18.0,17.0,12.07,6.9,2.23,0.0,0.0,Low-Stress / Balanced Transition,1
+District,Punjab | Moga,Punjab,North,High-GSDP Industrial / Metro & Other,1.0,1.7,103.93,2.33,58.38,,,,,64.0,10.9,0.0,,18.0,43.35,5.09,3.59,14.16,0.0,0.0,Academic-Wall Driven,1
+District,Punjab | Patiala,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,2.43,109.09,2.76,58.38,,,,,96.0,10.62,0.0,21.54,52.0,32.19,16.79,26.73,0.0,9.54,0.0,Demand/Cost-Driven,0
+District,Punjab | Rupnagar,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,3.09,105.08,2.05,58.38,,,,,48.0,0.0,0.0,,13.0,8.55,0.0,39.16,0.0,3.09,0.0,Low-Stress / Balanced Transition,1
+District,Punjab | Sangrur,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,1.88,106.67,2.81,58.38,,,,,80.0,12.68,0.09,70.4,22.0,12.13,14.93,34.41,6.35,0.98,0.0,Demand/Cost-Driven,1
+District,Punjab | Shahid Bhagat Singh Nagar,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,2.43,107.09,1.85,58.38,,,,,48.0,17.64,0.0,,16.0,7.78,32.84,12.62,7.96,7.96,0.0,Low-Stress / Balanced Transition,1
+District,Punjab | Tarn Taran,Punjab,North,High-GSDP Industrial / Metro & Other,0.0,2.05,96.9,1.26,58.38,,,,,64.0,0.0,0.0,61.71,26.0,54.46,0.0,4.06,0.0,24.03,0.0,Low-Stress / Balanced Transition,1
+District,Rajasthan | Ajmer,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.53,97.71,8.39,51.47,,,,,128.0,11.38,0.09,56.21,46.0,15.0,15.78,9.94,14.11,4.0,6.14,Academic-Wall Driven,0
+District,Rajasthan | Alwar,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.55,92.86,6.88,51.47,,,,,127.0,0.0,0.0,25.18,61.0,14.23,29.05,37.12,3.34,0.84,0.0,Demand/Cost-Driven,0
+District,Rajasthan | Banswara,Rajasthan,North,Youthful / High-Fertility EAG,0.0,5.23,91.89,8.88,51.47,,,,,96.0,16.59,10.77,55.25,51.0,7.49,13.41,20.55,13.18,4.21,0.0,Multi-Failure,0
+District,Rajasthan | Baran,Rajasthan,North,Youthful / High-Fertility EAG,1.0,3.45,98.19,12.43,51.47,,,,,64.0,0.0,0.0,,31.0,0.0,16.18,14.03,0.0,8.97,11.41,Academic-Wall Driven,0
+District,Rajasthan | Barmer,Rajasthan,North,Youthful / High-Fertility EAG,0.0,4.21,83.08,4.52,51.47,,,,,80.0,39.49,34.41,28.98,38.0,7.42,19.33,25.88,4.42,0.0,11.58,Supply-Starved,0
+District,Rajasthan | Bharatpur,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.17,94.78,6.64,51.47,,,,,96.0,0.0,0.0,34.62,41.0,9.32,9.25,32.94,4.29,0.0,0.0,Low-Stress / Balanced Transition,0
+District,Rajasthan | Bhilwara,Rajasthan,North,Youthful / High-Fertility EAG,0.0,4.28,94.16,7.96,51.47,,,,,96.0,22.25,0.0,35.93,34.0,18.13,40.06,12.9,12.95,0.0,0.4,Multi-Failure,0
+District,Rajasthan | Bikaner,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.96,87.58,5.53,51.47,,,,,96.0,0.0,0.0,50.25,48.0,12.19,18.11,37.28,0.0,0.0,3.95,Demand/Cost-Driven,0
+District,Rajasthan | Bundi,Rajasthan,North,Youthful / High-Fertility EAG,0.0,3.43,103.88,9.85,51.47,,,,,64.0,0.0,0.0,44.74,28.0,0.24,39.45,9.39,0.0,0.0,0.43,Academic-Wall Driven,1
+District,Rajasthan | Churu,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.01,99.27,5.85,51.47,,,,,94.0,7.23,7.23,30.48,47.0,11.6,30.12,34.24,0.33,0.46,6.8,Demand/Cost-Driven,0
+District,Rajasthan | Dausa,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.54,102.14,5.81,51.47,,,,,56.0,10.88,4.36,,25.0,37.82,18.79,39.15,1.21,0.0,0.0,Demand/Cost-Driven,1
+District,Rajasthan | Dungarpur,Rajasthan,North,Youthful / High-Fertility EAG,0.0,5.01,92.18,5.95,51.47,,,,,64.0,0.0,0.0,,22.0,0.0,65.19,7.49,1.06,0.0,0.0,Multi-Failure,1
+District,Rajasthan | Ganganagar,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.72,96.68,6.63,51.47,,,,,80.0,37.34,25.4,,18.0,18.07,10.7,43.69,0.31,0.0,5.61,Multi-Failure,1
+District,Rajasthan | Hanumangarh,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.02,99.44,6.13,51.47,,,,,79.0,0.0,0.0,29.12,22.0,0.0,19.27,41.92,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Rajasthan | Jaipur,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.23,92.99,5.32,51.47,,,,,224.0,0.88,0.63,54.05,103.0,14.86,24.76,31.28,2.34,0.17,0.0,Demand/Cost-Driven,0
+District,Rajasthan | Jaisalmer,Rajasthan,North,Youthful / High-Fertility EAG,1.0,4.29,83.24,6.13,51.47,,,,,32.0,0.0,0.0,,11.0,23.43,27.61,1.26,36.51,0.0,0.0,Academic-Wall Driven,1
+District,Rajasthan | Jhalawar,Rajasthan,North,Youthful / High-Fertility EAG,0.0,4.2,100.53,11.33,51.47,,,,,64.0,12.31,12.31,,29.0,13.16,23.28,46.73,7.55,0.0,2.33,Multi-Failure,1
+District,Rajasthan | Jodhpur,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.7,93.16,5.7,51.47,,,,,160.0,15.16,6.93,35.28,60.0,11.54,22.72,26.62,5.02,0.17,2.31,Demand/Cost-Driven,0
+District,Rajasthan | Karauli,Rajasthan,North,Youthful / High-Fertility EAG,1.0,2.78,91.88,10.7,51.47,,,,,80.0,13.07,13.07,31.81,24.0,10.24,1.06,19.33,2.13,8.94,8.86,Academic-Wall Driven,1
+District,Rajasthan | Kota,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.52,102.94,11.21,51.47,,,,,112.0,6.24,0.0,60.87,67.0,10.62,19.05,33.65,3.66,6.66,8.9,Multi-Failure,0
+District,Rajasthan | Nagaur,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.79,93.55,3.76,51.47,,,,,128.0,16.13,5.08,20.77,71.0,8.48,22.02,26.18,10.34,3.17,5.0,Academic-Wall Driven,0
+District,Rajasthan | Pali,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.85,97.24,11.17,51.47,,,,,79.0,28.47,14.47,78.46,42.0,25.82,2.78,7.75,15.29,7.36,10.94,Academic-Wall Driven,0
+District,Rajasthan | Pratapgarh,Rajasthan,North,Youthful / High-Fertility EAG,0.0,5.02,97.82,12.18,51.47,,,,,48.0,45.02,24.25,,15.0,0.16,15.83,55.55,0.0,27.86,0.0,Multi-Failure,1
+District,Rajasthan | Rajsamand,Rajasthan,North,Youthful / High-Fertility EAG,0.0,3.91,94.33,7.2,51.47,,,,,48.0,0.0,0.0,,28.0,17.51,12.41,20.37,6.21,0.0,17.89,Academic-Wall Driven,1
+District,Rajasthan | Sawai Madhopur,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.52,102.06,8.87,51.47,,,,,80.0,0.0,0.0,86.53,21.0,12.03,69.78,13.79,2.82,0.0,0.0,Multi-Failure,1
+District,Rajasthan | Sikar,Rajasthan,North,Youthful / High-Fertility EAG,0.0,2.05,105.7,3.05,51.47,,,,,96.0,11.18,0.0,57.2,20.0,14.89,21.33,29.01,0.46,0.0,0.0,Demand/Cost-Driven,1
+District,Rajasthan | Sirohi,Rajasthan,North,Youthful / High-Fertility EAG,1.0,3.35,100.46,13.57,51.47,,,,,48.0,31.79,21.25,,20.0,0.91,26.48,0.0,14.47,44.3,0.0,Academic-Wall Driven,1
+District,Rajasthan | Tonk,Rajasthan,North,Youthful / High-Fertility EAG,0.0,3.44,98.67,7.26,51.47,,,,,71.0,25.98,0.0,54.37,33.0,15.08,34.97,12.59,4.74,5.81,10.86,Multi-Failure,0
+District,Rajasthan | Udaipur,Rajasthan,North,Youthful / High-Fertility EAG,0.0,3.97,90.11,8.42,51.47,,,,,112.0,28.0,15.37,33.83,35.0,0.43,13.18,6.37,0.0,9.78,18.25,Academic-Wall Driven,0
+District,Tamil Nadu | Ariyalur,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.46,101.47,0.04,18.87,,,,,48.0,0.0,0.0,,7.0,2.02,5.83,1.93,84.79,5.43,0.0,Academic-Wall Driven,1
+District,Tamil Nadu | Coimbatore,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,2.51,102.02,0.14,18.87,,,,,208.0,10.84,5.16,70.11,37.0,49.96,8.75,6.53,13.68,0.0,0.0,Multi-Failure,0
+District,Tamil Nadu | Cuddalore,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.71,103.5,0.03,18.87,,,,,144.0,11.18,5.99,84.36,33.0,11.21,34.12,23.99,0.0,0.0,0.0,Demand/Cost-Driven,0
+District,Tamil Nadu | Dharmapuri,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.92,101.74,0.37,18.87,,,,,80.0,12.41,3.11,88.38,20.0,0.0,37.37,13.32,7.44,10.15,0.0,Low-Stress / Balanced Transition,1
+District,Tamil Nadu | Dindigul,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,4.07,100.72,0.03,18.87,,,,,128.0,50.58,45.06,57.54,41.0,23.63,13.06,0.33,0.0,0.0,4.55,Supply-Starved,0
+District,Tamil Nadu | Erode,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.55,106.5,0.01,18.87,,,,,128.0,20.49,8.58,43.55,23.0,23.33,0.73,2.93,36.87,1.17,0.0,Academic-Wall Driven,1
+District,Tamil Nadu | Kancheepuram,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.17,103.4,0.02,18.87,,,,,192.0,3.68,3.68,78.7,50.0,16.78,8.39,2.28,4.54,1.29,1.79,Low-Stress / Balanced Transition,0
+District,Tamil Nadu | Kanniyakumari,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,1.87,105.38,0.02,18.87,,,,,96.0,0.0,0.0,54.67,11.0,1.09,10.7,10.7,33.31,0.0,0.0,Academic-Wall Driven,1
+District,Tamil Nadu | Karur,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,4.22,107.26,0.05,18.87,,,,,64.0,33.24,11.21,,17.0,21.12,6.73,0.0,35.54,0.0,4.73,Academic-Wall Driven,1
+District,Tamil Nadu | Krishnagiri,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.76,102.7,0.04,18.87,,,,,112.0,18.9,5.38,78.77,32.0,21.31,12.98,18.17,3.21,2.67,2.3,Low-Stress / Balanced Transition,0
+District,Tamil Nadu | Madurai,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.29,104.83,0.09,18.87,,,,,176.0,3.27,0.0,70.57,29.0,14.04,9.73,3.13,0.0,0.0,6.68,Low-Stress / Balanced Transition,1
+District,Tamil Nadu | Nagapattinam,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.88,110.54,0.05,18.87,,,,,96.0,31.41,0.0,81.31,42.0,42.04,3.9,4.6,25.61,2.18,0.0,Academic-Wall Driven,0
+District,Tamil Nadu | Namakkal,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.23,107.55,0.01,18.87,,,,,96.0,23.97,0.0,64.91,18.0,53.0,0.0,0.0,0.0,0.0,0.0,Low-Stress / Balanced Transition,1
+District,Tamil Nadu | Perambalur,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,2.64,107.67,0.04,18.87,,,,,34.0,0.0,0.0,,6.0,31.72,0.0,0.0,14.61,5.82,0.0,Academic-Wall Driven,1
+District,Tamil Nadu | Pudukkottai,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,4.77,101.33,0.03,18.87,,,,,112.0,33.36,25.71,80.8,29.0,3.76,23.59,3.62,26.05,3.73,0.0,Multi-Failure,1
+District,Tamil Nadu | Ramanathapuram,Tamil Nadu,South,Ageing / Low-TFR South + Goa,1.0,4.56,105.71,0.07,18.87,,,,,80.0,21.03,21.03,87.9,16.0,3.16,0.48,22.92,0.0,10.7,0.0,Supply-Starved,1
+District,Tamil Nadu | Salem,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.36,106.6,0.03,18.87,,,,,192.0,8.57,6.1,61.62,59.0,35.4,16.19,8.24,15.92,0.1,0.0,Academic-Wall Driven,0
+District,Tamil Nadu | Thanjavur,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.82,106.2,0.04,18.87,,,,,144.0,34.11,24.65,53.61,42.0,15.08,8.95,20.64,2.29,6.58,6.08,Low-Stress / Balanced Transition,0
+District,Tamil Nadu | The Nilgiris,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,2.39,101.47,0.38,18.87,,,,,43.0,25.12,0.0,,3.0,66.37,0.0,0.0,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Tamil Nadu | Theni,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.53,106.43,0.09,18.87,,,,,64.0,0.0,0.0,,14.0,21.2,0.0,0.0,15.94,8.99,0.0,Academic-Wall Driven,1
+District,Tamil Nadu | Thoothukkudi,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,4.72,104.91,0.03,18.87,,,,,112.0,24.78,14.44,66.46,27.0,2.47,55.19,5.29,10.82,0.0,3.69,Multi-Failure,1
+District,Tamil Nadu | Tiruchirappalli,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.31,106.55,0.06,18.87,,,,,160.0,10.78,5.71,76.89,30.0,9.63,24.36,6.77,3.38,1.43,0.0,Low-Stress / Balanced Transition,0
+District,Tamil Nadu | Tirunelveli,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.92,105.19,0.08,18.87,,,,,176.0,4.43,4.37,47.34,28.0,14.75,5.83,0.0,24.09,13.55,0.05,Academic-Wall Driven,1
+District,Tamil Nadu | Tiruppur,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.92,102.86,0.05,18.87,,,,,144.0,44.61,27.64,59.51,35.0,16.33,14.2,31.58,17.23,8.81,0.0,Multi-Failure,0
+District,Tamil Nadu | Tiruvannamalai,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.88,100.64,0.0,18.87,,,,,128.0,0.0,0.0,75.54,40.0,33.83,5.32,7.5,7.47,8.77,3.37,Low-Stress / Balanced Transition,0
+District,Tamil Nadu | Vellore,Tamil Nadu,South,Ageing / Low-TFR South + Goa,0.0,3.92,101.06,0.01,18.87,,,,,192.0,10.3,0.0,83.59,61.0,40.42,4.02,3.1,22.85,1.55,0.0,Academic-Wall Driven,0
+District,Tamil Nadu | Virudhunagar,Tamil Nadu,South,Ageing / Low-TFR South + Goa,1.0,3.57,105.15,0.02,18.87,,,,,112.0,30.81,7.42,64.19,21.0,18.57,15.88,10.64,0.0,3.65,19.65,Low-Stress / Balanced Transition,1
+District,Telangana | Adilabad,Telangana,South,Ageing / Low-TFR South + Goa,1.0,4.18,98.38,0.42,18.87,,,,,144.0,6.33,6.33,91.47,40.0,35.26,34.03,6.64,7.23,3.7,0.0,Demand/Cost-Driven,0
+District,Telangana | Hyderabad,Telangana,South,Ageing / Low-TFR South + Goa,0.0,1.35,98.57,0.78,18.87,,,,,229.0,0.0,0.0,44.56,60.0,28.25,13.03,5.97,3.12,16.12,0.0,Low-Stress / Balanced Transition,0
+District,Telangana | Karimnagar,Telangana,South,Ageing / Low-TFR South + Goa,0.0,1.74,98.4,0.01,18.87,,,,,152.0,15.52,0.0,84.66,37.0,11.69,13.48,9.27,7.99,25.14,9.56,Low-Stress / Balanced Transition,0
+District,Telangana | Khammam,Telangana,South,Ageing / Low-TFR South + Goa,1.0,2.43,100.23,0.15,18.87,,,,,88.0,5.24,4.97,,15.0,4.81,45.51,35.14,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Telangana | Medak,Telangana,South,Ageing / Low-TFR South + Goa,0.0,3.24,99.07,0.28,18.87,,,,,128.0,13.61,6.94,73.2,42.0,7.54,5.94,14.64,20.41,12.64,4.74,Academic-Wall Driven,0
+District,Telangana | Nalgonda,Telangana,South,Ageing / Low-TFR South + Goa,0.0,2.33,99.25,0.27,18.87,,,,,176.0,40.31,29.54,62.82,45.0,6.77,45.09,24.33,0.02,1.23,0.0,Multi-Failure,0
+District,Telangana | Nizamabad,Telangana,South,Ageing / Low-TFR South + Goa,0.0,2.2,100.52,0.04,18.87,,,,,128.0,8.21,0.0,83.8,29.0,3.58,48.01,19.92,8.11,0.0,5.95,Multi-Failure,1
+District,Telangana | Warangal,Telangana,South,Ageing / Low-TFR South + Goa,1.0,1.84,97.42,0.06,18.87,,,,,176.0,8.7,6.37,67.28,25.0,18.82,1.61,26.24,0.0,33.98,0.0,Low-Stress / Balanced Transition,1
+District,Tripura | Dhalai,Tripura,North-East,North-East & Hill Special Category,1.0,7.04,86.71,5.92,50.22,,,,,144.0,41.21,20.15,61.94,33.0,41.7,15.31,20.44,0.0,9.87,3.9,Multi-Failure,0
+District,Tripura | North Tripura,Tripura,North-East,North-East & Hill Special Category,0.0,3.86,91.69,7.09,50.22,,,,,256.0,9.54,0.9,53.62,105.0,32.55,4.76,0.0,42.91,8.34,0.0,Academic-Wall Driven,0
+District,Tripura | South Tripura,Tripura,North-East,North-East & Hill Special Category,0.0,3.62,97.37,5.26,50.22,,,,,320.0,9.69,2.71,68.14,44.0,31.26,9.77,19.39,1.65,35.33,0.0,Demand/Cost-Driven,0
+District,Tripura | West Tripura,Tripura,North-East,North-East & Hill Special Category,0.0,2.74,98.82,4.89,50.22,,,,,688.0,1.9,0.0,64.77,276.0,36.97,5.56,1.17,8.16,26.33,0.1,Academic-Wall Driven,0
+District,Uttar Pradesh | Agra,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.95,83.18,2.0,51.47,,,,,192.0,15.48,10.51,39.52,107.0,24.33,29.95,12.66,0.0,8.21,4.12,Demand/Cost-Driven,0
+District,Uttar Pradesh | Aligarh,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.94,87.29,3.39,51.47,,,,,144.0,18.05,17.81,39.85,65.0,15.74,6.45,30.82,3.4,3.02,1.89,Low-Stress / Balanced Transition,0
+District,Uttar Pradesh | Ambedkar Nagar,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.21,93.9,3.27,51.47,,,,,96.0,0.0,0.0,40.77,36.0,0.0,19.33,29.45,0.0,0.16,0.0,Supply-Starved,0
+District,Uttar Pradesh | Auraiya,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.14,82.7,2.72,51.47,,,,,64.0,0.0,0.0,,17.0,43.17,1.21,43.1,0.0,0.0,0.0,Multi-Failure,1
+District,Uttar Pradesh | Azamgarh,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.78,84.49,1.69,51.47,,,,,144.0,5.78,0.0,32.59,39.0,38.39,1.67,16.65,1.22,2.74,3.41,Supply-Starved,0
+District,Uttar Pradesh | Baghpat,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.35,90.03,2.67,51.47,,,,,64.0,17.48,0.0,81.19,25.0,61.95,5.95,6.75,1.35,4.14,0.2,Demand/Cost-Driven,1
+District,Uttar Pradesh | Bahraich,Uttar Pradesh,Central,Youthful / High-Fertility EAG,1.0,8.71,58.01,2.58,51.47,,,,,128.0,9.94,4.93,18.59,36.0,21.22,9.65,22.4,0.0,0.0,0.0,Supply-Starved,0
+District,Uttar Pradesh | Ballia,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.67,84.4,3.2,51.47,,,,,128.0,1.31,0.72,45.19,41.0,3.19,1.71,53.18,0.0,1.77,0.0,Supply-Starved,0
+District,Uttar Pradesh | Balrampur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,1.0,10.44,54.06,0.81,51.47,,,,,80.0,22.36,11.74,22.89,23.0,0.0,2.6,55.23,0.0,1.79,0.0,Supply-Starved,1
+District,Uttar Pradesh | Banda,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,8.36,69.56,2.79,51.47,,,,,80.0,55.83,55.83,24.49,34.0,8.83,18.18,17.46,6.04,0.0,2.69,Supply-Starved,0
+District,Uttar Pradesh | Bara Banki,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,8.47,66.95,2.69,51.47,,,,,112.0,26.04,26.04,40.43,43.0,11.36,11.0,9.72,0.2,0.0,0.0,Supply-Starved,0
+District,Uttar Pradesh | Bareilly,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.56,78.34,3.31,51.47,,,,,176.0,37.55,21.5,29.14,71.0,19.18,31.9,14.25,5.77,2.15,0.0,Multi-Failure,0
+District,Uttar Pradesh | Basti,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.6,89.7,1.22,51.47,,,,,112.0,0.0,0.0,41.74,18.0,38.34,5.83,47.33,0.0,0.0,0.0,Multi-Failure,1
+District,Uttar Pradesh | Bijnor,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.2,84.19,3.57,51.47,,,,,160.0,14.76,13.03,30.1,91.0,44.75,13.94,22.66,0.0,1.63,0.0,Multi-Failure,0
+District,Uttar Pradesh | Budaun,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,7.63,76.0,2.97,51.47,,,,,144.0,27.47,7.67,9.75,89.0,15.31,14.83,9.95,9.25,7.41,0.84,Multi-Failure,0
+District,Uttar Pradesh | Bulandshahr,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.83,86.88,3.43,51.47,,,,,144.0,0.0,0.0,34.4,82.0,12.62,6.02,31.08,0.0,7.27,0.0,Supply-Starved,0
+District,Uttar Pradesh | Chandauli,Uttar Pradesh,Central,Youthful / High-Fertility EAG,1.0,4.88,83.11,2.31,51.47,,,,,96.0,0.07,0.0,22.09,40.0,33.73,10.25,10.2,0.0,10.95,2.3,Supply-Starved,0
+District,Uttar Pradesh | Chitrakoot,Uttar Pradesh,Central,Youthful / High-Fertility EAG,1.0,8.77,66.29,1.94,51.47,,,,,48.0,16.67,16.67,29.29,25.0,0.74,1.04,17.12,0.52,0.0,15.57,Supply-Starved,1
+District,Uttar Pradesh | Deoria,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.77,86.46,2.71,51.47,,,,,128.0,0.49,0.49,39.16,57.0,28.61,7.54,16.06,0.0,0.5,0.0,Supply-Starved,0
+District,Uttar Pradesh | Etah,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.04,89.09,3.62,51.47,,,,,80.0,1.46,0.0,24.85,20.0,10.04,0.0,14.4,0.0,0.0,0.0,Low-Stress / Balanced Transition,1
+District,Uttar Pradesh | Etawah,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.34,85.21,3.84,51.47,,,,,80.0,15.7,15.7,,34.0,27.21,35.41,33.42,0.0,2.61,0.0,Multi-Failure,0
+District,Uttar Pradesh | Farrukhabad,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.92,74.47,2.4,51.47,,,,,80.0,35.91,11.48,33.54,29.0,8.93,16.85,22.17,5.74,0.0,0.0,Supply-Starved,1
+District,Uttar Pradesh | Fatehpur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,1.0,5.54,84.56,1.95,51.47,,,,,112.0,9.03,2.45,44.91,77.0,9.62,11.25,13.04,0.0,3.65,2.8,Supply-Starved,0
+District,Uttar Pradesh | Firozabad,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.74,83.1,2.7,51.47,,,,,128.0,7.74,0.0,39.24,49.0,44.28,9.24,32.05,4.68,0.8,0.0,Multi-Failure,0
+District,Uttar Pradesh | Gautam Buddha Nagar,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.34,82.24,3.28,51.47,,,,,88.0,0.0,0.0,44.33,22.0,19.09,0.0,4.45,6.02,15.32,2.22,Low-Stress / Balanced Transition,1
+District,Uttar Pradesh | Ghaziabad,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.69,82.77,2.46,51.47,,,,,240.0,0.0,0.0,45.98,96.0,17.43,19.1,14.94,4.9,10.87,0.0,Supply-Starved,0
+District,Uttar Pradesh | Ghazipur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.61,94.71,3.01,51.47,,,,,128.0,11.79,0.0,55.89,39.0,36.17,0.86,29.6,0.0,4.03,5.42,Demand/Cost-Driven,0
+District,Uttar Pradesh | Gonda,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.22,81.01,1.37,51.47,,,,,128.0,30.25,14.04,29.77,32.0,17.2,40.65,35.42,0.0,0.0,0.0,Multi-Failure,0
+District,Uttar Pradesh | Gorakhpur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.85,91.4,3.19,51.47,,,,,143.0,11.97,0.0,41.77,66.0,29.54,5.12,12.22,4.3,0.0,0.0,Supply-Starved,0
+District,Uttar Pradesh | Hamirpur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.82,82.91,2.4,51.47,,,,,48.0,34.0,16.32,,13.0,71.66,0.0,0.0,11.35,3.17,6.46,Multi-Failure,1
+District,Uttar Pradesh | Hardoi,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.09,72.8,2.16,51.47,,,,,144.0,43.68,30.66,22.6,67.0,56.38,14.01,7.58,0.0,3.49,1.54,Multi-Failure,0
+District,Uttar Pradesh | Jalaun,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.51,78.37,3.36,51.47,,,,,80.0,65.44,50.65,,41.0,10.1,40.15,2.38,6.81,5.38,9.39,Supply-Starved,0
+District,Uttar Pradesh | Jaunpur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.98,88.68,2.41,51.47,,,,,144.0,6.9,3.78,36.63,43.0,36.64,0.0,5.83,4.65,13.48,0.43,Supply-Starved,0
+District,Uttar Pradesh | Jhansi,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.98,86.46,3.22,51.47,,,,,96.0,48.12,37.93,,35.0,23.27,33.69,13.0,3.45,0.0,3.44,Multi-Failure,0
+District,Uttar Pradesh | Kannauj,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.02,80.94,1.88,51.47,,,,,64.0,13.91,0.0,41.12,17.0,11.85,0.0,26.26,8.73,12.35,0.0,Academic-Wall Driven,1
+District,Uttar Pradesh | Kanpur Dehat,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.68,81.81,3.63,51.47,,,,,64.0,35.38,0.0,39.12,44.0,28.31,7.72,25.0,2.66,0.0,7.76,Multi-Failure,0
+District,Uttar Pradesh | Kanpur Nagar,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.98,89.26,4.31,51.47,,,,,175.0,6.47,1.55,45.62,48.0,42.85,3.9,8.97,0.0,2.36,0.0,Low-Stress / Balanced Transition,0
+District,Uttar Pradesh | Kaushambi,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.81,93.13,2.29,51.47,,,,,64.0,0.0,0.0,77.08,12.0,0.0,45.94,26.13,0.0,10.59,0.0,Demand/Cost-Driven,1
+District,Uttar Pradesh | Kheri,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,9.22,61.51,4.39,51.47,,,,,128.0,54.07,30.06,15.48,69.0,14.96,16.56,17.76,6.0,9.29,3.78,Supply-Starved,0
+District,Uttar Pradesh | Kushinagar,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,7.74,81.95,2.16,51.47,,,,,112.0,1.35,0.85,62.03,38.0,10.33,12.22,7.63,0.0,19.56,0.0,Supply-Starved,0
+District,Uttar Pradesh | Lalitpur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,9.51,77.89,6.75,51.47,,,,,64.0,42.93,40.13,,21.0,17.3,36.96,0.38,5.3,7.34,13.89,Supply-Starved,1
+District,Uttar Pradesh | Lucknow,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.15,91.43,2.85,51.47,,,,,160.0,9.12,5.56,34.6,34.0,44.41,8.27,5.97,1.93,2.28,4.81,Low-Stress / Balanced Transition,0
+District,Uttar Pradesh | Mahoba,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,7.14,81.48,2.35,51.47,,,,,48.0,42.85,21.28,,12.0,0.0,24.12,5.06,19.45,5.06,30.24,Multi-Failure,1
+District,Uttar Pradesh | Mahrajganj,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.54,82.1,2.52,51.47,,,,,95.0,22.49,11.71,60.6,41.0,30.31,12.47,7.33,0.0,7.09,2.97,Supply-Starved,0
+District,Uttar Pradesh | Mainpuri,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.23,87.56,1.92,51.47,,,,,80.0,12.81,0.0,39.02,25.0,5.87,26.82,49.85,0.0,1.92,0.0,Multi-Failure,1
+District,Uttar Pradesh | Mathura,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.92,88.24,2.39,51.47,,,,,96.0,16.82,0.0,53.27,41.0,18.71,33.97,25.0,0.0,0.94,0.97,Demand/Cost-Driven,0
+District,Uttar Pradesh | Mau,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,3.56,88.15,2.06,51.47,,,,,96.0,0.0,0.0,51.29,37.0,29.14,18.36,26.74,0.0,0.35,0.0,Demand/Cost-Driven,0
+District,Uttar Pradesh | Meerut,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.66,89.57,2.59,51.47,,,,,175.0,0.0,0.0,37.91,75.0,48.39,6.13,9.06,1.77,5.65,0.0,Multi-Failure,0
+District,Uttar Pradesh | Mirzapur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.87,78.45,2.29,51.47,,,,,112.0,7.02,1.4,55.59,40.0,45.59,7.34,18.86,0.0,1.55,3.95,Multi-Failure,0
+District,Uttar Pradesh | Moradabad,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.24,83.36,2.41,51.47,,,,,192.0,11.69,0.0,27.74,84.0,30.8,18.32,21.97,2.64,0.0,4.07,Multi-Failure,0
+District,Uttar Pradesh | Muzaffarnagar,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.0,83.43,4.3,51.47,,,,,176.0,22.52,5.93,21.97,107.0,34.05,8.37,20.41,1.57,3.6,7.52,Multi-Failure,0
+District,Uttar Pradesh | Pilibhit,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,8.18,69.41,3.88,51.47,,,,,96.0,10.25,10.25,37.86,61.0,22.44,30.93,18.05,0.0,1.6,0.0,Multi-Failure,0
+District,Uttar Pradesh | Pratapgarh,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.49,95.14,3.65,51.47,,,,,112.0,10.26,2.34,28.97,34.0,47.92,12.01,14.84,0.0,3.14,0.0,Demand/Cost-Driven,0
+District,Uttar Pradesh | Rae Bareli,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.78,78.46,2.59,51.47,,,,,128.0,33.48,14.87,37.16,57.0,31.74,4.48,17.81,5.99,2.18,0.32,Supply-Starved,0
+District,Uttar Pradesh | Rampur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,7.4,76.83,3.11,51.47,,,,,96.0,1.71,1.71,5.47,45.0,18.89,6.53,8.9,8.84,8.59,0.0,Multi-Failure,0
+District,Uttar Pradesh | Saharanpur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,7.43,80.91,3.19,51.47,,,,,144.0,19.15,1.09,16.13,64.0,20.28,16.29,29.49,0.34,4.9,2.52,Multi-Failure,0
+District,Uttar Pradesh | Sant Kabir Nagar,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.76,85.19,1.75,51.47,,,,,64.0,8.44,0.0,56.3,22.0,26.85,5.6,14.1,0.0,2.27,0.0,Supply-Starved,1
+District,Uttar Pradesh | Shahjahanpur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,6.99,75.58,3.21,51.47,,,,,112.0,37.22,22.17,22.9,49.0,8.13,14.18,28.81,0.0,2.42,8.32,Supply-Starved,0
+District,Uttar Pradesh | Shrawasti,Uttar Pradesh,Central,Youthful / High-Fertility EAG,1.0,8.36,74.54,2.03,51.47,,,,,48.0,0.0,0.0,,17.0,10.92,1.71,75.05,0.0,0.0,0.0,Multi-Failure,1
+District,Uttar Pradesh | Siddharthnagar,Uttar Pradesh,Central,Youthful / High-Fertility EAG,1.0,9.09,71.51,1.88,51.47,,,,,96.0,39.15,0.5,20.46,20.0,57.94,0.59,24.11,0.0,0.0,0.0,Multi-Failure,1
+District,Uttar Pradesh | Sitapur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,7.23,66.4,2.8,51.47,,,,,128.0,50.39,28.85,24.28,79.0,26.02,16.89,6.78,3.11,3.65,8.76,Supply-Starved,0
+District,Uttar Pradesh | Sonbhadra,Uttar Pradesh,Central,Youthful / High-Fertility EAG,1.0,8.55,70.62,5.06,51.47,,,,,63.0,25.16,10.37,2.09,25.0,30.79,22.98,20.76,0.0,14.48,1.32,Multi-Failure,1
+District,Uttar Pradesh | Sultanpur,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,5.79,89.77,2.75,51.47,,,,,128.0,15.96,15.96,49.33,60.0,31.42,3.58,21.14,0.0,0.0,0.0,Supply-Starved,0
+District,Uttar Pradesh | Unnao,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,7.52,77.89,2.59,51.47,,,,,112.0,8.67,0.0,40.74,55.0,29.03,22.24,17.17,0.0,0.0,4.88,Multi-Failure,0
+District,Uttar Pradesh | Varanasi,Uttar Pradesh,Central,Youthful / High-Fertility EAG,0.0,4.12,95.81,2.66,51.47,,,,,144.0,9.71,0.82,38.28,51.0,15.83,27.04,22.12,0.9,6.48,0.0,Demand/Cost-Driven,0
+District,Uttarakhand | Almora,Uttarakhand,North,Youthful / High-Fertility EAG,0.0,3.95,110.32,5.02,51.47,,,,,48.0,0.0,0.0,,5.0,21.6,5.13,73.27,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Uttarakhand | Bageshwar,Uttarakhand,North,Youthful / High-Fertility EAG,0.0,4.87,104.83,3.58,51.47,,,,,32.0,49.05,49.05,,14.0,16.86,7.94,49.15,0.0,0.62,0.0,Multi-Failure,1
+District,Uttarakhand | Chamoli,Uttarakhand,North,Youthful / High-Fertility EAG,0.0,3.82,105.73,2.89,51.47,,,,,32.0,0.0,0.0,,3.0,54.55,0.0,45.45,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Uttarakhand | Champawat,Uttarakhand,North,Youthful / High-Fertility EAG,0.0,3.73,104.41,5.21,51.47,,,,,32.0,57.65,49.36,,13.0,36.57,15.79,38.55,0.0,0.0,0.0,Multi-Failure,1
+District,Uttarakhand | Dehradun,Uttarakhand,North,Youthful / High-Fertility EAG,0.0,3.19,99.29,5.35,51.47,,,,,80.0,12.7,12.7,,23.0,0.0,8.62,32.15,0.0,3.81,10.16,Low-Stress / Balanced Transition,1
+District,Uttarakhand | Nainital,Uttarakhand,North,Youthful / High-Fertility EAG,0.0,3.75,102.25,6.92,51.47,,,,,64.0,15.39,15.39,,24.0,11.77,11.04,59.79,0.0,4.72,0.0,Demand/Cost-Driven,1
+District,Uttarakhand | Pithoragarh,Uttarakhand,North,Youthful / High-Fertility EAG,0.0,4.27,104.24,4.3,51.47,,,,,31.0,15.94,15.94,,2.0,0.0,12.55,0.0,0.0,0.0,0.0,Low-Stress / Balanced Transition,1
+District,Uttarakhand | Rudraprayag,Uttarakhand,North,Youthful / High-Fertility EAG,0.0,4.06,106.71,2.38,51.47,,,,,32.0,39.95,0.0,,2.0,0.0,50.0,50.0,0.0,0.0,0.0,Multi-Failure,1
+District,Uttarakhand | Tehri Garhwal,Uttarakhand,North,Youthful / High-Fertility EAG,0.0,3.93,100.83,3.4,51.47,,,,,48.0,17.35,1.76,,12.0,4.81,37.6,43.66,0.0,0.0,0.0,Demand/Cost-Driven,1
+District,Uttarakhand | Udham Singh Nagar,Uttarakhand,North,Youthful / High-Fertility EAG,1.0,4.11,92.78,7.03,51.47,,,,,80.0,0.0,0.0,57.4,14.0,35.29,0.0,0.0,17.53,9.13,0.0,Academic-Wall Driven,1
+District,Uttarakhand | Uttarkashi,Uttarakhand,North,Youthful / High-Fertility EAG,0.0,4.93,100.54,3.87,51.47,,,,,32.0,49.51,0.0,,17.0,0.0,0.0,54.21,4.32,0.0,0.0,Supply-Starved,1
+District,West Bengal | Bankura,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,9.81,104.7,16.13,58.38,,,,,176.0,18.68,0.0,58.76,51.0,14.75,17.94,38.02,2.43,3.85,0.0,Multi-Failure,0
+District,West Bengal | Birbhum,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,9.35,112.12,22.77,58.38,,,,,160.0,24.71,10.48,45.01,66.0,28.66,18.53,9.96,5.15,7.52,8.7,Multi-Failure,0
+District,West Bengal | Dakshin Dinajpur,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,12.79,107.04,20.36,58.38,,,,,96.0,5.95,0.0,72.85,36.0,23.12,23.18,32.98,2.13,14.55,0.0,Multi-Failure,0
+District,West Bengal | Darjiling,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,7.79,112.38,21.65,58.38,,,,,128.0,9.66,7.65,83.75,33.0,24.47,7.62,2.55,6.29,29.95,0.0,Multi-Failure,0
+District,West Bengal | Jalpaiguri,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,11.16,112.73,21.27,58.38,,,,,224.0,17.92,7.67,71.36,95.0,31.03,15.74,3.79,7.74,11.44,0.0,Multi-Failure,0
+District,West Bengal | Kolkata,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,3.17,115.56,19.96,58.38,,,,,365.0,1.12,0.0,55.28,82.0,39.3,9.8,2.01,6.51,10.57,0.0,Academic-Wall Driven,0
+District,West Bengal | Maldah,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,11.17,101.87,17.45,58.38,,,,,192.0,8.35,5.28,44.88,61.0,27.7,23.58,23.28,0.0,13.95,0.22,Multi-Failure,0
+District,West Bengal | Murshidabad,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,11.25,111.53,23.21,58.38,,,,,320.0,9.19,7.9,44.2,174.0,20.34,22.55,8.56,3.86,14.04,0.0,Multi-Failure,0
+District,West Bengal | Nadia,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,8.76,114.15,18.97,58.38,,,,,288.0,16.67,0.06,55.88,97.0,49.53,7.25,2.09,14.41,18.19,0.21,Multi-Failure,0
+District,West Bengal | North Twenty Four Parganas,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,5.61,111.35,18.74,58.38,,,,,639.0,5.86,2.32,58.32,201.0,43.45,5.05,5.74,6.32,14.71,0.0,Multi-Failure,0
+District,West Bengal | Paschim Medinipur,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,10.37,105.38,21.29,58.38,,,,,272.0,20.28,3.48,53.68,90.0,34.51,3.94,11.44,5.81,21.53,1.27,Multi-Failure,0
+District,West Bengal | Purba Medinipur,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,9.4,100.79,14.35,58.38,,,,,240.0,12.35,4.19,59.88,121.0,51.2,3.58,4.14,10.27,10.9,0.0,Multi-Failure,0
+District,West Bengal | Puruliya,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,11.71,104.49,16.23,58.38,,,,,144.0,11.34,4.91,40.14,27.0,7.65,18.52,26.97,3.28,5.06,0.0,Multi-Failure,1
+District,West Bengal | South Twenty Four Parganas,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,7.66,109.1,22.53,58.38,,,,,416.0,2.89,0.0,54.65,166.0,42.29,5.46,9.11,2.05,15.37,0.0,Multi-Failure,0
+District,West Bengal | Uttar Dinajpur,West Bengal,East,High-GSDP Industrial / Metro & Other,0.0,14.34,105.72,22.47,58.38,,,,,144.0,18.92,7.91,35.11,52.0,35.08,2.89,3.7,0.0,29.44,0.0,Multi-Failure,0

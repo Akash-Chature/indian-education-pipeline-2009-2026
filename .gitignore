@@ -24,3 +24,11 @@ Thumbs.db
 __pycache__/
 *.pyc
 .env
+
+# --- ASER Centre MoU & Restricted Microdata Firewall ---
+*ASER*
+*aser*
+*MoU_Hold*
+*1A_3*
+*.xlsx
+*.xls
