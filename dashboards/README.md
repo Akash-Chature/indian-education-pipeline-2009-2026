@@ -27,16 +27,16 @@ All public dashboards in this directory are powered strictly by open, compliance
 
 ## Dashboard Visual Previews
 
-### Page 1
+### Page 1 — State Revenue vs. Capital Outlay & Treasury Choke
 ![Dashboard 1 — Page 1](assets/dashboard1_page_1.png)
 
-### Page 2
+### Page 2 — 17-Year Enrolment Trajectory & Public School Vulnerability
 ![Dashboard 1 — Page 2](assets/dashboard1_page_2.png)
 
-### Page 3
+### Page 3 — 612-District Consolidation & Fertility-Decline Audit
 ![Dashboard 1 — Page 3](assets/dashboard1_page_3.png)
 
-### Page 4
+### Page 4 — Secondary Leakage, 2025–26 CPI Cost Floor & ADP Equity
 ![Dashboard 1 — Page 4](assets/dashboard1_page_4.png)
 
 ### Page 5 — Sources & Methodology
