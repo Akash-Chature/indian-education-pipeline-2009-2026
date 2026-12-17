@@ -43,9 +43,17 @@ For the full conceptual blueprint, institutional blind-spot matrix, and cross-ag
 | **1B.1** | **RBI State Finances × UDISE+/DISE × NSSO 71st** | Unit-cost inflation, 612-district NITI Aayog closure audit, shadow household substitution & `2025–26` CPI floors, Grades `8–10` leakage typology, equity & weighted gender dropouts, and Looker Studio feeds | **Available** (`8` CSVs + Dictionary) | [`data_aggregated/1B_1_Fiscal_Supply_Demand_Synthesis/`](data_aggregated/1B_1_Fiscal_Supply_Demand_Synthesis/) |
 | **1B.2** | **AISHE × PLFS / NSSO** | Higher-education massification, vocational/diploma returns, and graduate labour-market absorption (`2009–2025`) | **Forthcoming** | Scheduled next release |
 
+
+### G. Cross-Institutional Synthesis: Tertiary Capacity, Labour Conversion & Closed-Loop Pipeline (`2009–2026`) — [`data_aggregated/1B_2_Tertiary_Labour_Pipeline/`](data_aggregated/1B_2_Tertiary_Labour_Pipeline/)
+*Manifest:* [`README.md`](data_aggregated/1B_2_Tertiary_Labour_Pipeline/README.md) | *Dictionary:* [`1B2_DATA_DICTIONARY.md`](data_aggregated/1B_2_Tertiary_Labour_Pipeline/1B2_DATA_DICTIONARY.md)
+- **Four-Tier HEI Federal Subsidy Inversion (`2023–24`):** Central nominal funding concentrates **₹3,40,988/student** on Premier INIs (`0.93%` of HE enrolment) and **₹1,57,586/student** on Central Universities (`4.65%`), versus **₹91.84/student** in Central RUSA/PM-USHA grants across State Public Universities & Govt/Aided Colleges (`45.02%` of HE enrolment), while Private/Deemed institutions hold **42.67%** of enrolment and **36.67%** of all Ph.D. seats.
+- **Credential-to-Labour Conversion, Public Queueing & Vocational ROI (`2025` PLFS):** Engineering (`81.52%` salaried, `70.32%` NCO 1–2) and Medicine (`70.69%` NCO 1–2, `7.25%` UR) contrast sharply with General Graduates (`47.58%` salaried, `35.38%` NCO 6–9 over-qualified; **48.91%** among Rural Graduates). By age `30–34`, public-sector queueing indices (`NIC 84–88 ÷ Private Modern Services`) stay high in North-East & Hill (`2.94`), Rural India (`1.87`), and Youthful EAG (`1.73`) vs. Ageing South + Goa (`0.59`). Controlled Formal Vocational training lifts regular salaried shares by **+19.64 pp** inside Sec/HSec and **+13.89 pp** inside Graduate+.
+- **Gender & Social Disappearance Funnel:** Despite Female GER reaching **31.24%** (`GPI = 1.08`), Female `15+` regular salaried WPR sits at **6.85%** (`3.37%` in Youthful EAG), with **79.40%** of the `2018–25` female WPR rise coming from unpaid/own-account work. K–12 to HE survival ratios drop sharply for **Muslim** (`16.12% → 5.01%`, `0.31x`) and **CWSN/PwD** (`0.93% → 0.12%`, `0.13x`) learners.
+- **Closed-Loop 36-State Bottlenecks & 4-Agency District ADP Exclusion:** Five states sit in a **Multi-Node Structural Trap** (`Jharkhand`, `Bihar`, `Uttar Pradesh`, `Assam`, `Odisha`), while **9 of 18 (`50.0%`)** districts failing `3+/4` public agencies (`UDISE+ × NSSO 71st × AISHE T-40 × PLFS 2025`) sit outside NITI Aayog's 112 Aspirational Districts list, led by `4/4` East Garo Hills (Meghalaya).
+
 ---
 
-## 3. Published Aggregated Benchmarks (77 CSVs & 6 Data Dictionaries)
+## 3. Published Aggregated Benchmarks (87 CSVs & 7 Data Dictionaries)
 
 Universal column naming rules, unit conventions, and cross-dataset usage guidelines are documented in [`docs/output_dictionary_index.md`](docs/output_dictionary_index.md).
 
