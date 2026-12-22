@@ -110,23 +110,43 @@ Universal column naming rules, unit conventions, and cross-dataset usage guideli
 
 ```text
 indian-education-pipeline-2009-2026/
-├── README.md                                        # Master project overview & published highlights
-├── DATA_GOVERNANCE_AND_MOU.md                       # Licensing, privacy & MoU non-redistribution policy
-├── LICENSE                                          # MIT License (code & original documentation)
-├── .gitignore                                       # Blocks raw microdata, ASER MoU files, .duckdb & .parquet
-├── docs/
-│   ├── research_framework.md                        # Conceptual design, 4 eras, 5 chains & blind spots
-│   ├── data_dictionary.md                           # Canonical 6-source analytical schemas & weighting
-│   └── output_dictionary_index.md                   # Naming conventions & guide to published CSVs
+├── briefs_and_outputs/
+│   └── Policy_Audit1.pdf
+├── dashboards/
+│   ├── assets/  # 11 files
+│   │   ├── dashboard1_page_1.png
+│   │   ├── dashboard1_page_2.png
+│   │   ├── dashboard1_page_3.png
+│   │   ├── dashboard1_page_4.png
+│   │   ├── dashboard1_page_5.png
+│   │   ├── dashboard2_page1_hei_subsidy_ger.png
+│   │   ├── dashboard2_page2_labour_arc_degree_roi.png
+│   │   ├── dashboard2_page3_pipeline_stress_coaching.png
+│   │   ├── dashboard2_page4_district_4agency_adp.png
+│   │   ├── dashboard2_page5_csr_capex_equity.png
+│   │   └── dashboard2_page6_methodology_guardrails.png
+│   ├── dashboard1_fiscal_supply_demand_2009_2026.pdf
+│   ├── Dashboard2_Higher_Education_Labour_CSR_2009_2025.pdf
+│   └── README.md
 ├── data_aggregated/
-│   ├── 1A_1_Macro_Financial/                        # Union Budget & RBI State Finances (10 CSVs + dict)
-│   ├── 1A_2_UDISE_Supply/                           # UDISE+ & Official DISE School Supply (23 CSVs + dict)
-│   ├── 1A_4_NSSO71_Demand/                          # NSSO 71st Round 2014 Cross-Section (12 CSVs + dict)
-│   ├── 1A_5_AISHE_HigherEd/                         # AISHE 7-Wave Higher Education Panel (12 CSVs + dict)
-│   ├── 1A_6_PLFS_Labour/                            # NSSO/PLFS 6-Wave Labour Panel (12 CSVs + dict)
-│   └── 1B_1_Fiscal_Supply_Demand_Synthesis/         # Cross-Agency Fiscal × UDISE+ × NSSO 71st (8 CSVs + dict)
-├── dashboards/                                      # Interactive Looker Studio dashboard index & exports
-└── sql/                                             # Reproducible analytical SQL scripts (rolling release)
+│   ├── 1A_1_Macro_Financial/  # 10 CSVs + paired Data Dictionary (.csv/.md)
+│   ├── 1A_2_UDISE_Supply/  # 23 CSVs + paired Data Dictionary (.csv/.md)
+│   ├── 1A_4_NSSO71_Demand/  # 12 CSVs + paired Data Dictionary (.csv/.md)
+│   ├── 1A_5_AISHE_HigherEd/  # 12 CSVs + paired Data Dictionary (.csv/.md)
+│   ├── 1A_6_PLFS_Labour/  # 12 CSVs + paired Data Dictionary (.csv/.md)
+│   ├── 1B_1_Fiscal_Supply_Demand_Synthesis/  # 8 CSVs + paired Data Dictionary (.csv/.md)
+│   ├── 1B_2_Tertiary_Labour_Pipeline/  # 10 CSVs + paired Data Dictionary (.csv/.md)
+│   └── 1B_3_CSR_Education_Overlay/  # 4 CSVs + paired Data Dictionary (.csv/.md)
+├── docs/
+│   ├── data_dictionary.md
+│   ├── output_dictionary_index.md
+│   └── research_framework.md
+├── sql/
+│   ├── stage_1a_baselines/  # 0 files
+│   └── stage_1b_cross_modules/  # 0 files
+├── DATA_GOVERNANCE_AND_MOU.md
+├── LICENSE
+└── README.md
 ```
 
 ---
@@ -146,3 +166,8 @@ Full licensing, attribution, and privacy rules are documented in [`DATA_GOVERNAN
 ---
 
 *Contact: Akash Kumar Chature | [LinkedIn](https://www.linkedin.com/in/akash-chature-b77869168) | [State & Signal (Substack)](https://statesignal.substack.com)*
+
+## Interactive Dashboards
+
+* **Dashboard #1 — India's Public Schooling & Fiscal Architecture (`2009–2026`):** [Interactive Looker Studio Dashboard](https://datastudio.google.com/reporting/d4ae31b2-a33a-4bd0-9962-27d71ad3c40f/page/ThxEG) | [Dashboard Docs](dashboards/README.md)
+* **Dashboard #2 — India's Higher Education, Labour Pipeline & CSR Architecture (`2009–2025`):** [Interactive Looker Studio Dashboard](https://datastudio.google.com/s/gG6i5MlGjYI) | [Flattened PDF Archive](dashboards/Dashboard2_Higher_Education_Labour_CSR_2009_2025.pdf) | [Full Page Previews & Notes](dashboards/README.md)
